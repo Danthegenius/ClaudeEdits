@@ -37,7 +37,7 @@
   }
 
   function fillGrid(grid, photos, base, label, moreHost) {
-    var list = photos.map(function (p) { return base + p.l; });
+    var list = photos.map(function (p) { return { src: base + p.l, c: p.c || '' }; });
     var shown = Math.min(FIRST, photos.length);
     for (var i = 0; i < shown; i++) grid.appendChild(tile(photos[i], base, list, i, label));
     if (photos.length > shown) {
@@ -61,8 +61,9 @@
     var s = document.createElement('section');
     s.className = 'chapter'; s.id = c.key;
     s.innerHTML = '<div class="chapter-head"><span class="num">' + pad(n) + '</span><h2></h2>' +
-      '<p class="count">' + c.photos.length + (c.photos.length === 1 ? ' photo' : ' photos') + '</p></div>';
+      '<p class="intro"></p><p class="count">' + c.photos.length + (c.photos.length === 1 ? ' photo' : ' photos') + '</p></div>';
     s.querySelector('h2').textContent = c.title;
+    s.querySelector('.intro').textContent = c.intro || '';
     var g = document.createElement('div'); g.className = 'grid';
     s.appendChild(g);
     host.appendChild(s);
@@ -146,7 +147,7 @@
   $('gateBtn').focus({ preventScroll: true });
 
   /* ---------- lightbox with swipe ---------- */
-  var lb = $('lb'), track = $('lbTrack'), count = $('lbCount');
+  var lb = $('lb'), track = $('lbTrack'), count = $('lbCount'), cap = $('lbCap');
   var cur = { list: [], i: 0 }, slides = [];
   for (var k = 0; k < 3; k++) {
     var sl = document.createElement('div'); sl.className = 'lb-slide';
@@ -157,8 +158,10 @@
   function setSrc(img, src) { if (src) { if (img.getAttribute('src') !== src) img.src = src; img.style.visibility = ''; } else { img.removeAttribute('src'); img.style.visibility = 'hidden'; } }
   function render() {
     var L = cur.list, i = cur.i;
-    setSrc(slides[0], L[i - 1]); setSrc(slides[1], L[i]); setSrc(slides[2], L[i + 1]);
-    slides[1].alt = 'Photo ' + (i + 1) + ' of ' + L.length;
+    var u = function (k) { return L[k] ? L[k].src : null; };
+    setSrc(slides[0], u(i - 1)); setSrc(slides[1], u(i)); setSrc(slides[2], u(i + 1));
+    slides[1].alt = L[i].c || ('Photo ' + (i + 1) + ' of ' + L.length);
+    cap.textContent = L[i].c;
     count.textContent = (i + 1) + ' / ' + L.length;
     track.style.transition = 'none';
     track.style.transform = 'translateX(-100%)';

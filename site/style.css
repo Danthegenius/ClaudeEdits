@@ -69,7 +69,7 @@ body.locked{overflow:hidden}
 /* ---------- note ---------- */
 .note{max-width:640px;margin:0 auto;padding:5rem 1.5rem 3rem;text-align:center}
 .note blockquote{margin:1.2rem 0 0;font-family:var(--serif);font-size:1.45rem;line-height:1.5;color:var(--ink);font-style:italic}
-.note blockquote p{margin:0}
+.note blockquote p{margin:0 0 1em}
 .sign{font-family:var(--serif);font-size:1.2rem;color:var(--purple);margin-top:1rem}
 .note::after{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:3rem auto 0}
 
@@ -78,6 +78,7 @@ body.locked{overflow:hidden}
 .chapter-head{text-align:center;margin-bottom:1.6rem;padding:0 .75rem}
 .num{display:block;font-family:var(--serif);font-size:3.2rem;line-height:1;color:var(--gold);font-weight:400}
 .chapter-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,7vw,2.9rem);color:var(--emerald);margin:.2rem 0 0;line-height:1.1}
+.intro{font-family:var(--serif);font-style:italic;font-size:1.2rem;line-height:1.4;color:var(--purple);max-width:34rem;margin:.6rem auto 0}
 .hint,.count{font-size:.78rem;color:var(--muted);letter-spacing:.06em;margin:.4rem 0 0}
 
 .grid{columns:2;column-gap:6px}
@@ -101,11 +102,21 @@ body.locked{overflow:hidden}
 .vid .sound{position:absolute;right:10px;bottom:10px;background:rgba(13,74,56,.85);color:var(--ivory);border:0;
   border-radius:999px;padding:.4rem .85rem;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
 
+/* ---------- WebDoc Labs ---------- */
+.ad{max-width:640px;margin:3rem auto 0;padding:2.5rem 1.5rem;text-align:center;border-top:1px solid rgba(198,161,91,.5);border-bottom:1px solid rgba(198,161,91,.5)}
+.ad h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,7vw,2.5rem);color:var(--emerald);margin:.4rem 0 .6rem;line-height:1.1}
+.ad p{margin:0 0 1.2rem;color:var(--ink)}
+.ad .kicker{color:var(--emerald-2);margin:0}
+.ad-btn{display:inline-block;background:var(--purple);color:var(--ivory);text-decoration:none;border-radius:999px;padding:.85rem 1.8rem;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;min-height:44px}
+.ad-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ad .ad-contact{margin:.9rem 0 0;font-size:.9rem;color:var(--muted);user-select:all;overflow-wrap:anywhere}
+
 /* ---------- closing ---------- */
 .closing{margin-top:3rem;padding:5rem 1.5rem calc(5rem + env(safe-area-inset-bottom));text-align:center;color:var(--ivory);
   background:radial-gradient(90% 70% at 50% 0%,var(--emerald-2),var(--emerald) 55%,#082f24)}
 .closing h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(2.6rem,11vw,4.5rem);margin:1rem 0 .3rem;line-height:1.05}
 .closing .date{color:var(--lilac)}
+.credit a{color:inherit}
 .credit{margin-top:3rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,248,242,.6)}
 
 /* ---------- reveal ---------- */
@@ -121,7 +132,10 @@ body.locked{overflow:hidden}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;border:0;background:transparent;color:var(--ivory);font-size:2.6rem;opacity:.75}
 .lb-nav.prev{left:2px}.lb-nav.next{right:2px}
 @media(hover:none){.lb-nav{display:none}}
-.lb-count{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;margin:0;
+.lb-foot{position:absolute;bottom:0;left:0;right:0;padding:1.5rem 1rem max(12px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(8,20,16,.85));pointer-events:none}
+.lb-cap{margin:0 auto .35rem;max-width:36rem;font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.35;color:var(--ivory)}
+.lb-cap:empty{display:none}
+.lb-count{margin:0;
   color:rgba(250,248,242,.75);font-size:.75rem;letter-spacing:.2em}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

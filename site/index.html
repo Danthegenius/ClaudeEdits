@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Faith &amp; Ernest · 18 · 12 · 2026</title>
-<meta name="claude:search" content="A wedding memories website for Faith and Ernest. Visitors tap to begin, scroll through numbered photo chapters in a grid and tap any photo to view it full screen and swipe between photos. Styled in ivory, emerald green, purple and gold with an elegant serif. Also known as a wedding photo gallery or keepsake page.">
+<meta name="claude:search" content="A wedding memories website for Faith and Ernest. Visitors tap to begin, scroll through numbered photo chapters in a grid and tap any photo to view it full screen with a caption and swipe between photos. A worship song plays in the background, and a short section offers the same kind of page to visitors. Styled in ivory, emerald green, purple and gold with an elegant serif. Also known as a wedding photo gallery or keepsake page.">
 <meta name="description" content="Wedding memories of Faith &amp; Ernest, 18 December 2026.">
 <meta name="theme-color" content="#0d4a38">
 <meta property="og:title" content="Faith &amp; Ernest · 18 · 12 · 2026">
@@ -47,9 +47,11 @@
   <section class="note" id="note">
     <p class="kicker">A note for Faith &amp; Ernest</p>
     <blockquote>
-      <p>[Your note goes here — a few warm words for the couple and for everyone who celebrated with them.]</p>
+      <p>Faith, last year I “prophesied” — half joking, fully grinning — that you would soon be somebody’s wife. We all laughed. God, it turns out, was listening.</p>
+      <p>Seeing you dance in, all in blue, and then standing beside Ernest in white, I could only smile and say: see what the Lord has done. You have always carried so much grace, and it is the sweetest thing to watch you begin this new chapter with a man who clearly treasures you.</p>
+      <p>Ernest, welcome to the family. Faith, I’m so glad, so proud and so happy for you. May your home be full of laughter, your love grow deeper every year, and may every prophecy spoken over you two come true — the serious ones too.</p>
     </blockquote>
-    <p class="sign">— [Your name]</p>
+    <p class="sign">— With love, [Your name]</p>
   </section>
 
   <div id="chapters"></div>
@@ -65,11 +67,20 @@
   </section>
 </main>
 
+
+<section class="ad" id="webdoc">
+  <p class="kicker">Want a page like this?</p>
+  <h2>Your day, kept beautifully</h2>
+  <p>Weddings, birthdays, naming ceremonies, anniversaries or a tribute to someone you love — WebDoc Labs turns your photos, videos and music into a page everyone can open on their phone and keep forever.</p>
+  <a class="ad-btn" href="mailto:danieladebola2004@gmail.com?subject=A%20memories%20page%20like%20Faith%20%26%20Ernest%27s">Email WebDoc Labs</a>
+  <p class="ad-contact">danieladebola2004@gmail.com</p>
+</section>
+
 <footer class="closing">
   <div class="mono small">F <span>|</span> E</div>
   <h2>Here's to forever</h2>
   <p class="date">18 · 12 · 2026</p>
-  <p class="credit">Made with love by WebDoc Labs</p>
+  <p class="credit">Made with love by <a href="#webdoc">WebDoc Labs</a></p>
 </footer>
 
 <div class="lb" id="lb" hidden>
@@ -77,7 +88,7 @@
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
   <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
   <button class="lb-nav next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
-  <p class="lb-count" id="lbCount"></p>
+  <div class="lb-foot"><p class="lb-cap" id="lbCap"></p><p class="lb-count" id="lbCount"></p></div>
 </div>
 
 <script src="data.js"></script>
