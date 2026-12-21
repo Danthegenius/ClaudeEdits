@@ -97,7 +97,12 @@
         btn.textContent = el.muted ? 'Tap for sound' : 'Mute';
       }
       el.addEventListener('click', toggle); btn.addEventListener('click', toggle);
-      w.appendChild(el); w.appendChild(btn); vl.appendChild(w);
+      w.appendChild(el); w.appendChild(btn);
+      if (v.w > v.h) w.classList.add('wide');
+      var fig = document.createElement('figure'); fig.className = 'vfig'; if (v.w > v.h) fig.classList.add('wide');
+      fig.appendChild(w);
+      if (v.c) { var fc = document.createElement('figcaption'); fc.textContent = v.c; fig.appendChild(fc); }
+      vl.appendChild(fig);
       if (vio) vio.observe(el); else el.src = el.dataset.src;
     });
     $('videos').hidden = false;
@@ -112,6 +117,17 @@
 
   rv(document.querySelector('.note'));
   rv(document.querySelector('.closing h2'));
+  // the ad pops in as a whole when it scrolls into view
+  var ad = document.querySelector('.ad');
+  if (ad) {
+    ad.classList.add('pop');
+    if ('IntersectionObserver' in window) {
+      var adIo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { ad.classList.add('in'); adIo.disconnect(); } });
+      }, { threshold: 0.25 });
+      adIo.observe(ad);
+    } else ad.classList.add('in');
+  }
 
   /* ---------- welcome gate + music ---------- */
   var song = $('song'), mbtn = $('music'), hasSong = false, userPaused = false;
