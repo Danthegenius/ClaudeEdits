@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faith &amp; Ernest · 18 · 12 · 2026</title>
+<meta name="description" content="Wedding memories of Faith &amp; Ernest, 18 December 2026.">
+<meta name="theme-color" content="#0d4a38">
+<meta property="og:title" content="Faith &amp; Ernest · 18 · 12 · 2026">
+<meta property="og:description" content="Our wedding memories.">
+<meta property="og:image" content="img/hero/hero-m.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="preload" as="image" href="img/hero/hero-m.webp" imagesrcset="img/hero/hero-m.webp 900w, img/hero/hero-l.webp 1600w" imagesizes="(max-width: 900px) 100vw, 900px">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-label="Welcome">
+  <div class="gate-inner">
+    <div class="mono">F <span>|</span> E</div>
+    <p class="gate-names">Faith &amp; Ernest</p>
+    <button class="gate-btn" id="gateBtn" type="button">Tap to begin</button>
+  </div>
+</div>
+
+<button class="music" id="music" type="button" aria-label="Pause music" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="slash" d="M3 3l18 18" stroke="currentColor" stroke-width="1.6"/></svg>
+</button>
+<audio id="song" src="audio/song.mp3" preload="none" loop></audio>
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Together with their families</p>
+    <h1><span>Faith</span><em>&amp;</em><span>Ernest</span></h1>
+    <p class="date">18 · 12 · 2026</p>
+  </div>
+  <figure class="hero-photo">
+    <img src="img/hero/hero-m.webp" srcset="img/hero/hero-m.webp 900w, img/hero/hero-l.webp 1600w" sizes="(max-width: 900px) 100vw, 900px" width="4000" height="1868" alt="Faith and Ernest seated before their F | E monogram" fetchpriority="high">
+  </figure>
+  <a class="scroll-cue" href="#note" aria-label="Scroll down"><span></span></a>
+</header>
+
+<main>
+  <section class="note" id="note">
+    <p class="kicker">A note from us</p>
+    <blockquote>
+      <p>[Your note goes here — a few warm lines to everyone who celebrated with us, prayed for us and travelled to be there.]</p>
+    </blockquote>
+    <p class="sign">— Ernest</p>
+  </section>
+
+  <div id="chapters"></div>
+
+  <section class="videos" id="videos" hidden>
+    <div class="chapter-head"><span class="num" id="videosNum"></span><h2>In Motion</h2><p class="hint">Tap a video to hear it</p></div>
+    <div class="video-list" id="videoList"></div>
+  </section>
+
+  <section class="guests" id="guests" hidden>
+    <div class="chapter-head"><span class="num" id="guestsNum"></span><h2>Through Your Eyes</h2><p class="hint">Photos shared by our guests</p></div>
+    <div class="grid" id="guestGrid"></div>
+  </section>
+</main>
+
+<footer class="closing">
+  <div class="mono small">F <span>|</span> E</div>
+  <h2>Here's to forever</h2>
+  <p class="date">18 · 12 · 2026</p>
+  <p class="credit">Made with love by WebDoc Labs</p>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <div class="lb-track" id="lbTrack"></div>
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
