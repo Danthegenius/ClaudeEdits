@@ -155,9 +155,34 @@
   function enter() {
     if (gate.classList.contains('gone')) return;
     gate.classList.add('gone');
-    document.body.classList.remove('locked');
     playSong();
     setTimeout(function () { gate.remove(); }, 1000);
+    playIntro();
+  }
+
+  /* ---------- cinematic opening (three.js, loaded only after the tap) ---------- */
+  function playIntro() {
+    var cine = $('cine'), stop = null, over = false;
+    function unlock() { document.body.classList.remove('locked'); }
+    function finish() {
+      if (over) return; over = true;
+      unlock(); window.scrollTo(0, 0);
+      cine.classList.add('out');
+      setTimeout(function () { cine.remove(); }, 1100);
+    }
+    var gl = false;
+    try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+    if (!gl || matchMedia('(prefers-reduced-motion: reduce)').matches) { cine.remove(); unlock(); return; }
+    cine.hidden = false;
+    $('cineSkip').addEventListener('click', function () { if (stop) stop(); else finish(); });
+    var s = document.createElement('script');
+    s.src = 'intro.js';
+    s.onload = function () {
+      if (over) return;
+      try { stop = window.FEIntro.run(cine, window.WEDDING, finish); } catch (e) { finish(); }
+    };
+    s.onerror = finish;
+    document.head.appendChild(s);
   }
   gate.addEventListener('click', enter);
   $('gateBtn').focus({ preventScroll: true });
