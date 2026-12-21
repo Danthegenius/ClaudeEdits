@@ -170,14 +170,14 @@
     cur.list = list; cur.i = i; render();
     lb.hidden = false; document.body.classList.add('locked');
     $('lbClose').focus({ preventScroll: true });
-    history.pushState({ lb: 1 }, '');
+    try { history.pushState({ lb: 1 }, ''); } catch (e) {}
   }
   function closeLb(fromPop) {
     if (lb.hidden) return;
     lb.hidden = true; document.body.classList.remove('locked');
     slides.forEach(function (s) { s.removeAttribute('src'); });
     if (lastFocus) lastFocus.focus({ preventScroll: true });
-    if (!fromPop && history.state && history.state.lb) history.back();
+    try { if (!fromPop && history.state && history.state.lb) history.back(); } catch (e) {}
   }
   window.addEventListener('popstate', function () { closeLb(true); });
   function go(d) {
