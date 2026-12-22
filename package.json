@@ -1,0 +1,9 @@
+{
+  "name": "faith-and-ernest",
+  "private": true,
+  "type": "module",
+  "description": "Wedding memories page. The site is in site/; netlify/functions stores guest wishes and hearts.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

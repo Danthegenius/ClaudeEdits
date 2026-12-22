@@ -4,6 +4,59 @@
   var FIRST = 12; // photos shown per chapter before "view all"
   var $ = function (id) { return document.getElementById(id); };
 
+  /* ---------- hearts on photos and videos (saved by the site's /api/likes function) ---------- */
+  var API = '/api';
+  function getJSON(url, opts) {
+    return fetch(url, opts).then(function (r) {
+      var ok = r.ok || r.status === 429 || r.status === 400;
+      if (!ok || !/json/.test(r.headers.get('content-type') || '')) throw new Error('no api');
+      return r.json().then(function (j) { j._status = r.status; return j; });
+    });
+  }
+  var liked = {}; try { liked = JSON.parse(localStorage.getItem('fe-liked') || '{}'); } catch (e) {}
+  var counts = {}, hearts = [];
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.3-4.4-9.3-8.9C1.3 8.4 3.3 4.6 6.9 4.6c2 0 3.5 1.1 4.2 2.4h1.8c.7-1.3 2.2-2.4 4.2-2.4 3.6 0 5.6 3.8 4.2 7.1-2 4.5-9.3 8.9-9.3 8.9z"/></svg>';
+  function paintHeart(b) {
+    var id = b.dataset.id, on = !!liked[id], n = counts[id] || 0;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.lastChild.textContent = n ? n : '';
+    b.setAttribute('aria-label', (on ? 'Take back your heart' : 'Send a heart') + (n ? ', ' + n + (n === 1 ? ' heart' : ' hearts') : ''));
+  }
+  function heartBtn(id, cls) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'heart' + (cls ? ' ' + cls : '');
+    b.innerHTML = HEART + '<span class="hn"></span>';
+    b.dataset.id = id; hearts.push(b); paintHeart(b);
+    b.addEventListener('click', function (e) { e.stopPropagation(); toggleHeart(b.dataset.id); });
+    return b;
+  }
+  function repaint(id) { hearts.forEach(function (b) { if (!id || b.dataset.id === id) paintHeart(b); }); }
+  function setHeart(id, on) {
+    if (!!liked[id] === on) return;
+    if (on) liked[id] = 1; else delete liked[id];
+    counts[id] = Math.max(0, (counts[id] || 0) + (on ? 1 : -1));
+    try { localStorage.setItem('fe-liked', JSON.stringify(liked)); } catch (e) {}
+    repaint(id);
+    hearts.forEach(function (b) { if (b.dataset.id === id && on) { b.classList.remove('beat'); void b.offsetWidth; b.classList.add('beat'); } });
+    queueSend(id);
+  }
+  // wait until the guest stops tapping, then send only the change that's left
+  var sent = {}, timers = {};
+  Object.keys(liked).forEach(function (k) { sent[k] = 1; });
+  function queueSend(id, wait) {
+    clearTimeout(timers[id]);
+    timers[id] = setTimeout(function () {
+      var want = liked[id] ? 1 : 0, have = sent[id] ? 1 : 0;
+      if (want === have) return;
+      getJSON(API + '/likes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id, d: want ? 1 : -1 }) })
+        .then(function (j) { if (j._status === 429) queueSend(id, 1500); else if (j.ok) { if (want) sent[id] = 1; else delete sent[id]; } })
+        .catch(function () {});
+    }, wait || 900);
+  }
+  function toggleHeart(id) { setHeart(id, !liked[id]); }
+  getJSON(API + '/likes').then(function (j) { counts = j.counts || {}; repaint(); }).catch(function () {});
+
   /* ---------- lazy image loading ---------- */
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
@@ -21,6 +74,7 @@
 
   /* ---------- build a grid ---------- */
   function tile(p, base, list, i, label) {
+    var wrap = document.createElement('div'); wrap.className = 'tile-wrap';
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tile';
     b.setAttribute('aria-label', 'Open ' + label + ' photo ' + (i + 1));
@@ -33,11 +87,13 @@
     b.appendChild(img);
     b.addEventListener('click', function () { openLb(list, i); });
     lazy(img);
-    return b;
+    wrap.appendChild(b);
+    wrap.appendChild(heartBtn(list[i].id, 'on-tile'));
+    return wrap;
   }
 
-  function fillGrid(grid, photos, base, label, moreHost) {
-    var list = photos.map(function (p) { return { src: base + p.l, c: p.c || '' }; });
+  function fillGrid(grid, photos, base, label, moreHost, key) {
+    var list = photos.map(function (p) { return { src: base + p.l, c: p.c || '', id: 'p:' + key + '/' + p.id }; });
     var shown = Math.min(FIRST, photos.length);
     for (var i = 0; i < shown; i++) grid.appendChild(tile(photos[i], base, list, i, label));
     if (photos.length > shown) {
@@ -68,7 +124,7 @@
     s.appendChild(g);
     host.appendChild(s);
     rv(s.querySelector('.chapter-head'));
-    fillGrid(g, c.photos, 'img/' + c.key + '/', c.title, s);
+    fillGrid(g, c.photos, 'img/' + c.key + '/', c.title, s, c.key);
   });
 
   /* ---------- videos: inline, muted until tapped ---------- */
@@ -97,7 +153,7 @@
         btn.textContent = el.muted ? 'Tap for sound' : 'Mute';
       }
       el.addEventListener('click', toggle); btn.addEventListener('click', toggle);
-      w.appendChild(el); w.appendChild(btn);
+      w.appendChild(el); w.appendChild(btn); w.appendChild(heartBtn('v:' + v.id, 'on-video'));
       if (v.w > v.h) w.classList.add('wide');
       var fig = document.createElement('figure'); fig.className = 'vfig'; if (v.w > v.h) fig.classList.add('wide');
       fig.appendChild(w);
@@ -112,8 +168,88 @@
   if (D.guests && D.guests.length) {
     n++; $('guestsNum').textContent = pad(n);
     var gs = $('guests'); gs.hidden = false;
-    fillGrid($('guestGrid'), D.guests, 'img/guests/', 'guest', gs);
+    fillGrid($('guestGrid'), D.guests, 'img/guests/', 'guest', gs, 'guests');
   }
+
+  /* ---------- wishes for the couple (saved by the site's /api/wishes function) ---------- */
+  (function () {
+    var sec = $('wishes'); if (!sec) return;
+    n++; $('wishesNum').textContent = pad(n);
+    var form = $('wishForm'), list = $('wishList'), more = $('wishMore'), status = $('wStatus');
+    var nameIn = $('wName'), msgIn = $('wMsg'), left = $('wLeft'), send = form.querySelector('.wish-send');
+    var admin = ''; try {
+      var m = location.search.match(/[?&]admin=([^&]+)/);
+      if (m) { admin = decodeURIComponent(m[1]); localStorage.setItem('fe-admin', admin); history.replaceState(null, '', location.pathname + location.hash); }
+      else admin = localStorage.getItem('fe-admin') || '';
+      nameIn.value = localStorage.getItem('fe-name') || '';
+    } catch (e) {}
+    var all = [], shown = 0, PAGE = 10;
+    function ago(t) {
+      var s = (Date.now() - t) / 1000;
+      if (s < 60) return 'just now';
+      if (s < 3600) return Math.floor(s / 60) + ' min ago';
+      if (s < 86400) return Math.floor(s / 3600) + (s < 7200 ? ' hour ago' : ' hours ago');
+      if (s < 86400 * 7) return Math.floor(s / 86400) + (s < 172800 ? ' day ago' : ' days ago');
+      return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+    function card(w, fresh) {
+      var li = document.createElement('li'); li.className = 'wish' + (fresh ? ' fresh' : '');
+      var q = document.createElement('p'); q.className = 'wish-msg'; q.textContent = w.msg;
+      var by = document.createElement('p'); by.className = 'wish-by';
+      var nm = document.createElement('span'); nm.textContent = w.name;
+      var tm = document.createElement('time'); tm.textContent = ago(w.at); tm.dateTime = new Date(w.at).toISOString();
+      by.appendChild(nm); by.appendChild(tm);
+      li.appendChild(q); li.appendChild(by);
+      if (admin) {
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'wish-x'; x.textContent = 'Remove';
+        x.addEventListener('click', function () {
+          if (!confirm('Remove this wish from the page?')) return;
+          getJSON(API + '/wishes?id=' + encodeURIComponent(w.id), { method: 'DELETE', headers: { 'x-admin-key': admin } })
+            .then(function (j) { if (j.ok) li.remove(); else alert(j.error || 'Could not remove it.'); })
+            .catch(function () { alert('Could not remove it.'); });
+        });
+        li.appendChild(x);
+      }
+      return li;
+    }
+    function showMore() {
+      var end = Math.min(all.length, shown + PAGE);
+      for (; shown < end; shown++) list.appendChild(card(all[shown]));
+      more.hidden = shown >= all.length;
+    }
+    function empty() { if (!all.length) { list.innerHTML = '<li class="wish-empty">Be the first to leave a wish ♡</li>'; } }
+    more.addEventListener('click', showMore);
+    msgIn.addEventListener('input', function () { left.textContent = 600 - msgIn.value.length; });
+    var live = true;
+    getJSON(API + '/wishes').then(function (j) { all = j.wishes || []; empty(); showMore(); })
+      .catch(function () {
+        live = false;
+        list.innerHTML = '<li class="wish-empty">Wishes open once the page is live on its own web address.</li>';
+      });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameIn.value.trim(), msg = msgIn.value.trim();
+      if (!name) { status.textContent = 'Please add your name.'; nameIn.focus(); return; }
+      if (!msg) { status.textContent = 'Please write your wish.'; msgIn.focus(); return; }
+      if (!live) { status.textContent = 'Wishes open once the page is live on its own web address.'; return; }
+      send.disabled = true; status.textContent = 'Sending…';
+      getJSON(API + '/wishes', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: name, msg: msg, website: form.website.value }) })
+        .then(function (j) {
+          if (j.error) { status.textContent = j.error; return; }
+          try { localStorage.setItem('fe-name', name); } catch (e2) {}
+          msgIn.value = ''; left.textContent = '600';
+          status.textContent = 'Thank you — your wish has been added ♡';
+          if (j.wish) {
+            if (!all.length) list.innerHTML = '';
+            all.unshift(j.wish); shown++;
+            list.insertBefore(card(j.wish, true), list.firstChild);
+          }
+        })
+        .catch(function () { status.textContent = 'That didn’t go through. Please check your connection and try again.'; })
+        .then(function () { send.disabled = false; });
+    });
+  })();
 
   rv(document.querySelector('.note'));
   rv(document.querySelector('.closing h2'));
@@ -190,6 +326,12 @@
   /* ---------- lightbox with swipe ---------- */
   var lb = $('lb'), track = $('lbTrack'), count = $('lbCount'), cap = $('lbCap');
   var cur = { list: [], i: 0 }, slides = [];
+  var lbHeart = heartBtn('', 'in-lb'); $('lbHeartSlot').appendChild(lbHeart);
+  var burst = document.createElement('div'); burst.className = 'burst'; burst.innerHTML = HEART; lb.appendChild(burst);
+  function likeHere() {
+    setHeart(cur.list[cur.i].id, true);
+    burst.classList.remove('go'); void burst.offsetWidth; burst.classList.add('go');
+  }
   for (var k = 0; k < 3; k++) {
     var sl = document.createElement('div'); sl.className = 'lb-slide';
     var im = document.createElement('img'); im.alt = ''; im.decoding = 'async';
@@ -203,6 +345,7 @@
     setSrc(slides[0], u(i - 1)); setSrc(slides[1], u(i)); setSrc(slides[2], u(i + 1));
     slides[1].alt = L[i].c || ('Photo ' + (i + 1) + ' of ' + L.length);
     cap.textContent = L[i].c;
+    lbHeart.dataset.id = L[i].id; paintHeart(lbHeart);
     count.textContent = (i + 1) + ' / ' + L.length;
     track.style.transition = 'none';
     track.style.transform = 'translateX(-100%)';
@@ -254,9 +397,16 @@
     if (axis === 'x') track.style.transform = 'translateX(calc(-100% + ' + dx + 'px))';
     else track.style.transform = 'translateX(-100%) translateY(' + Math.max(0, dy) + 'px)';
   }, { passive: true });
+  var lastTap = 0;
+  lb.addEventListener('dblclick', function (e) { if (e.target === slides[1]) likeHere(); });
   lb.addEventListener('touchend', function (e) {
     if (!drag) return; drag = false;
     var dy = (e.changedTouches[0].clientY - sy);
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && e.target === slides[1]) {
+      var now = Date.now();
+      if (now - lastTap < 320) { lastTap = 0; likeHere(); e.preventDefault(); snap(); return; }
+      lastTap = now;
+    }
     if (axis === 'x' && Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
     else if (axis === 'y' && dy > 110) closeLb();
     else snap();

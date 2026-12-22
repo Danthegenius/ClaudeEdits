@@ -14,3 +14,14 @@ It is built from `intro-src/intro.js` with three.js bundled in:
 
     npm i three esbuild        # in any folder
     node intro-src/build.mjs <that folder>
+
+## Wishes and hearts
+
+Guests can leave a wish (section "Wishes for the Couple") and send a heart to any photo or video
+(tap the heart, or double-tap a photo in the full-screen viewer). Both are saved by two small Netlify
+Functions in `netlify/functions/` using Netlify Blobs, so they only work on the Netlify site, not in
+a plain file preview. Nothing to set up beyond connecting the repo to Netlify.
+
+Removing a wish: in Netlify, go to Site configuration → Environment variables, add `ADMIN_KEY` with a
+long secret phrase of your own, and redeploy. Then open `https://<your-site>/?admin=<that phrase>` once on
+your phone; every wish shows a "Remove" button on that phone from then on.

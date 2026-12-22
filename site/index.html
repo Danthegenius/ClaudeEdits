@@ -73,6 +73,22 @@
     <div class="chapter-head"><span class="num" id="guestsNum"></span><h2>Through Your Eyes</h2><p class="hint">Photos shared by our guests</p></div>
     <div class="grid" id="guestGrid"></div>
   </section>
+
+  <section class="wishes" id="wishes">
+    <div class="chapter-head"><span class="num" id="wishesNum"></span><h2>Wishes for the Couple</h2>
+      <p class="intro">Leave a prayer, a blessing or a few kind words for Aunty Faith &amp; Uncle Ernest.</p></div>
+    <form class="wish-form" id="wishForm" novalidate>
+      <label class="sr" for="wName">Your name</label>
+      <input id="wName" name="name" maxlength="40" placeholder="Your name" autocomplete="name">
+      <label class="sr" for="wMsg">Your wish</label>
+      <textarea id="wMsg" name="msg" maxlength="600" rows="4" placeholder="Write your wish for the couple…"></textarea>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="wish-row"><span class="wish-left" id="wLeft" aria-hidden="true">600</span><button class="wish-send" type="submit">Send your wish</button></div>
+      <p class="wish-status" id="wStatus" role="status" aria-live="polite"></p>
+    </form>
+    <ul class="wish-list" id="wishList"></ul>
+    <button class="more" id="wishMore" type="button" hidden>Show more wishes</button>
+  </section>
 </main>
 
 
@@ -99,7 +115,7 @@
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
   <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
   <button class="lb-nav next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
-  <div class="lb-foot"><p class="lb-cap" id="lbCap"></p><p class="lb-count" id="lbCount"></p></div>
+  <div class="lb-foot"><p class="lb-cap" id="lbCap"></p><div class="lb-meta"><span id="lbHeartSlot"></span><p class="lb-count" id="lbCount"></p></div><p class="lb-tip">Double-tap a photo to send a heart</p></div>
 </div>
 
 <script src="data.js"></script>
