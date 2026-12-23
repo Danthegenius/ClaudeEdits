@@ -1,0 +1,5 @@
+# The thank-you e-card is its own Netlify site, separate from the wedding page.
+# In Netlify set Base directory to "ecard"; this file then tells it what to publish.
+[build]
+  publish = "."
+  command = ""
