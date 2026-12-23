@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adebola Daniel portfolio</title>
+<meta name="claude:search" content="Portfolio of Adebola Daniel, who works as WebDoc Labs: websites, video edits, social media management, design and automation. The first screen is a video-editing timeline whose clips are real projects; pick a clip to see it in the monitor. Visitors open full-page site previews, try live demos and play the videos. Marigold yellow, black and blue.">
+<meta name="description" content="Websites, video edits and social media by Adebola Daniel, WebDoc Labs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffc21a;--k:#15130e;--b:#2340e8;--w:#fff;--g:#5d584c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--w);color:var(--k);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800;font-stretch:112%;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,4.3vw,52px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:62ch}img,video{display:block;max-width:100%}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.yel{background:var(--y)}.blk{background:var(--k);color:#fff}.blu{background:var(--b);color:#fff}
+.blk :focus-visible,.blu :focus-visible{outline-color:var(--y)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;align-items:center;margin-bottom:clamp(20px,3vw,40px)}
+nav b{font-size:18px}nav div{display:flex;flex-wrap:wrap;gap:0 20px}nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+.hero{padding-top:12px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top p{margin:18px 0 24px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:2px solid currentColor;border-radius:6px;background:none;font-weight:700;text-decoration:none}
+.btn.f{background:var(--k);color:#fff;border-color:var(--k)}.blu .btn.f{background:var(--y);color:var(--k);border-color:var(--y)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.mon{background:var(--k);border-radius:10px;padding:10px 10px 0;color:#fff;border:0;width:100%;text-align:left;display:block}
+.mon img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:4px;background:#000}
+.mon span{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;font-size:14px;font-weight:600}
+.tl{background:var(--k);border-radius:10px;margin-top:22px;padding:12px;color:#fff;position:relative}
+.trk{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;margin-block:6px;font-size:14px;font-weight:600}
+.clips{display:flex;gap:4px;height:58px}
+.clips button{flex:var(--f) 1 0;border:2px solid transparent;border-radius:5px;padding:0;background:#333 center 38%/cover;overflow:hidden}
+.clips button[aria-pressed=true]{border-color:var(--y)}
+.lane{position:absolute;left:88px;right:12px;top:0;bottom:0;pointer-events:none}
+.head{position:absolute;top:0;bottom:0;width:2px;background:var(--y);left:0}.head:before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top-color:var(--y)}
+.sec{display:grid;gap:12px;margin-bottom:clamp(24px,3vw,40px)}
+.sites{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px}
+.site{grid-column:span 2;display:flex;flex-direction:column;gap:10px;align-items:flex-start}.site.big{grid-column:span 3}
+.site .pic{width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:#eee;box-shadow:0 0 0 1px #0002}
+.site .pic img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .3s}
+.site .pic:hover img{transform:scale(1.03)}
+.site p{color:var(--g)}.site .btn{margin-top:auto}
+.lock{background:var(--k);width:100%;aspect-ratio:16/10;border-radius:8px;display:grid;place-items:center}.lock svg{width:22%;fill:none;stroke:var(--y);stroke-width:2}
+.vids{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.62fr);gap:clamp(20px,4vw,48px);align-items:start}
+.vids video{width:100%;border-radius:8px;background:#000}.vids h3{margin:16px 0 6px}.blk p{color:#d8d3c5}
+.soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.soc ul{list-style:none;margin:20px 0 0;padding:0;border-top:2px solid}.soc li{padding:12px 0;border-bottom:2px solid;font-weight:600}
+.soc li span{display:block;font-weight:400}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.posts img{width:100%;border-radius:6px}.posts figure{margin:0}figcaption{font-size:14px;padding-top:6px}
+.auto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.auto div{border-top:4px solid var(--b);padding-top:14px}.auto p{color:var(--g);margin:8px 0}.auto a{font-weight:700;display:inline-flex;min-height:44px;align-items:center}
+.con p{font-size:18px;margin:16px 0 24px}.con small{display:block;font-size:16px;margin-top:20px}
+dialog{border:0;padding:0;width:min(1100px,96vw);height:92vh;height:92dvh;max-width:none;max-height:none;border-radius:10px;background:var(--k);color:#fff;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#000b}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 16px}dialog header button{min-height:44px}
+#body{flex:1;overflow:auto;background:#fff}#body img{width:100%}#body iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:820px){.top,.vids,.soc{grid-template-columns:minmax(0,1fr)}.site,.site.big{grid-column:span 3}.auto{grid-template-columns:minmax(0,1fr)}.vids>div:last-child{max-width:340px}}
+@media(max-width:560px){.site,.site.big{grid-column:span 6}.clips{height:44px}.trk{grid-template-columns:58px minmax(0,1fr);font-size:13px}.lane{left:70px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site .pic img{transition:none}}
+</style>
+</head>
+<body>
+<header class="band yel hero"><div class="in">
+<nav><b>Adebola Daniel</b><div><a href="#websites">Websites</a><a href="#video">Video</a><a href="#social">Social media</a><a href="#automation">Automation</a><a href="#contact">Contact</a></div></nav>
+<div class="top"><div>
+<h1>I build websites, edit video and run social media pages.</h1>
+<p>I’m Adebola Daniel, working as WebDoc Labs from Ile-Ife, Nigeria. Everything on this timeline is something I made. Pick a clip to see it.</p>
+<div class="row"><a class="btn f" href="#websites">See the work</a><a class="btn" href="https://wa.me/2347042843228">WhatsApp me</a></div>
+</div>
+<button class="mon" id="mon" type="button"><img id="mi" src="img/wedding.webp" alt=""><span><b id="mt">Faith &amp; Ernest</b><b id="mk">Open</b></span></button>
+</div>
+<div class="tl" id="tl"><div class="lane"><div class="head" id="head"></div></div></div>
+</div></header>
+
+<main>
+<section class="band" id="websites"><div class="in"><div class="sec"><h2>Websites</h2><p>Client sites, celebration pages and web apps. Open a full-page preview, or try the ones marked live.</p></div><div class="sites" id="sites"></div></div></section>
+
+<section class="band blk" id="video"><div class="in"><div class="sec"><h2>Video editing</h2><p>Reels, promos and event recaps, cut for the platform they are posted on.</p></div>
+<div class="vids">
+<div><video controls playsinline preload="none" poster="img/retreat.jpg" src="video/retreat.mp4"></video><h3>Fresh Focus, December Retreat 2026</h3><p>A 37-second church retreat promo with kinetic type cut to the sermon. Delivered wide for YouTube and vertical for Reels, with covers for both.</p></div>
+<div><video controls playsinline preload="none" poster="img/bloom.jpg" src="video/bloom.mp4"></video><h3>Bloom Hangout 2.0, behind the scenes</h3><p>A 25-second Reel for Mela Creations, from storyboard to final cut.</p></div>
+</div></div></section>
+
+<section class="band yel" id="social"><div class="in soc">
+<div><h2>Social media management</h2><p style="margin-top:16px">I manage Instagram for Mela Creations, an event planning and hosting brand in Austin, Texas, from strategy to the finished post.</p>
+<ul><li>Page audit and growth playbook<span>What to fix first, and why</span></li><li>90-day Instagram plan<span>Run in monthly blocks with a tracker</span></li><li>Content calendars<span>Daily posts planned a month ahead</span></li><li>Scripts and filming guides<span>So the client knows exactly what to record</span></li><li>Posts, Stories, carousels and Reels<span>Designed and edited in the brand’s style</span></li></ul></div>
+<div class="posts">
+<figure><img src="img/g-month.webp" alt="Happy new month December post for Mela Creations" loading="lazy"><figcaption>Mela Creations, monthly post</figcaption></figure>
+<figure><img src="img/g-plan.webp" alt="Carousel slide showing an event running order" loading="lazy"><figcaption>Mela Creations, case study carousel</figcaption></figure>
+<figure><img src="img/g-crush.webp" alt="Hiring flier for Crush Eduplace" loading="lazy"><figcaption>Crush Eduplace, hiring flier</figcaption></figure>
+<figure><img src="img/g-jade.webp" alt="Pink and gold JC monogram for Jade Crafts" loading="lazy"><figcaption>Jade Crafts, brand monogram</figcaption></figure>
+</div></div></section>
+
+<section class="band" id="automation"><div class="in"><div class="sec"><h2>Automation and AI</h2></div><div class="auto">
+<div><h3>APEX Scanner</h3><p>A Python bot that watches a trading watchlist for one price pattern and sends a Telegram alert. It flags setups and never places trades.</p><a href="https://github.com/Danthegenius/Webdocslk">Code on GitHub</a></div>
+<div><h3>Prompt systems</h3><p>Documented prompt workflows for finance, cybersecurity and business, each with the reasoning behind its structure.</p><a href="https://github.com/Danthegenius/prompt-engineering-portfolio">Read them on GitHub</a></div>
+<div><h3>Resolution Intelligence</h3><p>A replay of a bank incident, showing how complaints across channels could be spotted and resolved together. Uses synthetic data.</p><a href="#websites" data-open="incident">Try the demo</a></div>
+</div></div></section>
+</main>
+
+<footer class="band blu con" id="contact"><div class="in"><h2>Have something you want made?</h2><p>Tell me about the site, video or page you have in mind.</p>
+<div class="row"><a class="btn f" href="https://wa.me/2347042843228">WhatsApp</a><a class="btn" href="mailto:webdoclabs@gmail.com">Email</a></div>
+<small>+234 704 284 3228 · webdoclabs@gmail.com<br>Adebola Daniel, WebDoc Labs</small></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><header><h3 id="dt"></h3><button class="btn" id="dx" type="button">Close</button></header><div id="body" tabindex="0"></div></dialog>
+<script>
+{
+const W=[
+{id:'wedding',t:'Faith & Ernest',i:'wedding',d:'A wedding keepsake site with a 3D opening, photo chapters, video, music and a guest wishes wall.',full:['wedding-full'],big:1},
+{id:'church',t:'DLBC New England',i:'church-index',d:'A ten-page church website for ten assemblies: sermons, locations, registration, Bible reader and giving.',full:['church-index-full','church-register'],big:1},
+{id:'mela',t:'Mela Creations Texas',i:'mela',d:'A business site for a luxury event planner in Austin, with services, gallery and a booking form.',full:['mela-full'],big:1},
+{id:'adenike',t:'Adenike’s birthday',lock:1,d:'A birthday site made for one person. Its words and photos are private, so it stays locked here.',big:1},
+{id:'ecard',t:'Adegboye thank-you card',i:'ecard',d:'An envelope that opens into a family’s thank-you note, with falling petals.',live:'demos/ecard/index.html'},
+{id:'zoetrope',t:'The Zoetrope',i:'zoetrope',d:'A 3D gallery concept: a rotating tower of eight imagined websites.',live:'demos/zoetrope.html'},
+{id:'incident',t:'Resolution Intelligence',i:'incident',d:'An animated product demo that replays a bank incident minute by minute.',live:'demos/incident.html'},
+{id:'patience',t:'For Patience',i:'patience',d:'A soft white birthday page with a letter, photo frames and a playlist.',full:['patience']},
+{id:'adeola',t:'Happy 30th, Adeola',i:'adeola',d:'A birthday page where you scratch gold foil off each photo to read a message.',full:['adeola']},
+{id:'jamb',t:'JAMB 2027 practice',i:'jamb',d:'A timed exam simulator with four subjects, study notes and progress tracking.',full:['jamb']},
+{id:'workout',t:'Workout moves guide',i:'workout',d:'A four-day training guide with every exercise drawn and animated.',full:['workout'],big:1},
+{id:'run',t:'Night run story card',i:'run',d:'Turns a run’s stats and a photo into a card ready for Stories.',full:['run'],big:1}];
+const V={retreat:{t:'Fresh Focus promo',src:'img/retreat.jpg',go:'#video'},bloom:{t:'Bloom Hangout Reel',src:'img/bloom.jpg',go:'#video'},month:{t:'Mela monthly post',src:'img/g-month.webp',go:'#social'},plan:{t:'Case study carousel',src:'img/g-plan.webp',go:'#social'},crush:{t:'Crush Eduplace flier',src:'img/g-crush.webp',go:'#social'},jade:{t:'Jade Crafts monogram',src:'img/g-jade.webp',go:'#social'}};
+const $=i=>document.getElementById(i),get=id=>W.find(w=>w.id===id);
+$('sites').innerHTML=W.map(w=>`<article class="site${w.big?' big':''}">${w.lock?'<div class="lock"><svg viewBox="0 0 24 24" role="img" aria-label="Locked"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>':`<button class="pic" type="button" data-open="${w.id}" aria-label="Open ${w.t}"><img src="img/${w.i}.webp" alt="" loading="lazy"></button>`}<h3>${w.t}</h3><p>${w.d}</p>${w.lock?'':`<button class="btn" type="button" data-open="${w.id}">${w.live?'Try it live':'View preview'}</button>`}</article>`).join('');
+const T=[['Websites',[['wedding',3],['church',2],['mela',3],['zoetrope',2],['ecard',2]]],['Video',[['retreat',5],['bloom',3]]],['Social',[['month',2],['plan',2],['crush',3],['jade',2]]]];
+const src=id=>V[id]?V[id].src:`img/${get(id).i}.webp`;
+$('tl').insertAdjacentHTML('beforeend',T.map(([n,c])=>`<div class="trk"><span>${n}</span><div class="clips">${c.map(([id,f])=>`<button type="button" data-clip="${id}" style="--f:${f};background-image:url(${src(id)})" aria-label="${(V[id]||get(id)).t}" aria-pressed="false"></button>`).join('')}</div></div>`).join(''));
+let cur='wedding';const order=['wedding','retreat','month','church','bloom','plan','mela','crush','zoetrope','jade','ecard'];
+const head=()=>{const b=document.querySelector(`[data-clip=${cur}]`),l=$('head').parentNode.getBoundingClientRect(),r=b.getBoundingClientRect();$('head').style.left=r.left-l.left+r.width/2+'px'};
+const show=id=>{cur=id;$('mi').src=src(id);$('mt').textContent=(V[id]||get(id)).t;$('mk').textContent=V[id]?'Go to it':'Open';document.querySelectorAll('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.clip===id));head()};
+show(cur);addEventListener('resize',head);
+let auto=matchMedia('(prefers-reduced-motion: reduce)').matches?0:setInterval(()=>show(order[(order.indexOf(cur)+1)%order.length]),3200);
+const stop=()=>{clearInterval(auto)};
+const open=id=>{stop();const w=get(id);$('dt').textContent=w.t;const b=$('body');b.replaceChildren();if(w.live){const f=document.createElement('iframe');f.src=w.live;f.title=w.t;b.append(f)}else w.full.forEach(n=>{const m=new Image;m.src=`img/${n}.webp`;m.alt=`Preview of ${w.t}`;b.append(m)});$('dlg').showModal();b.scrollTop=0};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-clip]'),o=e.target.closest('[data-open]');if(c){stop();show(c.dataset.clip)}else if(o){e.preventDefault();open(o.dataset.open)}});
+$('mon').addEventListener('focus',stop);$('mon').addEventListener('pointerenter',stop);
+$('mon').onclick=()=>{stop();V[cur]?document.querySelector(V[cur].go).scrollIntoView():open(cur)};
+$('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>$('body').replaceChildren());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+}
+</script>
+</body>
+</html>

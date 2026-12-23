@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A thank-you from the Adegboye family</title>
+<meta name="description" content="A note of thanks from the Adegboye family for celebrating the wedding of Faith and Ernest, 18 December 2026.">
+<meta name="theme-color" content="#0d4a38">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A thank-you from the Adegboye family">
+<meta property="og:description" content="Tap to open your card. Faith &amp; Ernest · 18 · 12 · 2026">
+<meta property="og:image" content="card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="couple.webp">
+<style>
+:root{--ivory:#faf8f2;--emerald:#0d4a38;--purple:#4a2d6b;--gold:#c6a15b;--ink:#1f2a26;--serif:'Cormorant Garamond',Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:#08301f}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;min-height:100dvh;font-family:var(--sans);color:var(--ivory);
+  background:radial-gradient(circle at 50% 30%,#156b51 0%,var(--emerald) 45%,#08301f 100%) no-repeat #08301f;
+  display:flex;align-items:center;justify-content:center;padding:32px 16px max(40px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--ivory);outline-offset:4px}
+.stage{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+/* envelope */
+.front{display:flex;flex-direction:column;align-items:center;gap:28px;width:100%}
+.kicker{margin:0;font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#d9bd84}
+.env{position:relative;width:100%;max-width:360px;aspect-ratio:3/2;border:0;padding:0;border-radius:10px;background:linear-gradient(160deg,#f3eee1,#e7dfcb);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;animation:float 4s ease-in-out infinite}
+.flap{position:absolute;left:0;right:0;top:0;height:58%;background:var(--purple);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.seal{position:absolute;left:50%;top:58%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e2c486,var(--gold) 55%,#9c7a3c);box-shadow:0 6px 14px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.08em;color:#3a2a10;
+  animation:seal .9s cubic-bezier(.2,1.4,.4,1) .3s both;transition:transform .4s,opacity .4s}
+.for{position:absolute;left:0;right:0;bottom:18px;margin:0;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--purple)}
+.opening .env{animation:none}
+.opening .seal{transform:scale(.4);opacity:0}
+.opening .flap{transform:rotateX(180deg)}
+.front h1{margin:0;font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.15}
+.date{margin:8px 0 0;font-size:14px;color:rgba(250,248,242,.78)}
+.btn{min-height:52px;padding:0 34px;border:0;border-radius:999px;background:var(--gold);color:#1d1a12;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+
+/* card */
+.inside{display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+.card{width:100%;padding:10px;background:var(--ivory);border-radius:6px;box-shadow:0 34px 70px -24px rgba(0,0,0,.65);color:var(--ink);animation:rise 1s cubic-bezier(.2,1,.3,1)}
+.b1{border:2px solid var(--gold);padding:6px}
+.b2{border:1px solid var(--gold);padding:30px 22px 26px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.grate{margin:0;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--purple)}
+.mono{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px;letter-spacing:.2em;font-weight:500;color:#8a6524}
+.mono i{display:block;width:48px;height:1px;background:var(--gold)}
+.card h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(46px,13vw,68px);line-height:.95;color:var(--emerald);white-space:nowrap}
+.photo{width:100%;padding:5px;border:1px solid var(--gold);background:#fff}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 35%}
+.msg{margin:4px 0 0;font-family:var(--serif);font-size:21px;line-height:1.45}
+.msg b{font-style:italic;font-weight:600;color:var(--emerald)}
+.sign{display:flex;flex-direction:column;gap:2px}
+.sign p{margin:0;font-family:var(--serif)}
+.sign .w{font-style:italic;font-size:18px;color:var(--purple)}
+.sign .n{font-size:27px;font-weight:600;color:var(--emerald)}
+.foot{margin:6px 0 0;font-size:11px;font-weight:500;letter-spacing:.26em;color:#6b5a3a}
+.fade{animation:fade 1s ease .5s both}
+.ghost{min-height:44px;padding:0 22px;border:1px solid rgba(250,248,242,.5);border-radius:999px;background:transparent;color:var(--ivory);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+
+/* petals */
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.petals span{position:absolute;top:-20px;width:10px;height:14px;border-radius:60% 0 60% 0;background:var(--gold);opacity:.8;animation:fall linear forwards}
+.petals span:nth-child(3n){background:#b9a3d6}
+.petals span:nth-child(3n+1){background:#faf8f2}
+
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes seal{from{transform:scale(.6) rotate(-20deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}}
+@keyframes fade{from{opacity:0}}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.env,.seal,.card,.fade{animation:none}.flap,.seal{transition:none}.petals{display:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="front" id="front">
+    <p class="kicker">You have a card</p>
+    <button class="env" id="env" type="button" aria-label="Open your card">
+      <span class="flap"></span>
+      <span class="seal" aria-hidden="true">F | E</span>
+      <span class="for">For you, with love</span>
+    </button>
+    <div>
+      <h1>A note of thanks from the Adegboye family</h1>
+      <p class="date">Faith &amp; Ernest · 18 · 12 · 2026</p>
+    </div>
+    <button class="btn" id="open" type="button">Open your card</button>
+  </section>
+
+  <section class="inside" id="inside" hidden>
+    <article class="card">
+      <div class="b1"><div class="b2">
+        <p class="grate fade">With grateful hearts</p>
+        <div class="mono" aria-hidden="true"><i></i>F | E<i></i></div>
+        <h2>Thank You</h2>
+        <div class="photo"><img src="couple.webp" width="1000" height="467" alt="Faith and Ernest seated before their F | E monogram"></div>
+        <p class="msg fade">To every family member, friend and well-wisher who prayed, travelled, danced and celebrated with us at the wedding of our daughter, <b>Faith</b>, to <b>Ernest</b>, thank you. Your love made the day complete. May God bless you abundantly.</p>
+        <div class="sign fade">
+          <p class="w">With love and gratitude,</p>
+          <p class="n">The Adegboye Family</p>
+        </div>
+        <p class="foot">FAITH &amp; ERNEST · 18 · 12 · 2026</p>
+      </div></div>
+    </article>
+    <button class="ghost" id="close" type="button">Close the card</button>
+  </section>
+</main>
+<div class="petals" id="petals" aria-hidden="true"></div>
+<script>
+(function () {
+  var front = document.getElementById('front'), inside = document.getElementById('inside');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function petals() {
+    if (calm.matches) return;
+    var box = document.getElementById('petals'); box.innerHTML = '';
+    for (var i = 0; i < 36; i++) {
+      var s = document.createElement('span');
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      s.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      s.style.animationDuration = (3 + Math.random() * 3) + 's';
+      s.style.animationDelay = (Math.random() * 1.2) + 's';
+      box.appendChild(s);
+    }
+    setTimeout(function () { box.innerHTML = ''; }, 7500);
+  }
+  function open() {
+    front.classList.add('opening');
+    setTimeout(function () {
+      front.hidden = true; front.classList.remove('opening');
+      inside.hidden = false; window.scrollTo(0, 0); petals();
+      document.getElementById('close').focus({ preventScroll: true });
+    }, calm.matches ? 0 : 750);
+  }
+  function close() { inside.hidden = true; front.hidden = false; document.getElementById('open').focus(); }
+  document.getElementById('env').addEventListener('click', open);
+  document.getElementById('open').addEventListener('click', open);
+  document.getElementById('close').addEventListener('click', close);
+})();
+</script>
+</body>
+</html>

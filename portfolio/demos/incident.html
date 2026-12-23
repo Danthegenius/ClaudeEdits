@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resolution Intelligence – Incident Replay</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--sf:#fff;--ink:#14202b;--mu:#5d6b78;--ln:#d9dfe5;--red:#d62839;--redbg:#fde8ea;--teal:#0f8b8d;--tealbg:#dff3f3;--amb:#b7791f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--sf:#17212b;--ink:#e8eef3;--mu:#93a3b2;--ln:#2a3844;--red:#ff6070;--redbg:#3a1a20;--teal:#4fd1c5;--tealbg:#12312f;--amb:#f6ad55}}
+:root[data-theme="dark"]{--bg:#0f161d;--sf:#17212b;--ink:#e8eef3;--mu:#93a3b2;--ln:#2a3844;--red:#ff6070;--redbg:#3a1a20;--teal:#4fd1c5;--tealbg:#12312f;--amb:#f6ad55}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:22px}
+.sub{color:var(--mu);font-size:13px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;font-weight:600;border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input[type=range]{width:160px;accent-color:var(--red)}
+.clock{font-weight:600;font-variant-numeric:tabular-nums;min-width:48px}
+.grid{display:grid;gap:14px;grid-template-columns:1.15fr 1fr;grid-template-areas:"chart panel" "feed panel"}
+@media(max-width:760px){.grid{grid-template-columns:1fr;grid-template-areas:"chart" "panel" "feed"}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px}
+#chart{grid-area:chart}#panel{grid-area:panel}#feed{grid-area:feed}
+h2{font-size:16px;margin-bottom:8px}
+svg{width:100%;height:auto;display:block}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.st{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--ln);color:var(--mu)}
+.st.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.st.done{border-color:var(--teal);color:var(--teal)}
+.alert{background:var(--redbg);border-left:4px solid var(--red);padding:10px 12px;border-radius:6px;margin-bottom:10px}
+.ok{background:var(--tealbg);border-left:4px solid var(--teal);padding:10px 12px;border-radius:6px;margin-bottom:10px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.kv div{border:1px solid var(--ln);border-radius:8px;padding:8px}
+.kv b{display:block;font-size:19px;font-family:'Bricolage Grotesque',Figtree,sans-serif}
+.kv span{font-size:12px;color:var(--mu)}
+.ag{border-top:1px solid var(--ln);padding:8px 0}
+.ag:first-of-type{border-top:0}
+.ag b{display:inline-block;min-width:92px}
+.msg{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:6px}
+.item{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--ln);font-size:14px}
+.item:first-of-type{border-top:0}
+.ch{flex:0 0 52px;font-size:12px;font-weight:600;color:var(--mu)}
+.tag{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--bg);color:var(--mu);white-space:nowrap;align-self:flex-start}
+.tag.t{background:var(--redbg);color:var(--red)}
+.note{font-size:12px;color:var(--mu);margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.alert{animation:pulse 1.2s 2}@keyframes pulse{50%{box-shadow:0 0 0 6px var(--redbg)}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>Resolution Intelligence</h1><div class="sub">Replay of a synthetic incident: transfers debited but not credited</div></div>
+  <div class="ctl">
+    <span class="clock" id="clock">08:30</span>
+    <input type="range" id="scrub" min="0" max="17" value="0" aria-label="Incident timeline">
+    <button class="pri" id="play">Play incident</button>
+    <button id="reset">Restart</button>
+  </div>
+</header>
+<div class="grid">
+  <section class="card" id="chart"><h2>Complaints per 5 minutes, all channels</h2><div id="svgbox"></div></section>
+  <section class="card" id="panel"></section>
+  <section class="card" id="feed"><h2>Incoming complaints</h2><div id="items"></div></section>
+</div>
+<p class="note">All data is synthetic. In production, the feed connects to call transcripts, email, social, app tickets and switch logs; the agents act through the bank's reversal and messaging systems with approval limits.</p>
+</div>
+<script>
+var N=[9,11,8,12,10,9,13,11,10,18,44,87,126,141,133,98,64,41];
+var F=[
+[0,'X','ATM for Ado Ekiti branch no dey dispense cash today','ATM'],
+[1,'Email','Account statement requested 5 days ago, still not received','Statements'],
+[2,'Call','Card block request, call dropped twice','Cards'],
+[4,'App','Login token no dey come at all','Login'],
+[6,'X','Customer care don ignore my DM since Monday','Service'],
+[8,'Call','Please confirm my salary credit','Credits'],
+[9,'X','I sent 150k, debited but beneficiary never get am','Transfers'],
+[10,'App','Transfer pending since 9:16. Money don comot my account','Transfers'],
+[10,'Call','Debit alert came, receiver says nothing yet','Transfers'],
+[11,'X','Transfer failed but I was debited!!','Transfers'],
+[11,'Email','Unreversed debit of ₦85,000 on transfer','Transfers'],
+[12,'X','Another failed transfer. Una dey play?','Transfers'],
+[12,'Call','Supplier payment of ₦420,000 stuck','Transfers'],
+[13,'App','Debited twice for one transfer, abeg help','Transfers'],
+[14,'X','Just got your SMS about the delay, thanks for telling us','Update'],
+[15,'App','Notice says reversal in progress. Appreciate it','Update'],
+[16,'X','Reversal just landed. That was quick','Update'],
+[17,'Call','Confirming my reversal arrived, thank you','Update']];
+var T=['Watch','Detect','Diagnose','Act','Brief'],approved=false,t=0,timer=null;
+function clk(i){var m=510+5*i;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function stage(i){return i>=17?4:i>=14?3:i>=12?2:i>=11?1:0}
+function chart(i){
+  var w=560,h=170,b=w/N.length,mx=150,o='<svg viewBox="0 0 '+w+' '+(h+22)+'" role="img" aria-label="Complaint volume chart">';
+  var y=function(v){return h-v/mx*h};
+  o+='<line x1="0" x2="'+w+'" y1="'+y(25)+'" y2="'+y(25)+'" stroke="var(--amb)" stroke-dasharray="5 4"/><text x="4" y="'+(y(25)-5)+'" font-size="11" fill="var(--amb)">alert threshold</text>';
+  for(var k=0;k<=i;k++){var c=k>=10&&k<=15?'var(--red)':k>15?'var(--teal)':'var(--mu)';
+    o+='<rect x="'+(k*b+3)+'" y="'+y(N[k])+'" width="'+(b-6)+'" height="'+(h-y(N[k]))+'" fill="'+c+'" rx="2"/>'}
+  if(i>=12)o+='<line x1="'+(9*b+b/2)+'" x2="'+(9*b+b/2)+'" y1="0" y2="'+h+'" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="'+(9*b+b/2+5)+'" y="12" font-size="11" fill="var(--ink)">gateway timeouts begin 09:15</text>';
+  if(i>=14)o+='<text x="'+(14*b)+'" y="'+(h+16)+'" font-size="11" fill="var(--teal)">proactive notices sent 09:40</text>';
+  return o+'</svg>'}
+function panel(i){
+  var s=stage(i),o='<div class="steps">';
+  T.forEach(function(n,k){o+='<span class="st '+(k==s?'on':k<s?'done':'')+'">'+n+'</span>'});o+='</div>';
+  if(s==0)return o+'<h2>Watching all channels</h2><p>Volume is within the normal range. 3 small clusters (ATM, statements, login), none systemic.</p>';
+  if(s>=1)o+='<div class="alert"><b>Systemic issue detected, 09:25</b><br>Transfer complaints are 9x baseline and rising across X, calls and app. Severity 94/100.</div>';
+  if(s==1)return o+'<p>Checking system logs for a matching failure.</p>';
+  o+='<h2>Root cause</h2><p>Matches NIP gateway timeouts (error 91) that began 9 minutes after patch v4.2.1 was deployed. Confidence 91%.</p><div class="kv"><div><b>1,184</b><span>transactions affected</span></div><div><b>₦86.4M</b><span>value in limbo</span></div><div><b>3</b><span>channels hit</span></div></div>';
+  if(s==2)return o+'<p>Agents are preparing actions.</p>';
+  o+='<h2>Agents at work</h2><div class="ag"><b>Investigator</b>Traced all 1,184 transactions to the failure point.</div>'
+   +'<div class="ag"><b>Resolver</b>1,102 transfers under ₦500k queued for auto-reversal. 82 above the limit wait for a human.'
+   +(approved?'<div class="ok" style="margin-top:6px">82 approved by ops lead. Reversals sent.</div>':'<br><button class="pri" style="margin-top:6px" onclick="approve()">Approve 82 reversals</button>')+'</div>'
+   +'<div class="ag"><b>Comms</b>Notice sent to 1,184 customers.<div class="msg">We know your transfer did not complete. Your money is safe and the reversal is in progress. No action needed.</div></div>'
+   +'<div class="ag"><b>Compliance</b>Resolution timers started for the regulator deadline.</div>';
+  if(s==4)o+='<div class="ok"><b>Executive brief, 09:55</b><br>Peak of 141 complaints per 5 minutes fell 71% within 20 minutes of the proactive notice. Engineering ticket opened with the patch and gateway evidence attached. Recommended: roll back v4.2.1 and add a transfer-success check before release.</div>';
+  return o}
+function render(i){
+  t=i;document.getElementById('clock').textContent=clk(i);document.getElementById('scrub').value=i;
+  document.getElementById('svgbox').innerHTML=chart(i);document.getElementById('panel').innerHTML=panel(i);
+  var l=F.filter(function(f){return f[0]<=i}).slice(-8).reverse();
+  document.getElementById('items').innerHTML=l.map(function(f){return '<div class="item"><span class="ch">'+f[1]+'</span><span style="flex:1">'+f[2]+'</span><span class="tag '+(f[3]=='Transfers'?'t':'')+'">'+f[3]+'</span></div>'}).join('')}
+function approve(){approved=true;render(t)}
+function stop(){clearInterval(timer);timer=null;document.getElementById('play').textContent='Play incident'}
+document.getElementById('play').onclick=function(){
+  if(timer){stop();return}
+  if(t>=17){approved=false;render(0)}
+  this.textContent='Pause';
+  timer=setInterval(function(){if(t>=17){stop();return}render(t+1)},1100)};
+document.getElementById('reset').onclick=function(){stop();approved=false;render(0)};
+document.getElementById('scrub').oninput=function(){stop();render(+this.value)};
+render(0);
+</script>
+</body>
+</html>
