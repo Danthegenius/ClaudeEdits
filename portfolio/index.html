@@ -47,7 +47,6 @@ nav b{font-size:18px}nav div{display:flex;flex-wrap:wrap;gap:0 20px}nav a{displa
 .site .pic img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .3s}
 .site .pic:hover img{transform:scale(1.03)}
 .site p{color:var(--g)}.site .btn{margin-top:auto}
-.lock{background:var(--k);width:100%;aspect-ratio:16/10;border-radius:8px;display:grid;place-items:center}.lock svg{width:22%;fill:none;stroke:var(--y);stroke-width:2}
 .vids{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,.62fr);gap:clamp(20px,4vw,48px);align-items:start}
 .vids video{width:100%;border-radius:8px;background:#000}.vids h3{margin:16px 0 6px}.blk p{color:#d8d3c5}
 .soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
@@ -115,7 +114,7 @@ const W=[
 {id:'wedding',t:'Faith & Ernest',i:'wedding',d:'A wedding keepsake site with a 3D opening, photo chapters, video, music and a guest wishes wall.',full:['wedding-full'],big:1},
 {id:'church',t:'DLBC New England',i:'church-index',d:'A ten-page church website for ten assemblies: sermons, locations, registration, Bible reader and giving.',full:['church-index-full','church-register'],big:1},
 {id:'mela',t:'Mela Creations Texas',i:'mela',d:'A business site for a luxury event planner in Austin, with services, gallery and a booking form.',full:['mela-full'],big:1},
-{id:'adenike',t:'Adenike’s birthday',lock:1,d:'A birthday site made for one person. Its words and photos are private, so it stays locked here.',big:1},
+{id:'adenike',t:'Twenty·Three, for Adenike',i:'birthday',d:'A 3D gift box that opens into 23 glowing surprises. Private: you can play with it, but the words, photos and recordings are removed.',live:'demos/birthday/index.html',big:1},
 {id:'ecard',t:'Adegboye thank-you card',i:'ecard',d:'An envelope that opens into a family’s thank-you note, with falling petals.',live:'demos/ecard/index.html'},
 {id:'zoetrope',t:'The Zoetrope',i:'zoetrope',d:'A 3D gallery concept: a rotating tower of eight imagined websites.',live:'demos/zoetrope.html'},
 {id:'incident',t:'Resolution Intelligence',i:'incident',d:'An animated product demo that replays a bank incident minute by minute.',live:'demos/incident.html'},
@@ -126,11 +125,11 @@ const W=[
 {id:'run',t:'Night run story card',i:'run',d:'Turns a run’s stats and a photo into a card ready for Stories.',full:['run'],big:1}];
 const V={retreat:{t:'Fresh Focus promo',src:'img/retreat.jpg',go:'#video'},bloom:{t:'Bloom Hangout Reel',src:'img/bloom.jpg',go:'#video'},month:{t:'Mela monthly post',src:'img/g-month.webp',go:'#social'},plan:{t:'Case study carousel',src:'img/g-plan.webp',go:'#social'},crush:{t:'Crush Eduplace flier',src:'img/g-crush.webp',go:'#social'},jade:{t:'Jade Crafts monogram',src:'img/g-jade.webp',go:'#social'}};
 const $=i=>document.getElementById(i),get=id=>W.find(w=>w.id===id);
-$('sites').innerHTML=W.map(w=>`<article class="site${w.big?' big':''}">${w.lock?'<div class="lock"><svg viewBox="0 0 24 24" role="img" aria-label="Locked"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>':`<button class="pic" type="button" data-open="${w.id}" aria-label="Open ${w.t}"><img src="img/${w.i}.webp" alt="" loading="lazy"></button>`}<h3>${w.t}</h3><p>${w.d}</p>${w.lock?'':`<button class="btn" type="button" data-open="${w.id}">${w.live?'Try it live':'View preview'}</button>`}</article>`).join('');
-const T=[['Websites',[['wedding',3],['church',2],['mela',3],['zoetrope',2],['ecard',2]]],['Video',[['retreat',5],['bloom',3]]],['Social',[['month',2],['plan',2],['crush',3],['jade',2]]]];
+$('sites').innerHTML=W.map(w=>`<article class="site${w.big?' big':''}"><button class="pic" type="button" data-open="${w.id}" aria-label="Open ${w.t}"><img src="img/${w.i}.webp" alt="" loading="lazy"></button><h3>${w.t}</h3><p>${w.d}</p><button class="btn" type="button" data-open="${w.id}">${w.live?'Try it live':'View preview'}</button></article>`).join('');
+const T=[['Websites',[['wedding',3],['church',2],['mela',3],['adenike',2],['zoetrope',2],['ecard',2]]],['Video',[['retreat',5],['bloom',3]]],['Social',[['month',2],['plan',2],['crush',3],['jade',2]]]];
 const src=id=>V[id]?V[id].src:`img/${get(id).i}.webp`;
 $('tl').insertAdjacentHTML('beforeend',T.map(([n,c])=>`<div class="trk"><span>${n}</span><div class="clips">${c.map(([id,f])=>`<button type="button" data-clip="${id}" style="--f:${f};background-image:url(${src(id)})" aria-label="${(V[id]||get(id)).t}" aria-pressed="false"></button>`).join('')}</div></div>`).join(''));
-let cur='wedding';const order=['wedding','retreat','month','church','bloom','plan','mela','crush','zoetrope','jade','ecard'];
+let cur='wedding';const order=['wedding','retreat','month','church','bloom','plan','mela','crush','adenike','zoetrope','jade','ecard'];
 const head=()=>{const b=document.querySelector(`[data-clip=${cur}]`),l=$('head').parentNode.getBoundingClientRect(),r=b.getBoundingClientRect();$('head').style.left=r.left-l.left+r.width/2+'px'};
 const show=id=>{cur=id;$('mi').src=src(id);$('mt').textContent=(V[id]||get(id)).t;$('mk').textContent=V[id]?'Go to it':'Open';document.querySelectorAll('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.clip===id));head()};
 show(cur);addEventListener('resize',head);
