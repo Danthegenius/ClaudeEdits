@@ -252,6 +252,7 @@
   })();
 
   rv(document.querySelector('.note'));
+  if ($('book')) rv($('book'));
   rv(document.querySelector('.closing h2'));
   // the ad pops in as a whole when it scrolls into view
   var ad = document.querySelector('.ad');
