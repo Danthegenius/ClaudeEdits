@@ -125,26 +125,31 @@ dialog header{display:flex;justify-content:space-between;align-items:center;gap:
 {
 const W=[
 {id:'wedding',t:'Faith & Ernest',i:'wedding',d:'A wedding keepsake site with a 3D opening, photo chapters, video, music and a guest wishes wall.',full:['wedding-full'],url:'https://therandalls.netlify.app/',big:1},
-{id:'church',t:'DLBC New England',i:'church-index',d:'A ten-page church website for ten assemblies: sermons, locations, registration, Bible reader and giving.',full:['church-index-full','church-register'],big:1},
-{id:'mela',t:'Mela Creations Texas',i:'mela',d:'A business site for a luxury event planner in Austin, with services, gallery and a booking form.',full:['mela-full'],big:1},
-{id:'adenike',t:'Twenty·Three, for Adenike',i:'birthday',d:'A 3D gift box that opens into 23 glowing surprises. Private: you can play with it, but the words, photos and recordings are removed.',live:'demos/birthday/index.html',big:1},
-{id:'ecard',t:'Adegboye thank-you card',i:'ecard',d:'An envelope that opens into a family’s thank-you note, with falling petals.',live:'demos/ecard/index.html'},
-{id:'zoetrope',t:'The Zoetrope',i:'zoetrope',d:'A 3D gallery concept: a rotating tower of eight imagined websites.',live:'demos/zoetrope.html'},
-{id:'incident',t:'Resolution Intelligence',i:'incident',d:'An animated product demo that replays a bank incident minute by minute.',live:'demos/incident.html'},
+{id:'church',t:'DLBC New England',i:'church-index',d:'A ten-page church website for ten assemblies: sermons, locations, registration, Bible reader and giving.',full:['church-index-full','church-register'],url:'https://dlbc-newengland.netlify.app/',big:1},
+{id:'mela',t:'Mela Creations Texas',i:'mela',d:'A business site for a luxury event planner in Austin, with services, gallery and a booking form.',full:['mela-full'],url:'https://melacreations.netlify.app/',big:1},
+{id:'adenike',t:'Twenty·Three, for Adenike',i:'birthday',d:'A 3D gift box that opens into 23 glowing surprises. Private: you can play with it, but the words, photos and recordings are removed.',clip:'video/birthday.mp4',live:'demos/birthday/index.html',big:1},
+{id:'mummy',t:'Happy Birthday, Mummy Adegboye',i:'mummy',d:'A scrolling birthday tribute with gold lettering, confetti and music.',full:['mummy'],url:'https://happybirthdayiyajafel.netlify.app/',big:1},
+{id:'daddy',t:'Happy Birthday, Big Daddy',i:'daddy',d:'A birthday page for Felix Adegboye, with a heartfelt note that unfolds as you scroll.',full:['daddy'],url:'https://happybirthdaydaddyadegboye.netlify.app/',big:1},
+{id:'ecard',t:'Adegboye thank-you card',i:'ecard',d:'An envelope that opens into a family’s thank-you note, with falling petals.',clip:'video/ecard.mp4',live:'demos/ecard/index.html'},
+{id:'zoetrope',t:'The Zoetrope',i:'zoetrope',d:'A 3D gallery concept: a rotating tower of eight imagined websites.',clip:'video/zoetrope.mp4',live:'demos/zoetrope.html'},
+{id:'incident',t:'Resolution Intelligence',i:'incident',d:'An animated product demo that replays a bank incident minute by minute.',clip:'video/incident.mp4',live:'demos/incident.html'},
 {id:'patience',t:'For Patience',i:'patience',d:'A soft white birthday page with a letter, photo frames and a playlist.',full:['patience']},
 {id:'adeola',t:'Happy 30th, Adeola',i:'adeola',d:'A birthday page where you scratch gold foil off each photo to read a message.',full:['adeola'],url:'https://adeolabig30.netlify.app/'},
-{id:'jamb',t:'JAMB 2027 practice',i:'jamb',d:'A timed exam simulator with four subjects, study notes and progress tracking.',full:['jamb']},
-{id:'workout',t:'Workout moves guide',i:'workout',d:'A four-day training guide with every exercise drawn and animated.',full:['workout'],big:1},
-{id:'run',t:'Night run story card',i:'run',d:'Turns a run’s stats and a photo into a card ready for Stories.',full:['run'],big:1}];
+{id:'jamb',t:'JAMB 2027 practice',i:'jamb',d:'A timed exam simulator with four subjects, study notes and progress tracking.',full:['jamb'],url:'https://jamb2027-cbt.netlify.app/'},
+{id:'protocol',t:'APEX Protocol',i:'protocol',d:'A trading discipline dashboard with a pre-trade gate, journal, analytics and risk sizing.',full:['protocol'],url:'https://webdoctradingsystem.netlify.app/',big:1},
+{id:'journal',t:'APEX Journal',i:'journal',d:'A trading journal with entry rules, session checklists, a trade log and performance tracking.',full:['journal'],url:'https://danieltrades.netlify.app/',big:1},
+{id:'gst',t:'Exam Prep Hub',i:'gst',d:'University exam practice for GST 212 and GST 224, with a study guide and instant feedback.',full:['gst'],url:'https://gst212exams.netlify.app/'},
+{id:'workout',t:'Workout moves guide',i:'workout',d:'A four-day training guide with every exercise drawn and animated.',full:['workout']},
+{id:'run',t:'Night run story card',i:'run',d:'Turns a run’s stats and a photo into a card ready for Stories.',full:['run']}];
 const V={retreat:{t:'Fresh Focus promo',src:'img/retreat.jpg',go:'#video'},bloom:{t:'Bloom Hangout Reel',src:'img/bloom.jpg',go:'#video'},month:{t:'Mela monthly post',src:'img/g-month.webp',go:'#social'},plan:{t:'Case study carousel',src:'img/g-plan.webp',go:'#social'},crush:{t:'Crush Eduplace flier',src:'img/g-crush.webp',go:'#social'},jade:{t:'Jade Crafts monogram',src:'img/g-jade.webp',go:'#social'},auto:{t:'Automation and AI',src:'img/incident.webp',go:'#automation'}};
 const $=i=>document.getElementById(i),get=id=>W.find(w=>w.id===id);
 $('sites').innerHTML=W.map(w=>`<article class="site${w.big?' big':''}"><button class="pic" type="button" data-open="${w.id}" aria-label="Open ${w.t}"><img src="img/${w.i}.webp" alt="" loading="lazy"></button><h3>${w.t}</h3><p>${w.d}</p><div class="row acts"><button class="btn" type="button" data-open="${w.id}">${w.live?'Try it live':'View preview'}</button>${w.url?`<a class="btn f" href="${w.url}" target="_blank" rel="noopener">Visit site</a>`:''}</div></article>`).join('');
-const T=[['Websites',[['wedding',3],['church',2],['mela',3],['adenike',2],['zoetrope',2],['ecard',2],['incident',2],['patience',2],['adeola',2],['jamb',2],['workout',2],['run',2]]],['Video',[['retreat',5],['bloom',3]]],['Social',[['month',2],['plan',2],['crush',3],['jade',2]]],['Bots',[['auto',1]]]];
+const T=[['Websites',[['wedding',3],['church',2],['mela',3],['adenike',2],['zoetrope',2],['ecard',2],['incident',2],['mummy',2],['adeola',2],['jamb',2],['protocol',2],['workout',2]]],['Video',[['retreat',5],['bloom',3]]],['Social',[['month',2],['plan',2],['crush',3],['jade',2]]],['Bots',[['auto',1]]]];
 const src=id=>V[id]?V[id].src:`img/${get(id).i}.webp`;
 $('tl').insertAdjacentHTML('beforeend',T.map(([n,c])=>`<div class="trk"><span>${n}</span><div class="clips">${c.map(([id,f])=>`<button type="button" data-clip="${id}" style="--f:${f};background-image:url(${src(id)})" aria-label="${(V[id]||get(id)).t}"></button>`).join('')}</div></div>`).join(''));
 const TINT={green:[.035,.115,.085],navy:[.06,.085,.19],sand:[.30,.235,.15],plum:[.13,.05,.10],slate:[.10,.13,.17],wine:[.16,.035,.04],teal:[.03,.12,.13],clay:[.27,.11,.06],grey:[.17,.165,.16]};
-const RT=['green','navy','sand','plum','teal','slate','navy','clay','wine','green','navy','slate'];
-const STOPS=W.map((w,n)=>({id:w.id,t:w.t,d:w.d,kind:'Website',tint:TINT[RT[n]],img:w.full&&w.full[0].endsWith('-full')?`img/${w.full[0]}.webp`:src(w.id),video:w.clip,w})).concat([
+const DOORS=[['wedding','green'],['church','navy'],['mela','sand'],['adenike','plum'],['mummy','navy'],['ecard','green'],['zoetrope','slate'],['daddy','wine'],['adeola','grey'],['jamb','teal'],['protocol','slate'],['incident','clay']];
+const STOPS=DOORS.map(([k,c])=>[get(k),c]).map(([w,c])=>({id:w.id,t:w.t,d:w.d,kind:'Website',tint:TINT[c],img:w.full&&w.full[0].endsWith('-full')?`img/${w.full[0]}.webp`:src(w.id),video:w.clip,w})).concat([
 {id:'retreat',t:'Fresh Focus promo',d:'A 37-second church retreat promo with kinetic type cut to the sermon.',kind:'Video',tint:TINT.wine,video:'video/retreat.mp4',go:'#video',b:'Watch with sound'},
 {id:'bloom',t:'Bloom Hangout Reel',d:'A 25-second behind-the-scenes Reel for Mela Creations.',kind:'Video',tint:TINT.plum,video:'video/bloom.mp4',go:'#video',b:'Watch with sound'},
 {id:'social',t:'Social media',d:'Strategy, calendars, posts and Reels for Mela Creations, plus designs for Crush Eduplace and Jade Crafts.',kind:'Management',tint:TINT.navy,collage:['month','plan','crush','jade'].map(k=>src(k)),go:'#social',b:'See the work'},
