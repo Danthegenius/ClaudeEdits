@@ -22,7 +22,7 @@ export async function createFilm(root, stops, ui, onProgress) {
   const canvas = root.querySelector('canvas'), veil = root.querySelector('.veil');
   const gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   gl.toneMapping = THREE.AgXToneMapping; gl.toneMappingExposure = 1.12;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0a08);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b2034);
   const cam = new THREE.PerspectiveCamera(60, 1, .04, 60); cam.rotation.order = 'YXZ';
 
   // ---------- load ----------
@@ -44,15 +44,15 @@ export async function createFilm(root, stops, ui, onProgress) {
     wall: () => ({ color: rgb(.80, .77, .71), roughness: .82, normalMap: pnt, normalScale: [.22, .22] }),
     ceil: () => ({ color: rgb(.86, .85, .82), roughness: .95 }),
     trim: () => ({ color: rgb(.84, .82, .78), roughness: .38 }),
-    door: () => ({ color: rgb(.86, .50, .025), roughness: .30, normalMap: pnt, normalScale: [.07, .07] }),
-    gold: () => ({ color: rgb(.90, .54, .03), roughness: .7, normalMap: pnt, normalScale: [.22, .22] }),
-    runner: () => ({ color: rgb(.035, .06, .26), map: car, normalMap: carN, roughness: 1, normalScale: [.9, .9] }),
+    door: () => ({ color: rgb(.040, .053, .118), roughness: .34, normalMap: pnt, normalScale: [.07, .07] }),
+    gold: () => ({ color: rgb(.040, .053, .118), roughness: .7, normalMap: pnt, normalScale: [.22, .22] }),
+    runner: () => ({ color: rgb(.034, .045, .115), map: car, normalMap: carN, roughness: 1, normalScale: [.9, .9] }),
     rug: () => ({ color: rgb(.72, .66, .57), map: car, normalMap: carN, roughness: 1 }),
     cloth: () => ({ color: rgb(.62, .53, .42), map: clo, normalMap: cloN, roughness: 1 }),
     room: () => ({ color: rgb(.10, .13, .22), roughness: .8, normalMap: pnt, normalScale: [.22, .22] }),
     leaf: () => ({ color: rgb(.055, .16, .045), roughness: .38, side: THREE.DoubleSide }),
     pot: () => ({ color: rgb(.55, .50, .45), roughness: .6 }), soil: () => ({ color: rgb(.05, .035, .025), roughness: 1 }), dark: () => ({ color: rgb(.03, .03, .035), roughness: .35 }),
-    brass: () => ({ color: rgb(.83, .62, .30), roughness: .24, metalness: 1 })
+    brass: () => ({ color: rgb(.80, .82, .87), roughness: .24, metalness: 1 })
   };
   const glow = { lamp: rgb(1, .88, .72).multiplyScalar(7), sky: rgb(.86, .94, 1).multiplyScalar(2.6), cove: rgb(1, .78, .48).multiplyScalar(5), screen: rgb(0, 0, 0) };
   const cache = {}, zones = { stair: [], hall: [], room: [] };
@@ -62,7 +62,7 @@ export async function createFilm(root, stops, ui, onProgress) {
     const m = new THREE.MeshStandardMaterial(d); if (ns) m.normalScale.set(...ns);
     if (name !== 'brass') { m.lightMap = lms[zone]; m.lightMapIntensity = LM[zone] * Math.PI; }
     if (name === 'runner') m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-      { float bx = abs( vMapUv.x * .46 ); float e = smoothstep( .372, .375, bx ) * ( 1. - smoothstep( .402, .405, bx ) ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .80, .47, .04 ) * sampledDiffuseColor.rgb, e ); }`); };
+      { float bx = abs( vMapUv.x * .46 ); float e = smoothstep( .372, .375, bx ) * ( 1. - smoothstep( .402, .405, bx ) ); diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .72, .73, .76 ) * sampledDiffuseColor.rgb, e ); }`); };
     if (name === 'oak' && zone !== 'stair') m.onBeforeCompile = s => {   // polished boards mirror the hallway softly
       Object.assign(s.uniforms, { tRefl: refl.tex, mRefl: refl.mat, kRefl: refl.on });
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform mat4 mRefl; varying vec4 vRefl; varying float vUp;').replace('#include <project_vertex>', '#include <project_vertex>\nvRefl = mRefl * modelMatrix * vec4( transformed, 1. ); vUp = step( .9, normal.y ) * step( ( modelMatrix * vec4( transformed, 1. ) ).y, .02 );');
@@ -87,8 +87,8 @@ export async function createFilm(root, stops, ui, onProgress) {
     g.setAttribute('uv', new THREE.Float32BufferAttribute([...far(l), ...far(r), ...at(A, r), ...at(A, l)], 2)); g.setAttribute('uv1', new THREE.Float32BufferAttribute([...at(B, l), ...at(B, r), ...at(B, r), ...at(B, l)], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); scene.add(new THREE.Mesh(g, material(n, 'hall'))); }
   const roomG = new THREE.Group(), roomIn = new THREE.Group(); roomIn.position.x = -OX; roomG.add(roomIn); take('room', 'room', roomIn); roomG.visible = false; scene.add(roomG);
   const label = (kind, t) => { const c = document.createElement('canvas'); c.width = 768; c.height = 300; const g = c.getContext('2d');
-    g.fillStyle = '#15130e'; g.fillRect(0, 0, 768, 300); g.strokeStyle = '#c99a4a'; g.lineWidth = 8; g.strokeRect(14, 14, 740, 272); g.textAlign = 'center'; g.fillStyle = '#e2b765'; g.font = '600 38px Archivo, Arial, sans-serif'; g.fillText(kind, 384, 92);
-    let z = 78; do g.font = `800 ${z}px Archivo, Arial, sans-serif`; while (g.measureText(t).width > 660 && --z > 30); g.fillStyle = '#fffaf0'; g.fillText(t, 384, 205);
+    g.fillStyle = '#f1f1f1'; g.fillRect(0, 0, 768, 300); g.strokeStyle = '#2b324c'; g.lineWidth = 8; g.strokeRect(14, 14, 740, 272); g.textAlign = 'center'; g.fillStyle = '#2b324c'; g.font = '600 38px Archivo, Arial, sans-serif'; g.fillText(kind, 384, 92);
+    let z = 78; do g.font = `800 ${z}px Archivo, Arial, sans-serif`; while (g.measureText(t).width > 660 && --z > 30); g.fillStyle = '#2b324c'; g.fillText(t, 384, 205);
     const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x; };
   const doors = stops.map((st, i) => {
     const s = sideOf(i), z = doorZ(i), hinge = new THREE.Group(); hinge.position.set(s * (W + .045), 0, z - s * (DW / 2 - .003)); scene.add(hinge);
@@ -117,8 +117,8 @@ export async function createFilm(root, stops, ui, onProgress) {
   // ---------- what plays on the screen ----------
   const cacheTex = {}; let show = null;
   const image = src => cacheTex[src] ||= new THREE.TextureLoader().loadAsync(src).then(t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.generateMipmaps = true; return t; });
-  const board = async st => { const c = document.createElement('canvas'); c.width = 1600; c.height = 1000; const g = c.getContext('2d'); g.fillStyle = st.lines ? '#15130e' : '#f4efe4'; g.fillRect(0, 0, 1600, 1000);
-    if (st.lines) { let y = 190; for (const [a, b] of st.lines) { g.fillStyle = '#ffc21a'; g.font = '800 78px Archivo, Arial, sans-serif'; g.fillText(a, 120, y); g.fillStyle = '#fff'; g.font = '500 44px Archivo, Arial, sans-serif'; let l = ''; y += 66; for (const w of b.split(' ')) { if (g.measureText(l + w).width > 1340) { g.fillText(l, 120, y); y += 56; l = ''; } l += w + ' '; } g.fillText(l, 120, y); y += 128; } }
+  const board = async st => { const c = document.createElement('canvas'); c.width = 1600; c.height = 1000; const g = c.getContext('2d'); g.fillStyle = st.lines ? '#2b324c' : '#f1f1f1'; g.fillRect(0, 0, 1600, 1000);
+    if (st.lines) { let y = 190; for (const [a, b] of st.lines) { g.fillStyle = '#fff'; g.font = '800 78px Archivo, Arial, sans-serif'; g.fillText(a, 120, y); g.fillStyle = '#dfe1e8'; g.font = '500 44px Archivo, Arial, sans-serif'; let l = ''; y += 66; for (const w of b.split(' ')) { if (g.measureText(l + w).width > 1340) { g.fillText(l, 120, y); y += 56; l = ''; } l += w + ' '; } g.fillText(l, 120, y); y += 128; } }
     else { const im = await Promise.all(st.collage.map(s => new Promise((r, j) => { const m = new Image; m.onload = () => r(m); m.onerror = j; m.src = s; }))), h = 520, ws = im.map(m => Math.min(400, h * m.width / m.height)), gap = 34; let x = (1600 - ws.reduce((a, b) => a + b) - gap * (im.length - 1)) / 2; im.forEach((m, k) => { const hh = ws[k] * m.height / m.width; g.shadowColor = '#0005'; g.shadowBlur = 30; g.shadowOffsetY = 12; g.drawImage(m, x, 500 - hh / 2, ws[k], hh); x += ws[k] + gap; }); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const prepare = d => d && (d.ready ||= (async () => { const st = d.st;
@@ -195,7 +195,7 @@ export async function createFilm(root, stops, ui, onProgress) {
   };
 
   // sign on the end wall
-  { const c = document.createElement('canvas'); c.width = 1400; c.height = 700; const g = c.getContext('2d'); g.fillStyle = '#15130e'; g.textAlign = 'center'; g.font = '800 150px Archivo, Arial, sans-serif'; g.fillText('Your project', 700, 300); g.fillText('could be next.', 700, 460); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.05), new THREE.MeshBasicMaterial({ map: t, transparent: true })); m.position.set(0, 1.62, END + .012); scene.add(m); }
+  { const c = document.createElement('canvas'); c.width = 1400; c.height = 900; const g = c.getContext('2d'), logo = await new Promise(r => { const m = new Image; m.onload = () => r(m); m.onerror = () => r(null); m.src = 'img/webdoc-white.png'; }); g.fillStyle = '#f1f1f1'; g.textAlign = 'center'; if (logo) g.drawImage(logo, 350, 90, 700, 700 * logo.height / logo.width); g.font = '800 128px Archivo, Arial, sans-serif'; g.fillText('Your project', 700, 500); g.fillText('could be next.', 700, 640); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.35), new THREE.MeshBasicMaterial({ map: t, transparent: true })); m.position.set(0, 1.72, END + .012); scene.add(m); }
 
   // ---------- loop ----------
   let q = 2, slow = 0, frames = 0, px = 0, py = 0, mx = 0, my = 0, clock = 0;
@@ -214,4 +214,4 @@ export async function createFilm(root, stops, ui, onProgress) {
     get cur() { return cur; }, get waiting() { return !!knock; }, get inside() { return !!go; }, set paused(v) { paused = v; if (show && show.v) v ? show.v.pause() : show.on && show.v.play().catch(() => {}); }, get paused() { return paused; },
     set muted(v) { muted = v; if (out) out.gain.value = v ? 0 : .9; }, get muted() { return muted; }, restart() { if (playing) return play(0); reset(); pos.set(0, TOP + 1.62, 7.35); rot.p = -.12; cur = -1; } };
 }
-const back = new THREE.MeshStandardMaterial({ color: 0xb37a10, roughness: .4, side: THREE.BackSide });
+const back = new THREE.MeshStandardMaterial({ color: 0x2b324c, roughness: .4, side: THREE.BackSide });
