@@ -79,6 +79,12 @@ export async function createFilm(root, stops, ui, onProgress) {
   gltf.scene.traverse(o => { if (!o.isMesh) return; let r = o; while (r.parent !== gltf.scene) r = r.parent; (nodes[r.name] ||= []).push(o); });
   const take = (name, zone, parent) => { for (const o of nodes[name] || []) { const m = new THREE.Mesh(o.geometry, material(o.material.name, zone)); m.name = name + ':' + o.material.name; parent.add(m); } return parent; };
   take('stair', 'stair', scene); take('sky', 'stair', scene); take('hall', 'hall', scene);
+  // carry the hallway floor and carpet back to the last stair, reusing the light at their near edge
+  for (const o of nodes.hall) { const n = o.material.name, edge = n === 'oak' ? .6 : n === 'runner' ? .566 : 0; if (!edge) continue;
+    const P = o.geometry.attributes.position, A = o.geometry.attributes.uv, B = o.geometry.attributes.uv1, hw = n === 'oak' ? W : .46, pick = x => { let b = 0, bd = 9; for (let i = 0; i < P.count; i++) { const d = Math.hypot(P.getX(i) - x, P.getY(i), P.getZ(i) - edge); if (d < bd) { bd = d; b = i; } } return b; };
+    const l = pick(-hw), r = pick(hw), y = P.getY(l), len = .895 - edge, g = new THREE.BufferGeometry(), at = (q, i) => [q.getX(i), q.getY(i)], far = i => [A.getX(i), A.getY(i) - len];
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-hw, y, .895, hw, y, .895, hw, y, edge, -hw, y, edge], 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute([...far(l), ...far(r), ...at(A, r), ...at(A, l)], 2)); g.setAttribute('uv1', new THREE.Float32BufferAttribute([...at(B, l), ...at(B, r), ...at(B, r), ...at(B, l)], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); scene.add(new THREE.Mesh(g, material(n, 'hall'))); }
   const roomG = new THREE.Group(), roomIn = new THREE.Group(); roomIn.position.x = -OX; roomG.add(roomIn); take('room', 'room', roomIn); roomG.visible = false; scene.add(roomG);
   const label = (kind, t) => { const c = document.createElement('canvas'); c.width = 768; c.height = 300; const g = c.getContext('2d');
     g.fillStyle = '#15130e'; g.fillRect(0, 0, 768, 300); g.strokeStyle = '#c99a4a'; g.lineWidth = 8; g.strokeRect(14, 14, 740, 272); g.textAlign = 'center'; g.fillStyle = '#e2b765'; g.font = '600 38px Archivo, Arial, sans-serif'; g.fillText(kind, 384, 92);
@@ -116,7 +122,7 @@ export async function createFilm(root, stops, ui, onProgress) {
     else { const im = await Promise.all(st.collage.map(s => new Promise((r, j) => { const m = new Image; m.onload = () => r(m); m.onerror = j; m.src = s; }))), h = 520, ws = im.map(m => Math.min(400, h * m.width / m.height)), gap = 34; let x = (1600 - ws.reduce((a, b) => a + b) - gap * (im.length - 1)) / 2; im.forEach((m, k) => { const hh = ws[k] * m.height / m.width; g.shadowColor = '#0005'; g.shadowBlur = 30; g.shadowOffsetY = 12; g.drawImage(m, x, 500 - hh / 2, ws[k], hh); x += ws[k] + gap; }); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
   const prepare = d => d && (d.ready ||= (async () => { const st = d.st;
-    if (st.video) { const v = document.createElement('video'); Object.assign(v, { src: st.video, muted: true, loop: true, playsInline: true, preload: 'auto' }); v.setAttribute('playsinline', ''); await new Promise(r => { v.onloadeddata = v.onerror = r; setTimeout(r, 6000); v.load(); }); const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; return { t, v, a: v.videoWidth / v.videoHeight || 16 / 9 }; }
+    if (st.video) { const v = document.createElement('video'); Object.assign(v, { src: st.video, muted: true, loop: true, playsInline: true, preload: 'auto' }); v.setAttribute('playsinline', ''); await new Promise(r => { v.onloadeddata = v.onerror = r; setTimeout(r, 6000); v.load(); }); if (!v.videoWidth && st.img) { const t = await image(st.img), a = t.image.width / t.image.height; return { t, a, long: a < 1.2 }; } const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; return { t, v, a: v.videoWidth / v.videoHeight || 16 / 9 }; }
     if (st.lines || st.collage) return { t: await board(st), a: 1.6 };
     const t = await image(st.img), a = t.image.width / t.image.height; return { t, a, long: a < 1.2 }; })().catch(() => null));
   const setScreen = async d => { const m = await prepare(d); show = null; if (!m) { media.visible = false; return; } media.visible = true; media.material.map = m.t; media.material.needsUpdate = true; const A = SCREEN.w / SCREEN.h;
@@ -199,7 +205,7 @@ export async function createFilm(root, stops, ui, onProgress) {
     if (show) { if (show.on) show.lit = Math.min(1, show.lit + dt * 1.6); const l = show.lit * .92; media.material.color.setRGB(l, l, l); if (show.long && show.on) { show.t0 += dt; const f = show.t.repeat.y, p = soft(Math.min(1, Math.max(0, (show.t0 - 1.6) / Math.min(16, 5 / f)))); show.t.offset.y = (1 - f) * (1 - p); } } };
   const draw = () => { const b = reduce ? 0 : 1, ph = bob / .72 * Math.PI; bobA += ((amp > 0 ? 1 : 0) - bobA) * .08; cam.position.set(pos.x, pos.y + (Math.abs(Math.sin(ph)) * .026 - .012) * bobA * b + Math.sin(clock * .9) * .004 * b, pos.z); cam.rotation.set(rot.p - my * .05 + Math.sin(clock * .53) * .0022 * b, rot.y - mx * .09 + Math.sin(ph) * .0045 * bobA * b + Math.sin(clock * .41) * .003 * b, Math.sin(ph) * .0025 * bobA * b); cam.updateMatrixWorld();
     if (q > 0 && cam.position.z < 3.2) { refl.on.value = 1; mirror(); } else refl.on.value = 0; gl.render(scene, cam); };
-  const EXP = { stair: .55, hall: 1.7, room: 1.75 }; let bobA = 0, last = 0, expo = EXP.stair;
+  const EXP = { stair: .8, hall: 2.25, room: 2.0 }; let bobA = 0, last = 0, expo = EXP.stair;
   const loop = now => { if (dead) return; requestAnimationFrame(loop); const raw = (now - last) / 1000 || 0; last = now; if (document.hidden || root.hidden || root.dataset.hold) return;
     if (raw < .5) { frames++; slow += raw; if (frames === 50) { if (slow / 50 > .030 && q > 0) { q--; size(); } frames = 0; slow = 0; } }
     if (!paused) tick(Math.min(.05, raw)); draw(); };
