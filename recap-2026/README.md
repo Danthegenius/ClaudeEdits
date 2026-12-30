@@ -1,10 +1,18 @@
-# Deeper Life Bible Church: 2026 recap video
+# Deeper Life Bible Church: 2026 recap film
 
-`deeper-life-2026-recap.mp4` is 1920x1080, 2 min 10 s, with music. Facts are listed in `SOURCES.md`.
+`deeper-life-2026-recap.mp4` is 1920x1080, 5 min 15 s, with preaching from fourteen messages of the year. Facts and clip sources are in `SOURCES.md`.
 
-To change it, edit the text in `src/index.html` (full-colour scenes) or the `stops` list in `src/film.js` (map), then in `src/`:
+The story: Uyo says "Calendar does not change life." The film asks "So what does?" and lets the year's messages answer.
 
-    npm i d3-geo esbuild playwright && PATH=node_modules/.bin:$PATH sh build.sh
-    python3 music.py score.wav            # needs numpy
-    node render.js film silent.mp4
-    ffmpeg -i silent.mp4 -i score.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart ../deeper-life-2026-recap.mp4
+To change it, edit the order, clips, captions and timings in `src/footage.py`, places and dates in `src/film.js`, or the full-colour scenes in `src/index.html`. Then in `src/`:
+
+    npm i d3-geo esbuild playwright @fontsource/covered-by-your-grace @fontsource/vt323
+    pip install numpy bpy
+    python3 footage.py x                       # fetches and cuts the clips into ../work
+    node vcr/tex.js                            # tape label and display
+    mkdir vcr/f && python3 vcr/scene.py -- 0-157 8 67 $PWD/vcr/f
+    ffmpeg -start_number 0 -i vcr/f/%04d.png -vf scale=1920:1080:flags=lanczos -q:v 2 -start_number 1 ../work/vcr/%04d.jpg
+    PATH=node_modules/.bin:$PATH sh build.sh
+    python3 music.py mix.wav ../work
+    SECS=315 node render.js film silent.mp4
+    ffmpeg -i silent.mp4 -i mix.wav -c:v copy -c:a aac -b:a 192k -movflags +faststart ../deeper-life-2026-recap.mp4

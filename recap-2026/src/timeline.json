@@ -1,0 +1,444 @@
+[
+ {
+  "kind": "vcr",
+  "d": 6.25,
+  "cut": 1
+ },
+ {
+  "kind": "tape",
+  "d": 6.25,
+  "cut": 1,
+  "shots": [
+   {
+    "day": "JAN 2026",
+    "d": 1.25
+   },
+   {
+    "day": "FEB 2026",
+    "d": 1.25
+   },
+   {
+    "day": "MAR 2026",
+    "d": 1.25
+   },
+   {
+    "day": "JUL 2026",
+    "d": 1.25
+   },
+   {
+    "day": "SEP 2026",
+    "d": 1.25
+   }
+  ]
+ },
+ {
+  "kind": "open",
+  "d": 5
+ },
+ {
+  "kind": "stop",
+  "id": "uyo",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "uyo",
+  "d": 12.5,
+  "title": "Uyo, January",
+  "w": 1330,
+  "h": 380,
+  "lines": [
+   [
+    0.9,
+    "Calendar does not change life."
+   ],
+   [
+    5,
+    "December 31st, January 1st does not change life."
+   ]
+  ],
+  "aend": 11.7
+ },
+ {
+  "kind": "ask",
+  "d": 5
+ },
+ {
+  "kind": "stop",
+  "id": "ph",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "ph",
+  "d": 15,
+  "title": "Port Harcourt, February",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.9,
+    "Ruth made a personal decision."
+   ],
+   [
+    5.8,
+    "Paul made a personal decision."
+   ],
+   [
+    12.1,
+    "Who will be the next?"
+   ]
+  ],
+  "aend": 14.0
+ },
+ {
+  "kind": "stop",
+  "id": "bori",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "bori",
+  "d": 10,
+  "title": "Bori, March",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.9,
+    "You give Him your hand."
+   ],
+   [
+    2.5,
+    "He has the might and the majesty. He has the power."
+   ],
+   [
+    6.4,
+    "He will lift you up."
+   ]
+  ],
+  "aend": 8.7
+ },
+ {
+  "kind": "stop",
+  "id": "ahoada",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "ahoada",
+  "d": 7.5,
+  "title": "Ahoada, March",
+  "w": 1500,
+  "h": 310,
+  "lines": [
+   [
+    0.8,
+    "How can you lean upon somebody who is looking for another person to lean on?"
+   ]
+  ],
+  "aend": 6.9
+ },
+ {
+  "kind": "stop",
+  "id": "thai",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "thai",
+  "d": 10,
+  "title": "Maha Sarakham, Thailand, March",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.9,
+    "He says,"
+   ],
+   [
+    3.4,
+    "‘I made you."
+   ],
+   [
+    4.5,
+    "‘I made you. I can remake you.’"
+   ]
+  ],
+  "aend": 9.3
+ },
+ {
+  "kind": "stop",
+  "id": "ondo",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "ondo",
+  "d": 12.5,
+  "title": "Ondo City, March",
+  "w": 1330,
+  "h": 380,
+  "lines": [
+   [
+    0.9,
+    "The grass withereth, and the flower fadeth,"
+   ],
+   [
+    5.7,
+    "but the word of our God shall stand for ever."
+   ]
+  ],
+  "aend": 12.2
+ },
+ {
+  "kind": "easter",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "easter",
+  "d": 10,
+  "title": "Easter Retreat, April",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.9,
+    "The salvation that transforms hearts."
+   ],
+   [
+    5.6,
+    "The salvation that changes lives."
+   ]
+  ],
+  "aend": 9.6
+ },
+ {
+  "kind": "faith",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "faithful",
+  "d": 15,
+  "title": "The Faithful God, May",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.9,
+    "I need to exercise that dormant faith."
+   ],
+   [
+    2.8,
+    "Take the bandage away."
+   ],
+   [
+    4.9,
+    "Pull the hand out of the bandage."
+   ],
+   [
+    10.1,
+    "Stretch it forth."
+   ],
+   [
+    12.3,
+    "Power will come in your life."
+   ]
+  ],
+  "aend": 14.7
+ },
+ {
+  "kind": "stop",
+  "id": "abuja",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "abuja",
+  "d": 12.5,
+  "title": "‘Call unto me’, Abuja, June",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.9,
+    "Did you hear that?"
+   ],
+   [
+    2.8,
+    "It didn’t say, ‘I may answer you if I am in a good mood.’"
+   ],
+   [
+    8.4,
+    "No. It said, ‘I will.’"
+   ]
+  ],
+  "aend": 10.5
+ },
+ {
+  "kind": "stop",
+  "id": "gboko",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "gboko",
+  "d": 12.5,
+  "title": "Gboko, July",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.8,
+    "Resolution is not redemption."
+   ],
+   [
+    4.5,
+    "Resolution is weak."
+   ],
+   [
+    7.2,
+    "It’s redemption that is strong."
+   ]
+  ],
+  "aend": 9.35
+ },
+ {
+  "kind": "stop",
+  "id": "otukpo",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "otukpo",
+  "d": 7.5,
+  "title": "Otukpo, July",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.8,
+    "Forgiveness gives you courage."
+   ],
+   [
+    4,
+    "Forgiveness sets you free."
+   ]
+  ],
+  "aend": 6.2
+ },
+ {
+  "kind": "turn",
+  "d": 5
+ },
+ {
+  "kind": "youth",
+  "d": 5
+ },
+ {
+  "kind": "stop",
+  "id": "ota",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "ota",
+  "d": 10,
+  "title": "Ota, August",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.8,
+    "When you know Christ, there are things you used to do,"
+   ],
+   [
+    5.2,
+    "and they do not follow you into new life."
+   ]
+  ],
+  "aend": 8.7
+ },
+ {
+  "kind": "stop",
+  "id": "lahore",
+  "d": 7.5
+ },
+ {
+  "kind": "stop",
+  "id": "sekou",
+  "d": 5
+ },
+ {
+  "kind": "clip",
+  "id": "sekou",
+  "d": 15,
+  "title": "Sékou, September",
+  "w": 0,
+  "h": 0,
+  "lines": [
+   [
+    0.9,
+    "Lord, I come."
+   ],
+   [
+    4.9,
+    "Poor in spirit, I come."
+   ],
+   [
+    9.4,
+    "Penniless. I cannot pay for the kingdom of heaven."
+   ]
+  ],
+  "aend": 14.2
+ },
+ {
+  "kind": "week",
+  "d": 5
+ },
+ {
+  "kind": "dec",
+  "d": 7.5
+ },
+ {
+  "kind": "clip",
+  "id": "december",
+  "d": 22.5,
+  "title": "December Retreat",
+  "w": 1500,
+  "h": 310,
+  "lines": [
+   [
+    0.9,
+    "He didn’t stop at the beginning of the story: death."
+   ],
+   [
+    6.5,
+    "He didn’t stop at the middle of the story: burial."
+   ],
+   [
+    12.1,
+    "He went through to the end, until resurrection."
+   ],
+   [
+    18.8,
+    "And we too shall be like Him."
+   ]
+  ],
+  "aend": 21.1
+ },
+ {
+  "kind": "stats",
+  "d": 7.5
+ },
+ {
+  "kind": "answer",
+  "d": 7.5
+ },
+ {
+  "kind": "close",
+  "d": 10
+ }
+]

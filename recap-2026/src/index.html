@@ -17,6 +17,15 @@ h3{font-weight:800;letter-spacing:-.025em;line-height:.96}
 .scene::after{content:'';position:absolute;inset:0;background:#FFC531;opacity:var(--lit,0)}
 .scene>svg{position:absolute;inset:0}
 .txt{position:absolute;left:120px;top:50%;transform:translateY(-50%)}
+@font-face{font-family:VT;src:url(../assets/vt323.woff2) format('woff2')}
+.film{background:#000}.film canvas{position:absolute;inset:0;width:1920px;height:1080px}
+.sub{position:absolute;left:96px;bottom:56px;max-width:1600px;background:#0B2239;width:fit-content;display:flex;flex-direction:column;align-items:flex-start}
+.sub .msg{background:#FFC531;color:#0B2239;font-size:32px;font-weight:700;line-height:1.2;padding:12px 24px 13px}
+.sub .say{color:#fff;font-size:58px;font-weight:700;line-height:1.16;letter-spacing:-.01em;padding:24px 34px 30px 24px;max-width:1280px;text-wrap:balance}
+.osd{position:absolute;font:92px/1 VT;color:#fff;text-shadow:4px 4px 0 #0008,-3px 0 0 #f0506055,3px 0 0 #40a0ff55}
+.osd.play{left:110px;top:84px}.osd.day{left:110px;bottom:84px}.osd.sp{right:120px;top:84px}
+#ask{background:#FFC531;color:#0B2239}#ask h3{font-size:300px}
+#answer{background:#0B2239}#answer .theme{font-size:76px}#answer h3{font-size:290px;color:#FFC531;margin-top:34px}
 #open{background:#FFC531;color:#0B2239}
 #open .yr{position:absolute;left:0;right:0;text-align:center;top:80px;font-size:572px;line-height:1;letter-spacing:-.03em}
 #open .l1{position:absolute;left:0;right:0;text-align:center;top:716px;font-size:98px;font-weight:750;letter-spacing:-.02em;line-height:1.05}
@@ -59,6 +68,8 @@ h3{font-weight:800;letter-spacing:-.025em;line-height:.96}
 
 <section class="scene" id="open"><div class="yr">2026</div><p class="l1" data-w>Deeper Life Bible Church</p><p class="l2">A year of the Word, from Uyo to Lahore</p></section>
 
+<section class="scene" id="ask"><div class="txt"><h3 data-w>So what<br>does?</h3></div></section>
+<section class="scene" id="answer"><div class="txt"><p class="theme">Calendar does not change life.</p><h3 class="b">Jesus does.</h3></div></section>
 <section class="scene" id="easter"><svg viewBox="0 0 1920 1080"><defs><radialGradient id="g"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".45" stop-color="#FFD65A"/><stop offset="1" stop-color="#FFC531" stop-opacity="0"/></radialGradient><clipPath id="hill"><path d="M880 1080C960 700 1080 410 1340 410S1800 640 1920 860V1080Z"/></clipPath></defs>
 <g id="rays" fill="#FFC531"></g><path d="M880 1080C960 700 1080 410 1340 410S1800 640 1920 860V1080Z" fill="#0B2239"/>
 <circle id="glow" cx="1330" cy="650" fill="url(#g)"/><circle cx="1330" cy="650" r="176" fill="#FFF3C4"/>

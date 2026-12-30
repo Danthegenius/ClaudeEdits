@@ -1,5 +1,6 @@
 import {geoMercator,geoPath,geoInterpolate} from 'd3-geo';
 import geo from '../assets/geo.json';
+import timeline from './timeline.json';
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -11,37 +12,44 @@ const PX=1330,PY=540;                                 // the light always sits h
 
 const SEA='#0B2239',LAND='#17395A',HOME='#24557F',LIGHT='#FFC531';
 
-/* ---------- route: every stop is dated in SOURCES.md ---------- */
-const stops=[
- {at:7.5, end:15,  city:'Uyo',           ll:[7.93,5.04], k:8200, date:'28 January to 1 February', theme:'Fresh Anointing for a New Beginning'},
- {at:15,  end:20,  city:'Port Harcourt', ll:[7.03,4.86], k:9000, date:'25 February to 1 March',   theme:'Turning Point'},
- {at:20,  end:25,  city:'Ahoada',        ll:[6.65,5.08], k:9800, date:'March',                    theme:'The All-Sufficient Jesus'},
- {at:25,  end:30,  city:'Ondo City',     ll:[4.84,7.10], k:7600, date:'25 to 29 March',           theme:'Total Dominion through Christ'},
- {at:45,  end:50,  city:'Abuja',         ll:[7.49,9.06], k:6400, date:'24 to 29 June',            theme:'Christ’s Wonder-Working Power'},
- {at:50,  end:55,  city:'Gboko',         ll:[9.00,7.32], k:8200, date:'30 June to 2 July',        theme:'Breaking the Yoke through Christ'},
- {at:55,  end:60,  city:'Otukpo',        ll:[8.13,7.19], k:9000, date:'3 to 6 July',              theme:'Glorious Freedom through Christ'},
- {at:72.5,end:80,  city:'Ota',           ll:[3.23,6.69], k:8200, date:'26 to 30 August',          theme:'Total Transformation through Christ', note:'Bishop David Oyedepo ministered as a guest, alongside free medical outreach for residents.'},
- {at:80,  end:87.5,city:'Lahore',        ll:[74.34,31.55],k:2300,date:'September',                theme:'The crusade returns to Pakistan', note:'At the Badshahi Mosque, Pastor Kumuyi and Imam Abdul Khabeer Azad spoke of love and peace.'},
- {at:87.5,end:92.5,city:'Sékou',         ll:[2.23,6.63], k:7600, date:'25 to 29 September, Benin Republic', theme:'Divine Visitation from the God of All Possibilities'},
-];
-const FLY=1.5;                     // flight begins this long before `at`, unless the map is hidden
-const wide={ll:[41,17],k:640};
+/* ---------- order and timing live in timeline.json; every fact is sourced in SOURCES.md ---------- */
+const places={
+ uyo:    {city:'Uyo',           ll:[7.93,5.04], k:8200, date:'28 January to 1 February', theme:'Fresh Anointing for a New Beginning'},
+ ph:     {city:'Port Harcourt', ll:[7.03,4.86], k:9000, date:'25 February to 1 March',   theme:'Turning Point'},
+ bori:   {city:'Bori',          ll:[7.37,4.67], k:11000,date:'3 to 5 March',             theme:'Jesus the Life Changer'},
+ ahoada: {city:'Ahoada',        ll:[6.65,5.08], k:9800, date:'6 to 8 March',             theme:'The All-Sufficient Jesus'},
+ thai:   {city:'Maha Sarakham', ll:[103.30,16.18],k:2300,far:1,date:'13 to 15 March, Thailand', theme:'Nights of Wonders'},
+ ondo:   {city:'Ondo City',     ll:[4.84,7.10], k:7600, far:1,date:'25 to 29 March',     theme:'Total Dominion through Christ'},
+ abuja:  {city:'Abuja',         ll:[7.49,9.06], k:6400, date:'24 to 29 June',            theme:'Christ’s Wonder-Working Power'},
+ gboko:  {city:'Gboko',         ll:[9.00,7.32], k:8200, date:'30 June to 2 July',        theme:'Breaking the Yoke through Christ'},
+ otukpo: {city:'Otukpo',        ll:[8.13,7.19], k:9000, date:'3 to 6 July',              theme:'Glorious Freedom through Christ'},
+ ota:    {city:'Ota',           ll:[3.23,6.69], k:8200, date:'26 to 30 August',          theme:'Total Transformation through Christ', note:'Bishop David Oyedepo ministered as a guest, alongside free medical outreach for residents.'},
+ lahore: {city:'Lahore',        ll:[74.34,31.55],k:2300,far:1,date:'September',          theme:'The crusade returns to Pakistan', note:'At the Badshahi Mosque, Pastor Kumuyi and Imam Abdul Khabeer Azad spoke of love and peace.'},
+ sekou:  {city:'Sékou',         ll:[2.23,6.63], k:7600, far:1,date:'25 to 29 September, Benin Republic', theme:'Divine Visitation from the God of All Possibilities'},
+};
+const stops=[],scenes=[];let clock=0;
+timeline.forEach((e,i)=>{const at=clock,end=clock+=e.d,nx=timeline[i+1],full=nx&&nx.kind!=='stop'&&nx.kind!=='stats';
+  if(e.kind==='stop')stops.push({...places[e.id],at,end,stay:full});
+  else if(e.kind==='stats')stops.wide=at;
+  else scenes.push({...e,id:e.kind==='clip'?'clip-'+e.id:e.kind,src:e.id,a:at,b:end,next:full?1:0});});
+const TOTAL=clock,FLY=1.5;         // a flight begins this long before its stop, unless the map is hidden
+const wide={ll:[54,17],k:490};
+const covered=t=>scenes.some(s=>t>=s.a+1.2&&(s.next?t<=s.b:t<s.b-1.25));
 
 const cv=$('#map'),ctx=cv.getContext('2d');
 const pj=geoMercator().precision(.3);
 const gp=geoPath(pj,ctx);
 const legs=stops.map((s,i)=>i?geoInterpolate(stops[i-1].ll,s.ll):null);
-const mapVisible=t=>(t>=5.5&&t<31.2)||(t>=43&&t<61.2)||(t>=70.5&&t<93.7)||(t>=110.5&&t<121.5);
 
 function camera(t){
-  if(t>=106){ // pull back from Sékou until the whole route is in frame
-    const p=prog(t,112.1,5,io),k0=7900,k=Math.exp(lerp(Math.log(k0),Math.log(wide.k),p)),m=(1/k-1/k0)/(1/wide.k-1/k0),b=stops[9].ll;
-    return{ll:[lerp(b[0],wide.ll[0],m),lerp(b[1],wide.ll[1],m)],k,wide:1,p,m,leg:9,lp:1};}
+  if(t>=stops.wide-6.5){ // pull back from Sékou until the whole route is in frame
+    const last=stops.length-1,p=prog(t,stops.wide-.4,5,io),k0=7900,k=Math.exp(lerp(Math.log(k0),Math.log(wide.k),p)),m=(1/k-1/k0)/(1/wide.k-1/k0),b=stops[last].ll;
+    return{ll:[lerp(b[0],wide.ll[0],m),lerp(b[1],wide.ll[1],m)],k,wide:1,p,m,leg:last,lp:1};}
   let i=0;while(i<stops.length-1&&t>=stops[i+1].at-FLY)i++;
   const s=stops[i];
   const drift=1+.012*(t-s.at);
-  if(i===0)return{ll:s.ll,k:s.k*.62*Math.pow(1/.62,prog(t,6,4,io))*drift,leg:0,lp:1};
-  const a=stops[i-1],far=i===8||i===9,dur=far?3.1:2.3;
+  if(i===0)return{ll:s.ll,k:s.k*.62*Math.pow(1/.62,prog(t,s.at-1.5,4,io))*drift,leg:0,lp:1};
+  const a=stops[i-1],far=s.far,dur=far?3.1:2.3;
   const start=s.at-FLY, p=prog(t,start,dur,io);
   const hop=far?1.5:.28;
   const from=a.k*(1+.012*(start-a.at>10?0:start-a.at));
@@ -53,7 +61,7 @@ function dot(xy,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(xy[0],xy[1],r,0,7);
 
 function drawMap(t){
   const c=camera(t);
-  const tx=c.wide?lerp(PX,1385,c.m):PX, ty=PY;
+  const tx=c.wide?lerp(PX,1330,c.m):PX, ty=PY;
   pj.scale(c.k).center(c.ll).translate([tx,ty]).clipExtent([[-40,-40],[1960,1120]]);
   ctx.fillStyle=SEA;ctx.fillRect(0,0,1920,1080);
   ctx.lineJoin='round';
@@ -62,7 +70,7 @@ function drawMap(t){
   ctx.fillStyle=LAND;ctx.fill();ctx.strokeStyle=SEA;ctx.lineWidth=near?2:1;ctx.stroke();
   if(near){ctx.beginPath();geo.near.forEach(f=>gp(f));ctx.fill();ctx.lineWidth=3;ctx.stroke();}
   // countries on the route sit brighter
-  const lit=c.wide?['Nigeria','Benin','Pakistan']:c.leg===8?['Nigeria','Pakistan']:c.leg===9?['Nigeria','Benin','Pakistan']:['Nigeria'];
+  const lit=['Nigeria',...(c.wide||c.leg===stops.length-1?['Benin']:[]),...(c.leg>=4?['Thailand']:[]),...(c.leg>=stops.length-2?['Pakistan']:[])];
   const src=near?geo.near:geo.far;
   ctx.beginPath();src.forEach(f=>lit.includes(f.properties.n)&&gp(f));ctx.fillStyle=HOME;ctx.fill();ctx.strokeStyle=SEA;ctx.lineWidth=near?3:1;ctx.stroke();
   if(near){
@@ -83,9 +91,9 @@ function drawMap(t){
   stops.forEach((s,i)=>{
     const on=i<c.leg||(i===c.leg&&c.lp>.98); if(!on)return;
     const xy=pj(s.ll);const cur=!c.wide&&i===c.leg;
-    if(c.wide&&i===9)dot(xy,lerp(20,6,c.p),LIGHT);
+    if(c.wide&&i===stops.length-1)dot(xy,lerp(20,6,c.p),LIGHT);
     else if(!cur){dot(xy,c.wide?lerp(9,6,c.p):9,LIGHT);
-      if(!c.wide&&xy[0]>860&&xy[0]<1800&&Math.hypot(xy[0]-PX,xy[1]-PY)>95){ctx.globalAlpha=clamp((c.k-4200)/1200);ctx.font="600 26px Archivo";ctx.fillStyle='#BFD3E6';ctx.fillText(s.city,xy[0]+18,xy[1]+(s.city==='Port Harcourt'?32:s.city==='Ahoada'?-6:9));ctx.globalAlpha=1;}
+      if(!c.wide&&(s.city!=='Bori'||c.leg===3)&&xy[0]>860&&xy[0]<1800&&Math.hypot(xy[0]-PX,xy[1]-PY)>95){ctx.globalAlpha=clamp((c.k-4200)/1200);ctx.font="600 26px Archivo";ctx.fillStyle='#BFD3E6';ctx.fillText(s.city,xy[0]+18,xy[1]+(s.city==='Port Harcourt'?32:s.city==='Ahoada'?-6:s.city==='Bori'?22:9));ctx.globalAlpha=1;}
     }
   });
   if(!c.wide){
@@ -101,14 +109,14 @@ stops.forEach(s=>{const d=document.createElement('div');d.className='cap';
   d.innerHTML=`<p class="date">${s.date}</p><h2>${s.city}</h2><p class="theme">${s.theme}</p>${s.note?`<p class="note">${s.note}</p>`:''}`;
   caps.append(d);s.el=d;
   // fit long city names to the text column
-  s.size=s.city.length>10?142:s.city.length>7?172:216; $('h2',d).style.fontSize=s.size+'px';});
+  s.size=s.city==='Maha Sarakham'?114:s.city.length>10?142:s.city.length>7?172:216; $('h2',d).style.fontSize=s.size+'px';});
 
 const rise=(el,p,q=0,dy=46)=>{el.style.opacity=p*(1-q);el.style.transform=`translateY(${(1-p)*dy-q*30}px)`};
 
 function captions(t){stops.forEach(s=>{
   const inT=s.at+(s===stops[0]?.6:.35), q=prog(t,s.end-1.35,.45,io), vis=t>inT-.1&&t<s.end+.1;
   s.el.style.display=vis?'':'none'; if(!vis)return;
-  const stay=[30,60,92.5].includes(s.end); const Q=stay?0:q; // a colour scene covers the caption at these times
+  const Q=s.stay?0:q; // a colour scene covers the caption at these times
   const h=$('h2',s.el),p=prog(t,inT+.1,1.1);
   h.style.fontVariationSettings=`"wdth" ${lerp(62,100,p)}, "wght" 800`; rise(h,clamp(p*1.6),Q,30);
   rise($('.date',s.el),prog(t,inT,.7),Q); rise($('.theme',s.el),prog(t,inT+.45,.8),Q);
@@ -116,24 +124,15 @@ function captions(t){stops.forEach(s=>{
 });}
 
 /* ---------- colour scenes: the light opens, then gathers back to a point ---------- */
-const scenes=[
- {id:'open',  a:-2,  b:7.5},
- {id:'easter',a:30,  b:37.5, next:1},
- {id:'faith', a:37.5,b:45},
- {id:'turn',  a:60,  b:65, next:1},
- {id:'youth', a:65,  b:72.5},
- {id:'week',  a:92.5,b:100, next:1},
- {id:'dec',   a:100, b:112.5},
- {id:'close', a:120, b:131, next:1},
-];
 const R=1500;
 function wipes(t){scenes.forEach((s,i)=>{
-  const el=$('#'+s.id); const inn=prog(t,s.a,1.15,io), ex=s.next?0:prog(t,s.b-1.25,1.25,io);
+  const el=$('#'+s.id); const inn=s.cut?1:prog(t,s.a,1.15,io), ex=s.next?0:prog(t,s.b-1.25,1.25,io);
   const vis=t>=s.a&&(s.next?t<s.b+1.2:t<s.b); el.style.display=vis?'':'none'; if(!vis)return;
   const r=Math.max(20,R*inn*(1-ex)); el.style.zIndex=10+i;
+  if(s.cut&&s.next){el.style.clipPath='none';if(t>=s.b){el.style.display='none';return}acts[s.kind](t-s.a,el,s);return}
   el.style.setProperty('--lit',s.next?0:clamp((420-r)/360)*(ex>0?1:0)); // the scene becomes light again as it closes
   el.style.clipPath=`circle(${r}px at ${PX}px ${PY}px)`;
-  acts[s.id](t-s.a,el,s);
+  acts[s.kind](t-s.a,el,s);
 });}
 
 const words=(el,t,start,step=.09)=>$$('.w',el).forEach((w,i)=>{const p=prog(t,start+i*step,.9);w.style.opacity=clamp(p*1.8);w.style.transform=`translateY(${(1-p)*70}px)`;});
@@ -149,8 +148,37 @@ const turnPath=$('#uturn'),TL=turnPath.getTotalLength();turnPath.style.strokeDas
 
 // twelve months close into a crown
 const crown=[...Array(12)].map(()=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');$('#crown').append(c);return c;});
+/* ---------- footage: frames are read from work/<folder>/0001.jpg at 25 fps (see README) ---------- */
+const jobs=[],FPS=25;
+const frame=async(dir,n)=>{const r=await fetch(`../work/${dir}/${String(n).padStart(4,'0')}.jpg`);if(!r.ok)throw Error(`missing ${dir} ${n}`);return createImageBitmap(await r.blob());};
+scenes.filter(s=>['clip','vcr','tape'].includes(s.kind)).forEach(s=>{const e=document.createElement('section');e.className='scene film';e.id=s.id;
+  e.innerHTML='<canvas width="1920" height="1080"></canvas>'+(s.kind==='clip'?`<div class="sub"><p class="msg">${s.title}</p><p class="say"></p></div>`:s.kind==='tape'?'<p class="osd play">▶ PLAY</p><p class="osd day"></p><p class="osd sp">SP</p>':'');
+  document.body.insertBefore(e,$('#open'));s.g=$('canvas',e).getContext('2d');
+  if(s.w)Object.assign($('.sub',e).style,{width:s.w+'px',minHeight:s.h+'px'});if(s.h)$('.say',e).style.fontSize=(s.h>350?84:70)+'px';});
+scenes.forEach((s,i)=>$('#'+s.id).style.zIndex=i+1);
+const tiny=new OffscreenCanvas(640,360),tg=tiny.getContext('2d',{willReadFrequently:true});
+const rnd=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)};
+function vhs(g,bmp,t,rough,zoom=1.32){ // soft picture, colour bleed, head-switching noise and a rolling tracking band
+  if(bmp){const w=640*zoom,h=360*zoom;tg.drawImage(bmp,(640-w)/2,(360-h)/2,w,h);}else{tg.fillStyle='#1420c8';tg.fillRect(0,0,640,360);}
+  const im=tg.getImageData(0,0,640,360),d=im.data,o=new Uint8ClampedArray(d),f=Math.round(t*FPS),band=(f*9)%520-60;
+  for(let y=0;y<360;y++){const inb=Math.abs(y-band)<16,foot=y>349,sh=Math.round(Math.sin(y*.05+f*.7)*.8+(rnd(y*3+f)-.5)*(rough*26+(inb?14:0)+(foot?34:1)));
+    for(let x=0;x<640;x++){const i=(y*640+x)*4,c=k=>(y*640+Math.min(639,Math.max(0,x+sh+k)))*4;
+      const n=(rnd(x*1.7+y*911+f*37)-.5)*(18+rough*150+(inb?60:0)),line=y%2?.93:1.03,sn=(inb||foot||rough>.5)&&rnd((x>>3)+y*57+f*13)>.965-rough*.15?150:0;
+      d[i]=(o[c(-3)]*1.06+n+sn+6)*line;d[i+1]=(o[c(0)+1]+n+sn+4)*line;d[i+2]=(o[c(4)+2]*1.02+n+sn+12)*line;}}
+  tg.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.drawImage(tiny,0,0,1920,1080);}
 const acts={
- open(t,el){const T=t-2; // digits are already on screen in the first frame
+ ask(){},
+ answer(t,el){rise($('.b',el),prog(t,2.6,.8),0,60);},
+ vcr(t,el,s){jobs.push(frame('vcr',Math.min(156,1+Math.floor(t*FPS+.01))).then(b=>{const g=s.g,x=clamp((t-(s.d-.5))/.5);
+   if(x>0)vhs(g,null,t,.9);g.globalAlpha=1-x;g.drawImage(b,0,0,1920,1080);g.globalAlpha=1;}));},
+ tape(t,el,s){let u=t,i=0;while(i<s.shots.length-1&&u>=s.shots[i].d-.001){u-=s.shots[i].d;i++;}const q=s.shots[i];u=Math.max(0,u);
+   const rough=Math.max(0,1-u/.16)*.75+(t<.35?.9:0);$('.day',el).textContent=q.day;
+   jobs.push(frame('tape'+(i+1),1+Math.floor(u*FPS+.01)).then(b=>vhs(s.g,b,t,Math.min(1,rough))));},
+ clip(t,el,s){jobs.push(frame(s.src,1+Math.floor(t*FPS+.01)).then(b=>{const z=1+.035*t/s.d;s.g.drawImage(b,960-960*z,400-400*z,1920*z,1080*z);}));
+   const sub=$('.sub',el),say=$('.say',el);let i=-1;s.lines.forEach((l,j)=>{if(t>=l[0])i=j;});
+   const ex=prog(t,s.d-1.5,.3,io);rise(sub,prog(t,.9,.6),ex,30);const h=i<0?'':s.lines[i][1];if(say.innerHTML!==h)say.innerHTML=h;
+   say.style.display=h?'':'none';},
+ open(t,el){const T=t; // digits are already on screen in the first frame
    const p=prog(T,-.6,2.2),ex=prog(T,6.1,.6,io);
    const y=$('.yr',el);y.style.fontVariationSettings=`"wdth" ${lerp(62,125,p)}, "wght" ${lerp(500,860,p)}`;y.style.opacity=1-ex;
    words($('.l1',el),T,.5);$('.l1',el).style.opacity=1-ex;const l=$('.l2',el);rise(l,prog(T,1.5,.9),ex);},
@@ -172,21 +200,24 @@ const acts={
    const n=prog(t,1.6,4.2,x=>x)*52;$$('#ticks i').forEach((d,i)=>{const p=clamp(n-i);d.style.transform=`scaleY(${lerp(.25,1,out(p))})`;d.style.opacity=lerp(.35,1,p);});
    rise($('.theme',el),prog(t,2.6,.8));},
  dec(t,el){rise($('.date',el),prog(t,.8,.7));words($('h3',el),t,1.0);rise($('.theme',el),prog(t,2.0,.8));
-   $$('.day',el).forEach((d,i)=>{const p=prog(t,3.2+i*.6,.9);d.style.opacity=clamp(p*1.4);d.style.transform=`translateY(${(1-p)*60}px)`;});
-   const x=prog(t,11.1,.45,io);$('.inner',el).style.opacity=1-x;},
+   $$('.day',el).forEach((d,i)=>{const p=prog(t,2.6+i*.5,.9);d.style.opacity=clamp(p*1.4);d.style.transform=`translateY(${(1-p)*60}px)`;});
+   const x=prog(t,s_dec.d-1.4,.45,io);$('.inner',el).style.opacity=1-x;},
  close(t,el){crown.forEach((c,i)=>{const p=prog(t,.9+i*.2,.9);c.setAttribute('r',26*p);const a=(i*30-90)*Math.PI/180,q=lerp(330,250,p);c.setAttribute('cx',1540+q*Math.cos(a));c.setAttribute('cy',540+q*Math.sin(a));});
    words($('h3',el),t,.9,.13);rise($('.theme',el),prog(t,2.6,.8));rise($('.sig',el),prog(t,4.0,1));},
 };
 
-const stats=$('#stats');
-window.DURATION=130;
-window.seek=t=>{
-  if(mapVisible(t)){cv.style.display='';drawMap(t);}else cv.style.display='none';
-  $('#scrim').style.display=mapVisible(t)?'':'none';
+const s_dec=timeline.find(e=>e.kind==='dec');
+const stats=$('#stats'),W=stops.wide;
+window.DURATION=TOTAL;
+window.seek=async t=>{
+  const vis=t>10&&!covered(t);
+  if(vis){cv.style.display='';drawMap(t);}else cv.style.display='none';
+  $('#scrim').style.display=vis?'':'none';
   captions(t);
-  const sv=t>111&&t<121.4;stats.style.display=sv?'':'none';
-  if(sv){rise($('.n',stats),prog(t,113,.9));$('.n',stats).textContent=Math.round(lerp(1,83,prog(t,113,4.3,io)));rise($('.a',stats),prog(t,113.3,.8));rise($('.b',stats),prog(t,115.6,.8));}
+  const sv=t>W-1.5&&t<W+8.9;stats.style.display=sv?'':'none';
+  if(sv){rise($('.n',stats),prog(t,W+.5,.9));$('.n',stats).textContent=Math.round(lerp(1,83,prog(t,W+.5,4,io)));rise($('.a',stats),prog(t,W+.8,.8));rise($('.b',stats),prog(t,W+2.6,.8));}
   wipes(t);
+  await Promise.all(jobs.splice(0));
 };
 document.fonts.load('800 40px Archivo').then(()=>document.fonts.ready).then(()=>{window.seek(0);window.READY=1;
-  if(location.hash==='#play'){const s=performance.now();const f=()=>{window.seek(((performance.now()-s)/1000)%130);requestAnimationFrame(f)};f();}});
+  if(location.hash==='#play'){const s=performance.now();const f=()=>{window.seek(((performance.now()-s)/1000)%TOTAL);requestAnimationFrame(f)};f();}});
