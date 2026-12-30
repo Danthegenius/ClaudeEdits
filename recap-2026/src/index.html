@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Deeper Life Bible Church 2026</title>
+<style>
+@font-face{font-family:Archivo;src:url(../assets/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#FFC531;font-family:Archivo;position:relative;color:#fff}
+#map,#scrim,.scene,#stats{position:absolute;inset:0;width:1920px;height:1080px}
+#scrim{background:linear-gradient(90deg,#0B2239 0,#0B2239e0 34%,#0B223900 60%)}
+.cap{position:absolute;left:120px;width:900px;top:50%;transform:translateY(-50%)}
+.date{font-size:38px;font-weight:600;line-height:1.25}
+.cap .date{color:#FFC531}
+.cap h2{line-height:.98;margin:14px 0 26px -6px;white-space:nowrap;letter-spacing:-.02em}
+.theme{font-size:52px;font-weight:500;line-height:1.16;text-wrap:balance}
+.cap .theme{max-width:760px}
+.note{font-size:33px;line-height:1.38;font-weight:400;color:#C9DAE9;margin-top:34px;max-width:680px;text-wrap:pretty}
+.w{display:inline-block;will-change:transform}
+h3{font-weight:800;letter-spacing:-.025em;line-height:.96}
+.scene::after{content:'';position:absolute;inset:0;background:#FFC531;opacity:var(--lit,0)}
+.scene>svg{position:absolute;inset:0}
+.txt{position:absolute;left:120px;top:50%;transform:translateY(-50%)}
+#open{background:#FFC531;color:#0B2239}
+#open .yr{position:absolute;left:0;right:0;text-align:center;top:80px;font-size:572px;line-height:1;letter-spacing:-.03em}
+#open .l1{position:absolute;left:0;right:0;text-align:center;top:716px;font-size:98px;font-weight:750;letter-spacing:-.02em;line-height:1.05}
+#open .l2{position:absolute;left:0;right:0;text-align:center;top:856px;font-size:44px;font-weight:500}
+#easter{background:#FF8152;color:#0B2239}
+#easter h3{font-size:124px;margin:18px 0 34px}
+#faith{background:#1F5EFF}
+#faith h3{font-size:180px;margin:18px 0 40px}
+#rings circle{fill:none;stroke:#fff;stroke-width:5}#rings text{fill:#fff;font:600 30px Archivo;text-anchor:middle}
+#turn{background:#0A7F70}
+#turn h3{font-size:158px;margin:18px 0 34px}
+#youth{background:#D6321A}
+#youth h3{font-size:126px;margin:18px 0 38px}
+#week{background:#fff;color:#0B2239}
+#week .txt{right:120px}
+#week .row{font-size:112px;font-weight:800;letter-spacing:-.025em;line-height:1.14;display:flex;gap:44px;align-items:baseline}
+#week .row span{width:500px;font-weight:400;color:#1F5EFF}
+#week .date{margin-bottom:34px}
+#ticks{display:flex;justify-content:space-between;height:92px;margin:58px 0 30px}
+#ticks i{width:12px;background:#1F5EFF;transform-origin:bottom}
+#week .theme{font-size:38px}
+#dec{background:#7A0F2B}
+#dec .inner{position:absolute;inset:0}
+#dec .head{position:absolute;left:120px;top:112px;right:120px}
+#dec h3{font-size:168px;margin:16px 0 26px}
+#dec .theme{font-size:42px}
+.days{position:absolute;left:120px;right:120px;top:690px;display:grid;grid-template-columns:repeat(5,1fr);gap:36px}
+.day b{display:block;font-size:84px;font-weight:800;line-height:1;color:#FFC531;letter-spacing:-.02em}
+.day p{font-size:31px;line-height:1.24;font-weight:500;margin-top:18px}
+#stats .box{position:absolute;left:120px;top:330px;width:600px}
+#stats .n{font-size:330px;font-weight:800;line-height:.86;letter-spacing:-.03em;color:#FFC531;margin-left:-10px}
+#stats .a{font-size:52px;font-weight:600;line-height:1.14;margin-top:36px}
+#stats .b{font-size:32px;line-height:1.36;color:#C9DAE9;margin-top:26px;max-width:470px}
+#close{background:#FFC531;color:#0B2239}
+#close h3{font-size:150px;margin-bottom:46px}
+#close .sig{position:absolute;left:120px;bottom:96px;font-size:40px;font-weight:700}
+</style></head><body>
+<canvas id="map" width="1920" height="1080"></canvas><div id="scrim"></div><div id="caps"></div>
+<div id="stats"><div class="box"><div class="n">83</div><p class="a">messages preached across ten Global Crusades</p><p class="b">Counted from the 2026 crusade series in the church’s online sermon archive.</p></div></div>
+
+<section class="scene" id="open"><div class="yr">2026</div><p class="l1" data-w>Deeper Life Bible Church</p><p class="l2">A year of the Word, from Uyo to Lahore</p></section>
+
+<section class="scene" id="easter"><svg viewBox="0 0 1920 1080"><defs><radialGradient id="g"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".45" stop-color="#FFD65A"/><stop offset="1" stop-color="#FFC531" stop-opacity="0"/></radialGradient><clipPath id="hill"><path d="M880 1080C960 700 1080 410 1340 410S1800 640 1920 860V1080Z"/></clipPath></defs>
+<g id="rays" fill="#FFC531"></g><path d="M880 1080C960 700 1080 410 1340 410S1800 640 1920 860V1080Z" fill="#0B2239"/>
+<circle id="glow" cx="1330" cy="650" fill="url(#g)"/><circle cx="1330" cy="650" r="176" fill="#FFF3C4"/>
+<g id="stone"><circle r="186" fill="#3B5B78"/><path d="M-110 -60C-60 -100 -10 -90 20 -70M40 60C80 50 110 20 120 -10M-90 70C-60 100 -20 110 10 104" stroke="#26435F" stroke-width="12" fill="none" stroke-linecap="round"/></g></svg>
+<div class="txt" style="width:900px"><p class="date">Global Easter Retreat, 2 to 6 April</p><h3 data-w>The Glory<br>of Christ’s<br>Resurrection</h3><p class="theme" style="max-width:660px;font-size:40px">At the conference centre on the Lagos–Ibadan Expressway, and in retreat centres worldwide</p></div></section>
+
+<section class="scene" id="faith"><svg viewBox="0 0 1920 1080" id="rings"><circle cx="1330" cy="540"/><circle cx="1330" cy="540"/><circle cx="1330" cy="540"/><circle cx="1330" cy="540"/><circle cx="1330" cy="540"/></svg>
+<div class="txt" style="width:1000px"><p class="date">Global Crusade, 27 to 31 May</p><h3 data-w>The<br>Faithful<br>God</h3><p class="theme" style="max-width:640px;font-size:44px">Five years since the monthly crusades began in Abuja in 2021</p></div></section>
+
+<section class="scene" id="turn"><svg viewBox="0 0 1920 1080"><path id="uturn" d="M1960 800H1420A230 230 0 0 1 1420 340H1700" fill="none" stroke="#FFC531" stroke-width="78"/><path id="arrow" d="M1690 220L1850 340L1690 460Z" fill="#FFC531"/></svg>
+<div class="txt" style="width:1060px"><p class="date">Global Crusade, 29 July to 2 August</p><h3 data-w>The Season<br>of Divine<br>Turnaround</h3></div><p class="theme" style="display:none"></p></section>
+
+<section class="scene" id="youth"><svg viewBox="0 0 1920 1080" id="flames"></svg>
+<div class="txt" style="width:900px"><p class="date">International Youth Success Camp, 4 to 8 August</p><h3 data-w>Ignited for<br>Extraordinary<br>Glory</h3><p class="theme" style="max-width:600px;font-size:42px">For students and young people, in Deeper Life churches everywhere</p></div></section>
+
+<section class="scene" id="week"><div class="txt"><p class="date">And every week in between</p>
+<div class="row"><span>Sunday</span>Worship Service</div><div class="row"><span>Monday</span>Bible Study</div><div class="row"><span>Thursday</span>Revival Service</div>
+<div id="ticks"></div><p class="theme">Fifty-two weeks in the Word</p></div></section>
+
+<section class="scene" id="dec"><div class="inner"><div class="head"><p class="date">Global December Retreat, 24 to 28 December</p><h3 data-w>Fresh Focus on<br>Jesus Our Redeemer</h3><p class="theme">Eleven messages in five days</p></div>
+<div class="days"><div class="day"><b>24</b><p>Jesus the Perfect Saviour of Perishing Sinners</p></div><div class="day"><b>25</b><p>Triumph over the Devil and All His Works</p></div><div class="day"><b>26</b><p>The Transforming Power of Our Transfigured Prince</p></div><div class="day"><b>27</b><p>Prophetic Signs and Preparations for Christ’s Second Coming</p></div><div class="day"><b>28</b><p>The Crucifixion and Resurrection, Coronation and Reign of Christ the King</p></div></div></div></section>
+
+<section class="scene" id="close"><svg viewBox="0 0 1920 1080" id="crown" fill="#0B2239"></svg><div class="txt" style="top:44%"><h3 data-w>Thou crownest<br>the year with<br>thy goodness</h3><p class="theme" style="font-size:46px">Psalm 65:11</p></div><p class="sig">Deeper Life Bible Church, 2026</p></section>
+<script src="film.bundle.js"></script></body></html>
