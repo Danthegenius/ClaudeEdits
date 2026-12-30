@@ -6,9 +6,9 @@ const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURI(q.url.split
 (async()=>{await new Promise(r=>srv.listen(0,r));const url=`http://localhost:${srv.address().port}/src/index.html`;
 const open=async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(url);await p.waitForFunction('window.READY');return[b,p]};
 if(mode==='stills'){const[b,p]=await open();for(const t of arg.split(',')){await p.evaluate(t=>seek(t),+t);await p.screenshot({path:`${tmp}/s_${String(t).padStart(6,'0')}.png`})}await b.close();srv.close();return}
-const N=130*FPS,W=+process.env.WORKERS||4,seg=Math.ceil(N/W);
-await Promise.all([...Array(W).keys()].map(async w=>{const[b,p]=await open();const f=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r',FPS,'-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',`${tmp}/seg${w}.mp4`],{stdio:['pipe','inherit','inherit']});
-for(let i=w*seg;i<Math.min(N,(w+1)*seg);i++){await p.evaluate(t=>seek(t),i/FPS);const s=await p.screenshot({type:'jpeg',quality:95});if(!f.stdin.write(s))await new Promise(r=>f.stdin.once('drain',r));if(i%300===0)console.log(i)}
+const FROM=+(process.env.FROM||0)*FPS,N=+(process.env.SECS||130)*FPS,W=+process.env.WORKERS||4,seg=Math.ceil(N/W);
+await Promise.all([...Array(W).keys()].map(async w=>{const[b,p]=await open();const f=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-r',FPS,'-i','-','-c:v','libx264','-preset','medium','-crf','19','-maxrate','4M','-bufsize','8M','-pix_fmt','yuv420p','-vf','scale=in_color_matrix=bt601:in_range=full:out_color_matrix=bt709:out_range=tv,noise=c0s=3:c0f=t','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',`${tmp}/seg${w}.mp4`],{stdio:['pipe','inherit','inherit']});
+for(let i=w*seg;i<Math.min(N,(w+1)*seg);i++){await p.evaluate(t=>seek(t),(FROM+i)/FPS);const s=await p.screenshot({type:'jpeg',quality:100});if(!f.stdin.write(s))await new Promise(r=>f.stdin.once('drain',r));if(i%300===0)console.log(i)}
 f.stdin.end();await new Promise(r=>f.on('close',r));await b.close()}));
 fs.writeFileSync(`${tmp}/l.txt`,[...Array(W).keys()].map(w=>`file '${tmp}/seg${w}.mp4'`).join('\n'));
 execFileSync('ffmpeg',['-y','-loglevel','error','-f','concat','-safe','0','-i',`${tmp}/l.txt`,'-c','copy',arg]);srv.close();})();

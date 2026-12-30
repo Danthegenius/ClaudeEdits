@@ -85,7 +85,7 @@ function drawMap(t){
     const xy=pj(s.ll);const cur=!c.wide&&i===c.leg;
     if(c.wide&&i===9)dot(xy,lerp(20,6,c.p),LIGHT);
     else if(!cur){dot(xy,c.wide?lerp(9,6,c.p):9,LIGHT);
-      if(!c.wide&&xy[0]>860&&xy[0]<1800&&Math.hypot(xy[0]-PX,xy[1]-PY)>95){ctx.font="600 26px Archivo";ctx.fillStyle='#BFD3E6';ctx.fillText(s.city,xy[0]+18,xy[1]+(s.city==='Port Harcourt'?32:s.city==='Ahoada'?-6:9));}
+      if(!c.wide&&xy[0]>860&&xy[0]<1800&&Math.hypot(xy[0]-PX,xy[1]-PY)>95){ctx.globalAlpha=clamp((c.k-4200)/1200);ctx.font="600 26px Archivo";ctx.fillStyle='#BFD3E6';ctx.fillText(s.city,xy[0]+18,xy[1]+(s.city==='Port Harcourt'?32:s.city==='Ahoada'?-6:9));ctx.globalAlpha=1;}
     }
   });
   if(!c.wide){
