@@ -86,7 +86,7 @@ C={
 'ondo':('ondo',[(1.8,12.5)],12.2,'Ondo City, March',1330,380,[[.9,'The grass withereth, and the flower fadeth,'],[5.7,'but the word of our God shall stand for ever.']]),
 'easter':('easter',[(2.3,10)],9.6,'Easter Retreat, April',0,0,[[.9,'The salvation that transforms hearts.'],[5.6,'The salvation that changes lives.']]),
 'faithful':('faithful',[(4.3,15)],14.7,'The Faithful God, May',0,0,[[.9,'I need to exercise that dormant faith.'],[2.8,'Take the bandage away.'],[4.9,'Pull the hand out of the bandage.'],[10.1,'Stretch it forth.'],[12.3,'Power will come in your life.']]),
-'abuja':('abuja',[(8.2,12.5)],10.5,'‘Call unto me’, Abuja, June',0,0,[[.9,'Did you hear that?'],[2.8,'It didn’t say, ‘I may answer you if I am in a good mood.’'],[8.4,'No. It said, ‘I will.’']]),
+'abuja':('abuja',[(8.2,12.5)],10.5,'‘Call unto me’, Abuja, June',0,0,[[.9,'Did you hear that?'],[2.8,'‘I may answer you if I am in a good mood’?'],[8.4,'No. It said, ‘I will.’']]),
 'gboko':('gboko',[(2.9,3.72),(11.9,8.78)],9.35,'Gboko, July',0,0,[[.8,'Resolution is not redemption.'],[4.5,'Resolution is weak.'],[7.2,'It’s redemption that is strong.']]),
 'otukpo':('otukpo',[(4.0,7.5)],6.2,'Otukpo, July',0,0,[[.8,'Forgiveness gives you courage.'],[4,'Forgiveness sets you free.']]),
 'ota':('ota',[(5.8,10)],8.7,'Ota, August',0,0,[[.8,'When you know Christ, there are things you used to do,'],[5.2,'and they do not follow you into new life.']]),
