@@ -36,7 +36,7 @@ def organ(m,t,d,v):  # quiet flute stops
     add(y*env,t,.5,.05*v)
 # bass, chord tones
 C={'D':(38,[62,66,69]),'A':(45,[61,64,69]),'Bm':(47,[62,66,71]),'G':(43,[62,67,71]),'F#m':(42,[61,66,69]),'Em':(40,[64,67,71]),'D/F#':(42,[62,66,69]),'Asus':(45,[62,64,69])}
-LEV=dict(open=.75,stop=.62,clip=.42,ask=0,easter=.9,faith=.88,turn=.9,youth=.95,week=.8,dec=.85,stats=.75,answer=1,close=.9)
+LEV=dict(open=.75,stop=.62,clip=.42,ask=0,easter=.9,faith=.88,turn=.9,youth=.95,week=.8,dec=.85,stats=.75,answer=1,close=.9,sign=.6)
 CY='D D/F# G D | Bm G Asus A | D A/C# Bm F#m | G D/F# Em A'.replace('|','').split()
 C['A/C#']=(49,[61,64,69])
 MEL={'D':[(0,78),(3,76)],'D/F#':[(0,74),(2,78)],'G':[(0,79),(3,78)],'Bm':[(0,74),(2,73)],'Asus':[(0,74)],'A':[(0,73),(2,76)],'A/C#':[(0,76)],'F#m':[(0,73),(2,69)],'Em':[(0,71),(2,74)]}
@@ -48,7 +48,8 @@ for b in range(nb):
         if r==0: piano(50,t+.1,.4,5); piano(57,t+.18,.3,5)
         continue
     if k=='answer': c=['G','A','D'][r]; e=[.5,.8,.95][r]
-    if k=='close': c=['Bm','G','D','D'][r]; e=[.75,.7,.6,.35][r]
+    if k=='close': c=['Bm','G','D','D'][r]; e=[.75,.7,.6,.55][r]
+    if k=='sign': c=['G','A','D'][r]; e=[.55,.55,.35][r]
     if k=='open': c=['D','G'][r]
     bass,ch=C[c]
     organ(bass-12,t,BAR,e*.8); organ(bass,t,BAR,e*.6); strings(bass,t,BAR,e*.5)

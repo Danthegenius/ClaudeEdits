@@ -1,6 +1,6 @@
 # Deeper Life Bible Church: 2026 recap film
 
-`deeper-life-2026-recap.mp4` is 1920x1080, 5 min 15 s, with preaching from fourteen messages of the year. Facts and clip sources are in `SOURCES.md`.
+`deeper-life-2026-recap.mp4` is 1920x1080, 5 min 22 s, with preaching from fourteen messages of the year. Facts and clip sources are in `SOURCES.md`.
 
 The story: Uyo says "Calendar does not change life." The film asks "So what does?" and lets the year's messages answer.
 
@@ -14,5 +14,5 @@ To change it, edit the order, clips, captions and timings in `src/footage.py`, p
     ffmpeg -start_number 0 -i vcr/f/%04d.png -vf scale=1920:1080:flags=lanczos -q:v 2 -start_number 1 ../work/vcr/%04d.jpg
     PATH=node_modules/.bin:$PATH sh build.sh
     python3 music.py mix.wav ../work
-    SECS=315 node render.js film silent.mp4
+    SECS=322.48 node render.js film silent.mp4
     ffmpeg -i silent.mp4 -i mix.wav -c:v copy -c:a aac -b:a 192k -movflags +faststart ../deeper-life-2026-recap.mp4

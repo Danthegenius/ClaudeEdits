@@ -28,7 +28,7 @@ const places={
  sekou:  {city:'Sékou',         ll:[2.23,6.63], k:7600, far:1,date:'25 to 29 September, Benin Republic', theme:'Divine Visitation from the God of All Possibilities'},
 };
 const stops=[],scenes=[];let clock=0;
-timeline.forEach((e,i)=>{const at=clock,end=clock+=e.d,nx=timeline[i+1],full=nx&&nx.kind!=='stop'&&nx.kind!=='stats';
+timeline.forEach((e,i)=>{const at=clock,end=clock+=e.d,nx=timeline[i+1],full=!nx||nx.kind!=='stop'&&nx.kind!=='stats';
   if(e.kind==='stop')stops.push({...places[e.id],at,end,stay:full});
   else if(e.kind==='stats')stops.wide=at;
   else scenes.push({...e,id:e.kind==='clip'?'clip-'+e.id:e.kind,src:e.id,a:at,b:end,next:full?1:0});});
@@ -168,6 +168,7 @@ function vhs(g,bmp,t,rough,zoom=1.32){ // soft picture, colour bleed, head-switc
   tg.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.drawImage(tiny,0,0,1920,1080);}
 const acts={
  ask(){},
+ sign(t,el){$$('.wr',el).forEach((w,i)=>{const p=prog(t,[1.3,3.5][i],[1.7,1.5][i],x=>x);w.style.clipPath=`inset(-30% ${100-p*104}% -30% -4%)`;});},
  answer(t,el){rise($('.b',el),prog(t,2.6,.8),0,60);},
  vcr(t,el,s){jobs.push(frame('vcr',Math.min(156,1+Math.floor(t*FPS+.01))).then(b=>{const g=s.g,x=clamp((t-(s.d-.5))/.5);
    if(x>0)vhs(g,null,t,.9);g.globalAlpha=1-x;g.drawImage(b,0,0,1920,1080);g.globalAlpha=1;}));},
