@@ -23,6 +23,7 @@ CUT=16
 BT=14.0625
 BE=lambda k:int(round(T_WORLD+k*BT))
 STAND,SAINT,INT,END,TOTAL=BE(2),BE(4),BE(7),BE(11),BE(16)
+OFW=174                                               # spoken 'of' (5.83s)
 _v=np.interp(np.arange(0,T_WORLD+2),[0,46,60,80,118,T_WORLD],[.88,.88,.55,.28,.12,.10]);_v=gaussian_filter1d(_v,5,mode='nearest')
 _cs=np.concatenate([[0],np.cumsum(_v)]);_cs=3+_cs*(70.3-3)/_cs[T_WORLD]
 def srcf(n):return float(_cs[int(n)])
@@ -194,7 +195,7 @@ def reveal(a,pos,p,soft=1.):
     return o
 def title_domain(x,n,op=1.):
     a,p=word('DOMAIN',760,track=.03);b,q=word('EXPANSION',900,track=.03)
-    x=put(x,reveal(a,p,(n-10)/16),W/2,1395,WHITE,op,glow=.25);x=put(x,reveal(b,q,(n-22)/18),W/2,1395+170,GOLD,op,glow=.3);return x
+    x=put(x,reveal(a,p,(n-10)/16),W/2,1395,WHITE,op,glow=.25);x=put(x,reveal(b,q,(n-31)/16),W/2,1395+170,GOLD,op,glow=.3);return x
 # ---------- portal: a ribbon of light pinned to both hands
 def quad(f):
     """one panel, two corners in each hand: index fingertip and heel of the thumb side"""
@@ -227,7 +228,7 @@ def hands_part(n):
     ch=ease(n/NB);pm=np.maximum(person(raw),cv2.GaussianBlur(hm,(0,0),6))[...,None];o3=ease((n-NB+16)/40)
     x=grade(raw,.70-.30*o3,.82-.30*o3,1.2,.6+.2*o3,.92)*(1-pm)+grade(raw,.74+.10*ch,.95,1.10,.3,.75-.25*o3)*pm
     g=np.exp(-(((gx-c[0])/340)**2+((gy-c[1])/400)**2));x=x*(1+.30*ch*(1-.7*op)*g[...,None])
-    tx=1-ease((n-NB-6)/14);x=x*(1-.5*tx*ease((gy-1150)/450))[...,None]
+    tx=1-ease((n-NB-12)/14);x=x*(1-.5*tx*ease((gy-1150)/450))[...,None]
     if f>A+1:
         q=quad(f);s=1+3.4*b**1.7;e=ease((b-.42)/.58);z0=q.mean(0)
         q2=((z0+(q-z0)*s)*(1-e)+(FULL+np.float32([[-70,-100],[70,-100],[70,100],[-70,100]]))*e).astype(np.float32)
@@ -242,7 +243,7 @@ def hands_part(n):
     z=1+.035*ease(n/70.);x=cv2.warpAffine(x,np.float32([[z,0,W/2*(1-z)],[0,z,H*.45*(1-z)]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
     if b>0:x=zoomblur(x,.10*b*(1-b),c)
     x=x*min(1,(n+1)/10.)
-    if n<NB+22:x=title_domain(x,n,tx)
+    if n<NB+28:x=title_domain(x,n,tx)
     return bloom(x,.24,.82)
 _seg=None
 def seg(k,z,img):
@@ -278,7 +279,7 @@ def frame(n):
         if n>=STAND:
             x=still('stand',n-STAND,SAINT-STAND,n,'in','flash',.95,1.1);x=x*(1-.55*ease((gy-1100)/400))[...,None]
         if t>=2:x=slam(x,'GATHERING',t-2,920,1480);
-        if n>=STAND:x=slam(x,'OF',n-STAND,190,1660,GOLD)
+        if n>=OFW:x=slam(x,'OF',n-OFW,190,1660,GOLD)
     elif n<INT:
         t=n-SAINT;i=2 if n>=BE(6) else 1 if n>=BE(5) else 0;t0=n-BE(4+i);k,s,c=[('viol','in','whip'),('pink','out','flash'),('choir','in','burn')][i]
         x=still(k,t0,CUT,n,s,c);x=x*(1-.5*ease((gy-1050)/450))[...,None];x=slam(x,'SAINTLY',t,900,1480)
