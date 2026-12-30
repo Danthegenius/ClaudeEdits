@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 R=os.path.dirname(os.path.abspath(__file__))+'/'; S=R+'../'
 # official recordings: key -> (url, start in the recording in seconds, length)
 SRC={
+ "uyo2": ["https://media.dclm.org/2026/Crusades/1.Fresh%20Anointing%20for%20a%20New%20Beginning%2C%20Uyo%20Akwa%20Ibom/Crusade/FA280126%28Akwa-Ibom%29A_New_Heart_through_Christ_the_Anointed_Med.mp4", 1976.4, 5],
  "uyo": [
   "https://media.dclm.org/2026/Crusades/1.Fresh%20Anointing%20for%20a%20New%20Beginning%2C%20Uyo%20Akwa%20Ibom/Crusade/FA280126%28Akwa-Ibom%29A_New_Heart_through_Christ_the_Anointed_Med.mp4",
   1910.4,
@@ -97,7 +98,7 @@ def stop(i,d=5): T.append(dict(kind='stop',id=i,d=d))
 def clip(i):
     f,seg,ae,ti,w,h,l=C[i]; T.append(dict(kind='clip',id=i,d=round(sum(s[1] for s in seg),2),title=ti,w=w,h=h,lines=l,aend=ae))
 def sc(k,d,**x): T.append(dict(kind=k,d=d,**x))
-SH=[('uyo',50,'JAN 2026'),('ph',9.5,'FEB 2026'),('bori',12.4,'MAR 2026'),('otukpo',.3,'JUL 2026'),('sekou',20.5,'SEP 2026')]
+SH=[('uyo2',1.5,'JAN 2026'),('ph',9.5,'FEB 2026'),('bori',12.4,'MAR 2026'),('otukpo',.3,'JUL 2026'),('sekou',20.5,'SEP 2026')]
 sc('vcr',6.25,cut=1); sc('tape',6.25,cut=1,shots=[dict(day=s[2],d=1.25) for s in SH]); sc('open',5)
 stop('uyo'); clip('uyo'); sc('ask',5)
 stop('ph'); clip('ph'); stop('bori'); clip('bori'); stop('ahoada'); clip('ahoada'); stop('thai'); clip('thai'); stop('ondo'); clip('ondo')
