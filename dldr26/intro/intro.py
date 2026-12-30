@@ -242,7 +242,6 @@ def hands_part(n):
     x=x+particles(n,c,True,.2+.5*ch)*(1-op)
     z=1+.035*ease(n/70.);x=cv2.warpAffine(x,np.float32([[z,0,W/2*(1-z)],[0,z,H*.45*(1-z)]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
     if b>0:x=zoomblur(x,.10*b*(1-b),c)
-    x=x*min(1,(n+1)/10.)
     if n<NB+28:x=title_domain(x,n,tx)
     return bloom(x,.24,.82)
 _seg=None
