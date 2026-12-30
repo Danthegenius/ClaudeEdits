@@ -174,7 +174,7 @@ const acts={
  tape(t,el,s){let u=t,i=0;while(i<s.shots.length-1&&u>=s.shots[i].d-.001){u-=s.shots[i].d;i++;}const q=s.shots[i];u=Math.max(0,u);
    const rough=Math.max(0,1-u/.16)*.75+(t<.35?.9:0);$('.day',el).textContent=q.day;
    jobs.push(frame('tape'+(i+1),1+Math.floor(u*FPS+.01)).then(b=>vhs(s.g,b,t,Math.min(1,rough))));},
- clip(t,el,s){jobs.push(frame(s.src,1+Math.floor(t*FPS+.01)).then(b=>{const z=1+.035*t/s.d;s.g.drawImage(b,960-960*z,400-400*z,1920*z,1080*z);}));
+ clip(t,el,s){jobs.push(frame(s.src,Math.min(Math.round(s.d*FPS),1+Math.floor(t*FPS+.01))).then(b=>{const z=1+.035*t/s.d;s.g.drawImage(b,960-960*z,400-400*z,1920*z,1080*z);}));
    const sub=$('.sub',el),say=$('.say',el);let i=-1;s.lines.forEach((l,j)=>{if(t>=l[0])i=j;});
    const ex=prog(t,s.d-1.5,.3,io);rise(sub,prog(t,.9,.6),ex,30);const h=i<0?'':s.lines[i][1];if(say.innerHTML!==h)say.innerHTML=h;
    say.style.display=h?'':'none';},
