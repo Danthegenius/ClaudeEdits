@@ -2,7 +2,7 @@
 Drop VOICE.wav (48k) beside this script to add the 'gathering of saintly intellectuals' voice note."""
 import numpy as np,wave,os,re
 src=open('audio.py').read().split('# 1 seal')[0]
-NB,ST,SA,IN,EN,TT=49/30,156/30,184/30,226/30,283/30,353/30
+NB,ST,SA,IN,EN,TT=50/30,156/30,184/30,226/30,283/30,353/30
 exec(re.sub(r'T=344/F','T=353/F',src))
 w=wave.open('ref.wav');ref=np.frombuffer(w.readframes(10**8),'<i2').reshape(-1,2)/32768.
 def seg(a,b,fi=.008,fo=.008):

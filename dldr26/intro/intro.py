@@ -18,13 +18,13 @@ def at(T,f):
 ease=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1))
 eo=lambda x,p=3:1-(1-np.clip(x,0,1))**p
 # ---------- timeline (frames)
-T_PART,T_BURST,T_WORLD=57,118,128
+T_PART,T_BURST,T_WORLD=57,113,128
 CUT=16
 BT=14.0625
 BE=lambda k:int(round(T_WORLD+k*BT))
 STAND,SAINT,INT,END,TOTAL=BE(2),BE(4),BE(7),BE(11),BE(16)
-_v=np.interp(np.arange(0,T_WORLD+2),[0,44,58,76,T_WORLD],[.83,.83,.66,.40,.17]);_v=gaussian_filter1d(_v,5,mode='nearest')
-_cs=np.concatenate([[0],np.cumsum(_v)]);_cs=3+_cs*(79.6-3)/_cs[T_WORLD]
+_v=np.interp(np.arange(0,T_WORLD+2),[0,46,60,80,118,T_WORLD],[.88,.88,.55,.28,.12,.10]);_v=gaussian_filter1d(_v,5,mode='nearest')
+_cs=np.concatenate([[0],np.cumsum(_v)]);_cs=3+_cs*(70.3-3)/_cs[T_WORLD]
 def srcf(n):return float(_cs[int(n)])
 _c={}
 def src(i):
@@ -35,21 +35,42 @@ def src(i):
     return _c[i]
 gx,gy=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32))
 DIS=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+_mc={}
+def smask(i):
+    if i not in _mc:
+        if len(_mc)>4:_mc.pop(next(iter(_mc)))
+        _mc[i]=handmask(src(i),i) if i>=A else np.zeros((H,W),np.float32)
+    return _mc[i]
+DISR=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);DISR.setFinestScale(0);DISR.setUseSpatialPropagation(True)
 def interp(f):
-    i=int(f);a=f-i;a0=src(i)
-    if a<.06:return a0
-    a1=src(i+1)
-    if a>.94:return a1
+    i=int(f);a=f-i;a0=src(i);a1=src(i+1);m0,m1=smask(i),smask(i+1)
+    if a<.04:return a0,m0
+    if a>.96:return a1,m1
     g=[cv2.cvtColor(cv2.resize(x,None,fx=.5,fy=.5),cv2.COLOR_BGR2GRAY) for x in(a0,a1)]
-    fl=lambda p,q:cv2.resize(DIS.calc(p,q,None),(W,H))*2
-    F,Bk=fl(*g),fl(*g[::-1])
-    w0=cv2.remap(a0,gx-a*F[...,0],gy-a*F[...,1],1,borderMode=cv2.BORDER_REPLICATE)
-    w1=cv2.remap(a1,gx-(1-a)*Bk[...,0],gy-(1-a)*Bk[...,1],1,borderMode=cv2.BORDER_REPLICATE)
-    return cv2.addWeighted(w0,1-a,w1,a,0)
+    def fl(p,q,i0,i1):
+        """flow seeded with each hand's tracked motion, so fast fingers are matched to themselves"""
+        ini=DIS.calc(p,q,None)
+        if min(i0,i1)>=A:
+            for T in(HL,HR):
+                P,Q=at(T,i0),at(T,i1);Mx,_=cv2.estimateAffinePartial2D(P.astype(np.float32),Q.astype(np.float32),ransacReprojThreshold=12)
+                if Mx is None:continue
+                hx,hy=gx[::2,::2],gy[::2,::2];d=np.stack([Mx[0,0]*hx+Mx[0,1]*hy+Mx[0,2]-hx,Mx[1,0]*hx+Mx[1,1]*hy+Mx[1,2]-hy],2)/2
+                h=np.zeros(p.shape,np.uint8);cv2.fillConvexPoly(h,cv2.convexHull((P/2).astype(np.int32)),255)
+                h=cv2.GaussianBlur(cv2.dilate(h,np.ones((31,31),np.uint8)),(0,0),7)[...,None]/255.
+                ini=(ini*(1-h)+d*h).astype(np.float32)
+        return cv2.resize(DISR.calc(p,q,ini.copy()),(W,H))*2
+    F,Bk=fl(*g,i,i+1),fl(*g[::-1],i+1,i)
+    def wp(im,f,k):return cv2.remap(im,gx-k*f[...,0],gy-k*f[...,1],1,borderMode=cv2.BORDER_REPLICATE)
+    w0,w1,n0,n1=wp(a0,F,a),wp(a1,Bk,1-a),wp(m0,F,a),wp(m1,Bk,1-a)
+    # where the two warps disagree use only the nearer frame: no see-through double fingers
+    df=cv2.GaussianBlur(np.abs(w0.astype(np.float32)-w1).max(2),(0,0),5);k=np.clip((df-10)/14,0,1)
+    t=a*(1-k)+k*np.clip((a-.5)*9+.5,0,1)
+    return np.clip(w0*(1-t[...,None])+w1*t[...,None],0,255).astype(np.uint8),n0*(1-t)+n1*t
 def person(im):
     m=np.clip((seg(None,None,cv2.resize(im,(W//2,H//2)))-.3)*2.2,0,1)
     return cv2.GaussianBlur(cv2.resize(m,(W,H)),(0,0),7)
 BON=[(0,1),(1,2),(2,3),(3,4),(0,5),(5,6),(6,7),(7,8),(5,9),(9,10),(10,11),(11,12),(9,13),(13,14),(14,15),(15,16),(13,17),(17,18),(18,19),(19,20),(0,17)]
+TH=2.3
 def handmask(im,f):
     M=np.zeros((H,W),np.uint8)
     for d in(HL,HR):
@@ -66,11 +87,16 @@ def handmask(im,f):
         m=((gs==1)|(gs==3)).astype(np.uint8)*255
         lab=cv2.cvtColor(sub,cv2.COLOR_BGR2LAB).astype(np.float32);k0=fg[c]>0
         if k0.sum()>50:
-            mu=np.median(lab[k0],0);dd=np.sqrt((((lab-mu)/np.array([75,13,15]))**2).sum(2));m[(dd>1.7)&~k0]=0
+            lb=cv2.GaussianBlur(lab,(0,0),1.2);px=lab[k0];mu=np.median(px,0)
+            sd=np.maximum(np.percentile(np.abs(px-mu),80,axis=0),[22,4,5]);dd=np.sqrt((((lb-mu)/sd)**2).sum(2));m[(dd>TH)&~k0]=0
+            n_,lbk,st,_=cv2.connectedComponentsWithStats((m>0).astype(np.uint8));keep=np.unique(lbk[k0&(m>0)])
+            m[~np.isin(lbk,keep[keep>0])]=0
         m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
         m=cv2.resize(m,(x1-x0,y1-y0));M[y0:y1,x0:x1]=np.maximum(M[y0:y1,x0:x1],m)
-    M=cv2.morphologyEx(M,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
-    return cv2.GaussianBlur(M,(0,0),2.2).astype(np.float32)/255
+    M=cv2.morphologyEx(M,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13)))
+    M=((cv2.GaussianBlur(M,(0,0),4)>140)*255).astype(np.uint8)          # smooth outline
+    M=cv2.erode(M,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))    # pull inside the finger edge
+    return cv2.GaussianBlur(M,(0,0),1.8).astype(np.float32)/255
 # ---------- photos
 def photo(name,cx=.5,top=1.0):
     im=ImageOps.exif_transpose(Image.open(f'{S}/ph/{name}.jpg')).convert('RGB')
@@ -171,7 +197,8 @@ def title_domain(x,n,op=1.):
     x=put(x,reveal(a,p,(n-10)/16),W/2,1395,WHITE,op,glow=.25);x=put(x,reveal(b,q,(n-22)/18),W/2,1395+170,GOLD,op,glow=.3);return x
 # ---------- portal: a ribbon of light pinned to both hands
 def quad(f):
-    l,r=at(HL,f),at(HR,f);tip=lambda h:h[[8,12]].mean(0);heel=lambda h:h[0]
+    """one panel, two corners in each hand: index fingertip and heel of the thumb side"""
+    l,r=at(HL,f),at(HR,f);tip=lambda h:h[8]*.92+h[7]*.08;heel=lambda h:h[0]*.55+h[1]*.45
     return np.float32([tip(l),tip(r),heel(r),heel(l)])        # TL TR BR BL
 FULL=np.float32([[0,0],[W,0],[W,H],[0,H]])
 def aa(q,line=0):
@@ -179,24 +206,14 @@ def aa(q,line=0):
     if line:cv2.polylines(m,[p],True,255,line,cv2.LINE_AA,4)
     else:cv2.fillConvexPoly(m,p,255,cv2.LINE_AA,4)
     return m.astype(np.float32)/255
-def portal(q,slic,b):
-    """world seen upright through the ribbon; outer edges never leave the hands"""
-    x0,y0=q.min(0);x1,y1=q.max(0);k=max((x1-x0),(y1-y0)*.75,120)
-    ww,hh=max(x1-x0,k),max(y1-y0,k);ww,hh=ww*(1-b)+W*b if b else ww,hh*(1-b)+H*b if b else hh
-    ww,hh=int(min(ww,W*1.25)),int(min(hh,H*1.2));cx,cy=(x0+x1)/2,(y0+y1)/2
-    if b:cx,cy=cx*(1-b)+W/2*b,cy*(1-b)+H/2*b
-    c=np.clip(grade(cv2.resize(crop('world',ww,hh,1.03),(W,H)),1.12+.25*(1-b),1.12,1.10,.2,0),0,1.4) 
+def portal(q,b):
+    x0,y0=q.min(0);x1,y1=q.max(0)
+    ww,hh=max(x1-x0,(y1-y0)*.6,120),max(y1-y0,(x1-x0)*.8,120)
+    e=ease(b);ww,hh=ww*(1-e)+W*e,hh*(1-e)+H*e;ww,hh=int(min(ww,W)),int(min(hh,H))
+    cx,cy=((x0+x1)/2)*(1-e)+W/2*e,((y0+y1)/2)*(1-e)+H/2*e
+    c=np.clip(grade(cv2.resize(crop('world',ww,hh,1.03),(W,H)),1.12+.2*(1-b),1.12,1.10,.2,0),0,1.4)
     c=cv2.warpAffine(c,np.float32([[ww/W,0,cx-ww/2],[0,hh/H,cy-hh/2]]),(W,H),borderMode=cv2.BORDER_REFLECT)
-    out=np.zeros((H,W,3),np.float32);ma=np.zeros((H,W),np.float32);ed=ma.copy();N=4
-    lp=lambda a,c,u:a*(1-u)+c*u
-    ax=(q[1]-q[0]+q[2]-q[3]);nrm=np.float32([-ax[1],ax[0]])/(np.linalg.norm(ax)+1e-3);if_=np.linalg.norm(q[3]-q[0])
-    for i in range(N):
-        u0,u1=i/N,(i+1)/N;off=nrm*slic*[0,.10,-.10,0][i]*if_
-        g=np.float32([lp(q[0],q[1],u0),lp(q[0],q[1],u1),lp(q[3],q[2],u1),lp(q[3],q[2],u0)])+off
-        d=np.float32([[1,0,[0,16,-14,0][i]*slic],[0,1,[0,-22,20,0][i]*slic]])
-        s=cv2.warpAffine(c,d,(W,H),borderMode=cv2.BORDER_REFLECT)*(1+slic*[.10,-.06,.14,-.02][i])
-        m=aa(g);out=out*(1-m[...,None])+s*m[...,None];ma=np.maximum(ma,m);ed=np.maximum(ed,aa(g,2)*(.3+.7*min(1,slic*3)))
-    return out,ma,ed
+    return c,aa(q),aa(q,2)
 blur4=lambda m,s:cv2.resize(cv2.GaussianBlur(cv2.resize(m,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),s),(W,H))
 BORN=46.0                                             # source frame where the palms start to part
 NB=next(n for n in range(T_WORLD) if srcf(n)>=BORN)   # output frame of the same moment
@@ -206,45 +223,27 @@ _pc=gaussian_filter1d(_pc,3,axis=0)
 def centre(f):
     i=int(np.clip(f-1,0,len(_pc)-2));a=np.clip(f-1-i,0,1);return _pc[i]*(1-a)+_pc[i+1]*a
 def hands_part(n):
-    f=srcf(n);raw=interp(f);c=centre(f);op=ease((f-BORN)/9);b=np.clip((n-T_BURST)/(T_WORLD-T_BURST),0,1);e=b**2.4
-    ch=ease(n/NB)                                     # charge-up
-    # one continuous grade for the whole move
-    pm=person(raw)[...,None];o3=ease((n-NB+16)/40)
-    bg=grade(raw,.70-.34*o3,.82-.35*o3,1.2,.6+.2*o3,.92);fgd=grade(raw,.74+.06*ch,.95,1.10,.3,.75-.25*o3)
-    x=bg*(1-pm)+fgd*pm
-    g=np.exp(-(((gx-c[0])/340)**2+((gy-c[1])/400)**2))
-    x=x*(1+.55*ch*(1-.75*op)*g[...,None])+(.07*ch*(1-op)*g)[...,None]*np.array([.6,.85,1.],np.float32)
-    tx=1-ease((n-NB-6)/14)                            # title leaves once, smoothly
-    x=x*(1-.5*tx*ease((gy-1150)/450))[...,None]
+    f=srcf(n);raw,hm=interp(f);c=centre(f);op=ease((f-BORN)/9);b=np.clip((n-T_BURST)/(T_WORLD-T_BURST),0,1)
+    ch=ease(n/NB);pm=np.maximum(person(raw),cv2.GaussianBlur(hm,(0,0),6))[...,None];o3=ease((n-NB+16)/40)
+    x=grade(raw,.70-.30*o3,.82-.30*o3,1.2,.6+.2*o3,.92)*(1-pm)+grade(raw,.74+.10*ch,.95,1.10,.3,.75-.25*o3)*pm
+    g=np.exp(-(((gx-c[0])/340)**2+((gy-c[1])/400)**2));x=x*(1+.30*ch*(1-.7*op)*g[...,None])
+    tx=1-ease((n-NB-6)/14);x=x*(1-.5*tx*ease((gy-1150)/450))[...,None]
     if f>A+1:
-        q=quad(f);hm=handmask(raw,f);lit=grade(raw,.98,.96,1.10,.18,.35)
-        s=1+2.6*e;qz=c+(q-c)*s;tgt=FULL+np.float32([[-70,-100],[70,-100],[70,100],[-70,100]]);q2=(qz*(1-e)+tgt*e).astype(np.float32)
-        vis=ease((f-A-1)/5)
-        if b>0:
-            M=np.float32([[s,0,c[0]*(1-s)],[0,s,c[1]*(1-s)]])
-            x,lit=[cv2.warpAffine(v,M,(W,H),borderMode=cv2.BORDER_REPLICATE) for v in(x,lit)];hm=cv2.warpAffine(hm,M,(W,H))
-        wl,ma,ed=portal(q2,ease((f-BORN-3)/12)*(1-ease(b*1.2)),b)
-        # newborn ribbon is pure light, then the world resolves inside it
-        lg=1-ease((f-BORN-1)/7);wl=wl*(1-lg)+np.array([1.,.97,.90],np.float32)*1.05*lg
-        gl=blur4(ma,20);ge=blur4(ed,3.5)
-        x=x+(gl*(.30+.25*lg)*vis)[...,None]*np.array([1.,.78,.60],np.float32)*(.3+x*2)
-        mv=(ma*vis)[...,None];x=x*(1-mv)+wl*mv+((ed*.8+ge*1.3)*vis)[...,None]*np.array([1.,.95,.88],np.float32)
-        hv=(hm*ease((f-A-1)/4))[...,None]             # fingers stay in front, rim-lit by the portal
-        x=x*(1-hv)+(lit*(1+.25*gl[...,None])+gl[...,None]*.05)*hv
-    pin=particles(n,c,True,.25+.75*ch)*(1-op) if op<1 else 0
-    x=x+pin+(particles(n,c,False,.7*op*(1-b)) if op>0 else 0)
-    # soft pulse of light as the palms part (swells and fades, no hard flash)
-    d=n-NB;pl=np.exp(-((d-4)/5.)**2);x=x+(pl*.34*np.exp(-(((gx-c[0])/420)**2+((gy-c[1])/420)**2)))[...,None]*np.array([.85,.95,1.],np.float32)
-    if 2<d<24:
-        t=(d-2)/22;R0=60+1100*eo(t,1.6);rr=np.sqrt((gx-c[0])**2+(gy-c[1])**2);rg=np.exp(-((rr-R0)/(30+70*t))**2)*np.sin(np.pi*min(1,t*1.05+.02))*(1-t)
-        ux,uy=(gx-c[0])/(rr+1),(gy-c[1])/(rr+1);am=26*np.clip((rr-190)/160,0,1)
-        x=cv2.remap(x,gx-ux*rg*am,gy-uy*rg*am,1,borderMode=cv2.BORDER_REFLECT)+rg[...,None]*.13
-    z=1+.035*ease(n/70.)                              # one slow push, never resets
-    if z>1:x=cv2.warpAffine(x,np.float32([[z,0,W/2*(1-z)],[0,z,H*.45*(1-z)]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
-    if b>0:x=rgbsplit(x,24*b*(1-b));x=shake(x,9*b,n);x=zoomblur(x,.2*b*(1-b),c)
+        q=quad(f);s=1+3.4*b**1.7;e=ease((b-.42)/.58);z0=q.mean(0)
+        q2=((z0+(q-z0)*s)*(1-e)+(FULL+np.float32([[-70,-100],[70,-100],[70,100],[-70,100]]))*e).astype(np.float32)
+        if b>0:                                       # camera pushes in; hands and corners travel together
+            M=np.float32([[s,0,z0[0]*(1-s)],[0,s,z0[1]*(1-s)]])
+            x=cv2.warpAffine(x,M,(W,H),borderMode=cv2.BORDER_REPLICATE);hm=cv2.warpAffine(hm,M,(W,H))
+        front=x;vis=ease((f-A-1)/3);wl,ma,ed=portal(q2,b)
+        x=x*(1-.35*vis*blur4(ma,9))[...,None]         # soft contact shadow on her dress
+        mv=(ma*vis)[...,None];x=x*(1-mv)+wl*mv+(ed*.28*vis*(1-b))[...,None]
+        hv=(hm*(1-e))[...,None];x=x*(1-hv)+front*hv   # her own hand, same grade, holds the panel
+    x=x+particles(n,c,True,.2+.5*ch)*(1-op)
+    z=1+.035*ease(n/70.);x=cv2.warpAffine(x,np.float32([[z,0,W/2*(1-z)],[0,z,H*.45*(1-z)]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
+    if b>0:x=zoomblur(x,.10*b*(1-b),c)
     x=x*min(1,(n+1)/10.)
     if n<NB+22:x=title_domain(x,n,tx)
-    return bloom(x,.32,.78)
+    return bloom(x,.24,.82)
 _seg=None
 def seg(k,z,img):
     global _seg
