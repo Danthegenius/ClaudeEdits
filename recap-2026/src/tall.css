@@ -1,0 +1,56 @@
+/* The vertical film (1080x1920). film.js adds .tall to <body> when the window is taller than it is wide.
+   Pictures sit on top, words from 1060px, and nothing important falls under an app's buttons. */
+body.tall{width:1080px;height:1920px}
+.tall #map,.tall #scrim,.tall .scene,.tall #stats{width:1080px;height:1920px}
+.tall .scene>svg{width:1080px;height:1920px}
+.tall #scrim{background:linear-gradient(180deg,#0B223900 0 44%,#0B2239e0 56%,#0B2239 66%)}
+.tall .cap{left:72px;top:1060px;width:936px;transform:none}
+.tall .date{font-size:42px}
+.tall .cap h2{margin:16px 0 28px -6px}
+.tall .theme,.tall .cap .theme{max-width:900px;font-size:58px}
+.tall .note{font-size:40px;max-width:900px;margin-top:32px}
+.tall .txt{left:72px;right:72px;top:1060px!important;width:auto!important;transform:none}
+.tall .txt .theme{max-width:880px!important;font-size:46px!important}
+
+.tall #open .yr{top:210px;font-size:640px;line-height:.86}
+.tall #open .l1{top:1370px;font-size:80px}
+.tall #open .l2{top:1482px;font-size:44px}
+.tall #ask .txt,.tall #answer .txt{top:46%!important;transform:translateY(-50%)}
+.tall #ask h3{font-size:264px}
+.tall #answer .txt .theme{font-size:72px!important;max-width:760px!important}
+.tall #answer h3{font-size:290px;margin-top:44px}
+.tall #easter .txt{color:#fff}.tall #easter .txt .date{color:#FFC531}
+.tall #easter h3{font-size:132px}
+.tall #faith h3{font-size:158px}
+.tall #turn h3{font-size:154px}
+.tall #youth h3{font-size:134px}
+.tall #week .txt{top:45%!important;transform:translateY(-50%);right:72px}
+.tall #week .row{flex-direction:column;gap:0;font-size:112px;line-height:1.04;margin-bottom:40px}
+.tall #week .row span{width:auto;font-size:76px}
+.tall #ticks{margin:70px 0 34px}.tall #ticks i{width:9px}
+.tall #dec .head{left:72px;right:72px;top:230px}
+.tall #dec h3{font-size:134px}
+.tall #dec .theme{font-size:48px}
+.tall .days{left:72px;right:72px;top:850px;grid-template-columns:1fr;gap:34px}
+.tall .day{display:grid;grid-template-columns:150px 1fr;align-items:start}
+.tall .day b{font-size:92px;line-height:.9}
+.tall .day p{font-size:42px;line-height:1.18;margin-top:0;max-width:740px;text-wrap:balance}
+.tall #stats .box{left:72px;top:1060px;width:936px}
+.tall #stats .a{font-size:64px;max-width:800px;margin-top:32px}
+.tall #stats .b{font-size:38px;max-width:800px;margin-top:24px}
+.tall #close h3{font-size:128px;margin-bottom:36px;white-space:nowrap}
+.tall #close .sig{left:72px;bottom:320px;font-size:42px}
+
+.tall .film.words canvas{height:1130px;width:1080px;bottom:auto}
+.tall .film.pic canvas{height:1920px;width:1080px}
+.tall .sub{left:0;right:0;top:1130px;bottom:auto;width:auto!important;max-width:none;min-height:0!important;background:none;display:block}
+.tall .sub .msg{position:absolute;left:72px;top:0;transform:translateY(-50%);font-size:38px;line-height:1;padding:19px 28px 21px}
+.tall .sub .say{position:absolute;left:72px;top:88px;width:850px;max-width:none;padding:0;font-size:88px!important;font-weight:800;line-height:1.05;letter-spacing:-.022em}
+.tall .osd.play{left:72px;top:230px}.tall .osd.sp{right:72px;top:230px}.tall .osd.day{left:72px;bottom:430px;font-size:120px}
+
+.tall #sign .bar{height:200px;border-bottom-width:36px}
+.tall #sign i,.tall #sign p:not(.t){display:none}
+.tall #sign i.t{display:block;left:90px;right:90px}
+.tall #sign p.t{font-size:138px;white-space:nowrap;letter-spacing:3px}
+#sign .t{display:none}
+.tall #sign p.t{display:block}

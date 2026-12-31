@@ -20,3 +20,7 @@ To change it, edit the order, clips, captions and timings in `src/footage.py`, p
 ## Vertical cut
 
 `deeper-life-2026-reel.mp4` (72 seconds, 1080x1920) uses `src/reel.html`, `reel.js` and `reel.json`. Render it with `PAGE=reel.html SIZE=1080x1920 SECS=72.48 node render.js film out.mp4`, and make its sound with `python music.py out.wav work_folder reel.json`.
+
+## Full vertical version
+
+`deeper-life-2026-recap-vertical.mp4` (1080x1920) is the whole film with the same timing and sound. The page switches to its tall layout when the window is taller than it is wide: `src/tall.css` holds the layout, and `src/tall-paths.json` holds the crop that follows the preacher in each clip (made by `tall-paths.py` from face positions). The tape intro is rendered separately with `TALL=1 python3 vcr/scene.py -- 0-157 10 66 folder`, scaled to 1080x1920 as `work/vcr-tall/0001.jpg` onwards. Then `SIZE=1080x1920 SECS=322.48 node render.js film silent.mp4`, joined to the same `mix.wav`.

@@ -36,7 +36,8 @@ def text(s,c,size,m):
 plastic=mat('case',(.018,.018,.02),.38,noise=((1,1,1),160,.12)); face=mat('face',(.01,.01,.012),.2,coat=.5); dark=mat('dark',(.002,.002,.002),.7)
 shell=mat('shell',(.012,.012,.013),.42,noise=((1,1,1),220,.2)); silver=mat('silver',(.55,.53,.5),.28,1); grey=mat('grey',(.45,.44,.42),.5)
 wood=mat('wood',(.2,.07,.02),.3,noise=((.6,9,9),2.2,.15,(.05,.012,.004),(.34,.11,.03)),coat=.35)
-box('shelf',(0,1,-.06),(14,6,.12),wood,.02)
+import os; V=os.environ.get('TALL')=='1'
+box('shelf',(0,-1.5,-.06) if V else (0,1,-.06),(14,11 if V else 6,.12),wood,.02)
 # player: front face at y=0, built round an open slot
 sx,sz,sw,sh=-.35,.72,1.98,.33; W,H=4.4,1.05; zb=.08
 def fr(n,x0,x1,z0,z1,m=plastic): box(n,((x0+x1)/2,1.4,(z0+z1)/2),(x1-x0,2.8,z1-z0),m,.012)
@@ -92,10 +93,15 @@ w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; w.node_tree.nodes['Back
 cam=bpy.data.cameras.new('c'); C=bpy.data.objects.new('c',cam); S.collection.objects.link(C); S.camera=C; cam.lens=50; cam.dof.use_dof=True; cam.dof.aperture_fstop=1.1/10*10; 
 aim=bpy.data.objects.new('aim',None); S.collection.objects.link(aim); k=C.constraints.new('TRACK_TO'); k.target=aim; k.track_axis='TRACK_NEGATIVE_Z'; k.up_axis='UP_Y'
 foc=bpy.data.objects.new('foc',None); S.collection.objects.link(foc); cam.dof.focus_object=foc
-for f,c,a,fo in((0,(.75,-4.9,1.62),(sx+.30,0,.82),(sx,-.62,sz)),(70,(.15,-3.9,1.22),(sx+.12,0,.70),(sx,-.36,sz)),(112,(-.22,-2.7,.86),(sx+.04,0,.56),(sx,-.03,.42)),(168,(sx+.02,-1.25,.40),(sx+.02,0,.375),(sx,-.03,.38))):
+WIDE=((0,(.75,-4.9,1.62),(sx+.30,0,.82),(sx,-.62,sz)),(70,(.15,-3.9,1.22),(sx+.12,0,.70),(sx,-.36,sz)),(112,(-.22,-2.7,.86),(sx+.04,0,.56),(sx,-.03,.42)),(168,(sx+.02,-1.25,.40),(sx+.02,0,.375),(sx,-.03,.38)))
+# a tall frame sees less width, so the camera stays further back on a wider lens
+TALL=((0,(.45,-4.9,1.55),(sx+.10,0,.82),(sx,-.62,sz)),(70,(.02,-4.0,1.22),(sx+.04,0,.72),(sx,-.36,sz)),(112,(-.25,-3.3,.90),(sx+.02,0,.58),(sx,-.03,.42)),(168,(sx+.02,-2.62,.42),(sx+.02,0,.40),(sx,-.03,.38)))
+import os; V=os.environ.get('TALL')=='1'
+if V: cam.lens=35
+for f,c,a,fo in(TALL if V else WIDE):
     for o,v in((C,c),(aim,a),(foc,fo)): o.location=v; o.keyframe_insert('location',frame=f)
 S.render.engine='CYCLES'; cy=S.cycles; cy.samples=samples; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.denoising_quality='FAST'; cy.denoising_prefilter='FAST'; cy.max_bounces=3; cy.use_adaptive_sampling=True; cy.adaptive_threshold=.08; S.render.use_persistent_data=True
-S.render.resolution_x=1920; S.render.resolution_y=1080; S.render.resolution_percentage=pct; S.render.use_motion_blur=False; S.render.motion_blur_shutter=.4
+S.render.resolution_x,S.render.resolution_y=(1080,1920) if V else (1920,1080); S.render.resolution_percentage=pct; S.render.use_motion_blur=False; S.render.motion_blur_shutter=.4
 S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.35
 S.render.image_settings.file_format='PNG'; S.render.threads_mode='AUTO'
 fl=[int(x) for x in frames.split(',')] if ',' in frames else (range(*[int(x) for x in frames.split('-')]) if '-' in frames else [int(frames)])
