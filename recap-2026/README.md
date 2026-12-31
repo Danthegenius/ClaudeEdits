@@ -16,3 +16,7 @@ To change it, edit the order, clips, captions and timings in `src/footage.py`, p
     python3 music.py mix.wav ../work
     SECS=322.48 node render.js film silent.mp4
     ffmpeg -i silent.mp4 -i mix.wav -c:v copy -c:a aac -b:a 192k -movflags +faststart ../deeper-life-2026-recap.mp4
+
+## Vertical cut
+
+`deeper-life-2026-reel.mp4` (72 seconds, 1080x1920) uses `src/reel.html`, `reel.js` and `reel.json`. Render it with `PAGE=reel.html SIZE=1080x1920 SECS=72.48 node render.js film out.mp4`, and make its sound with `python music.py out.wav work_folder reel.json`.
