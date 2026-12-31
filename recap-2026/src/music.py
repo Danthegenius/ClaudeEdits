@@ -1,9 +1,10 @@
 """Original score (choir, organ, soft strings and slow piano, D major) cut to timeline.json, ducked under the preaching,
 plus the tape-deck sound effects. usage: python music.py out.wav work_folder"""
 import numpy as np, wave, sys, json, os
-TL=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'timeline.json'))); T=0
+REEL=len(sys.argv)>3  # a third argument names another timeline, one with no tape intro
+TL=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),sys.argv[3] if REEL else 'timeline.json'))); T=0
 for e in TL: e['at']=T; T+=e['d']
-START=next(e['at'] for e in TL if e['kind']=='open')
+START=0 if REEL else next(e['at'] for e in TL if e['kind']=='open')
 SR=48000; BAR=2.5; N=int(T*SR); L=np.zeros(N+SR*4); Rr=np.zeros(N+SR*4); rng=np.random.default_rng(7)
 f=lambda m:440*2**((m-69)/12)
 def add(x,t,pan,g):
@@ -72,7 +73,7 @@ for ch in (L,Rr):
     ir=rng.normal(size=n)*np.exp(-x*1.45)*np.minimum(1,x/.02); M=2**int(np.ceil(np.log2(len(ch)+n)))
     fr=np.fft.rfftfreq(M,1/SR); w=np.fft.irfft(np.fft.rfft(ch,M)*np.fft.rfft(ir,M)/(1+(fr/3200)**2)*(fr>140),M)[:len(ch)]
     out.append(ch+w/np.sqrt((w**2).mean())*np.sqrt((ch**2).mean())*.62)
-y=np.stack(out,1)[:N]; y[:int((START-.9)*SR)]=0; y=np.tanh(y/abs(y).max()*1.1); y*=.8/abs(y).max(); y[-int(2.2*SR):]*=np.linspace(1,0,int(2.2*SR))[:,None]**1.3
+y=np.stack(out,1)[:N]; y[:max(0,int((START-.9)*SR))]=0; y=np.tanh(y/abs(y).max()*1.1); y*=.8/abs(y).max(); y[-int(2.2*SR):]*=np.linspace(1,0,int(2.2*SR))[:,None]**1.3
 # duck the score under every quote, silence it on the question
 g=np.ones(N); tt=np.arange(N)/SR; W=sys.argv[2]
 def dip(a,b,v,r=.6): 
@@ -86,7 +87,10 @@ y*=g[:,None]*.78
 def mix(x,t,v):
     i=int(t*SR); x=x[:N-i]; y[i:i+len(x)]+=(x if x.ndim==2 else x[:,None])*v
 for s in TL:
-    if s['kind']=='clip': mix(load(f"{W}/{s['id']}.wav"),s['at'],1.55)
+    if s['kind']=='clip':
+        o=int(s.get('src',0)*SR); x=load(f"{W}/{s['id']}.wav")[o:]
+        if REEL: x=x[:int(s['d']*SR)]; q=np.arange(len(x))/SR; x=x*(np.minimum(1,q/.05)*np.clip((s['aend']+.25-q)/.25,0,1))[:,None]
+        mix(x,s['at'],1.55)
     if s['kind']=='tape':
         u=s['at']
         for k,h in enumerate(s['shots']):
@@ -97,12 +101,13 @@ def noise(d,lo,hi):
     n=int(d*SR); f=np.fft.rfftfreq(n,1/SR); z=np.fft.irfft(np.fft.rfft(rng.normal(size=n))*(f>lo)*(f<hi),n); return z/abs(z).max()
 def hit(t,F,d,v):  # plastic clunk: short noise burst over a damped knock
     x=np.arange(int(d*SR))/SR; mix(np.sin(2*np.pi*F*x)*np.exp(-x*38)*v+noise(d,600,5000)*np.exp(-x*70)*v*.7,t,1)
-tp=next(s for s in TL if s['kind']=='tape')['at']
-x=np.arange(int(tp*SR))/SR; mix((np.sin(2*np.pi*50*x)*.5+np.sin(2*np.pi*100*x)*.3)*.02+noise(tp,200,3000)*.012,0,1)          # room and mains hum
-mix(noise(1.2,900,3800)*np.sin(np.pi*np.linspace(0,1,int(1.2*SR)))**2,2.9,.05)                                                 # tape sliding in
-hit(4.0,150,.25,.5); hit(4.12,95,.3,.6); hit(4.32,210,.2,.3)                                                                      # carriage and flap
-x=np.arange(int(1.7*SR))/SR; mix((np.sin(2*np.pi*(170+90*np.minimum(1,x))*x)*.4+noise(1.7,300,1800)*.6)*np.minimum(1,x/.3)*np.minimum(1,(1.7-x)/.2),4.4,.05) # motor
-b=noise(.5,150,9000); mix(b*np.minimum(1,np.linspace(0,8,len(b)))*np.linspace(1,.3,len(b)),tp-.5,.22)                               # static into picture
-mix(noise(START-tp,2500,9000),tp,.03)
+if not REEL:
+    tp=next(s for s in TL if s['kind']=='tape')['at']
+    x=np.arange(int(tp*SR))/SR; mix((np.sin(2*np.pi*50*x)*.5+np.sin(2*np.pi*100*x)*.3)*.02+noise(tp,200,3000)*.012,0,1)          # room and mains hum
+    mix(noise(1.2,900,3800)*np.sin(np.pi*np.linspace(0,1,int(1.2*SR)))**2,2.9,.05)                                                 # tape sliding in
+    hit(4.0,150,.25,.5); hit(4.12,95,.3,.6); hit(4.32,210,.2,.3)                                                                      # carriage and flap
+    x=np.arange(int(1.7*SR))/SR; mix((np.sin(2*np.pi*(170+90*np.minimum(1,x))*x)*.4+noise(1.7,300,1800)*.6)*np.minimum(1,x/.3)*np.minimum(1,(1.7-x)/.2),4.4,.05) # motor
+    b=noise(.5,150,9000); mix(b*np.minimum(1,np.linspace(0,8,len(b)))*np.linspace(1,.3,len(b)),tp-.5,.22)                               # static into picture
+    mix(noise(START-tp,2500,9000),tp,.03)
 y=np.where(abs(y)>.6,np.sign(y)*(.6+.3*np.tanh((abs(y)-.6)/.3)),y)
 w=wave.open(sys.argv[1],'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y*32767).astype('<i2').tobytes())

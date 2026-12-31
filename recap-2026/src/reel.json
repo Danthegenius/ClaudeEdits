@@ -1,0 +1,11 @@
+[
+{"kind":"clip","id":"uyo","src":0.4,"d":11.25,"aend":11,"title":"Uyo, January","bg":"#0B2239","lines":[[-1,"Calendar does not change life."],[5,"December 31st, January 1st does not change life."]]},
+{"kind":"ask","d":3.75},
+{"kind":"clip","id":"gboko","src":0,"d":10,"aend":9.35,"title":"Gboko, July","bg":"#D6321A","lines":[[0.2,"Resolution is not redemption."],[4.5,"Resolution is weak."],[7.2,"It’s redemption that is strong."]]},
+{"kind":"clip","id":"otukpo","src":0,"d":7.5,"aend":6.2,"title":"Otukpo, July","bg":"#0A7F70","lines":[[0.2,"Forgiveness gives you courage."],[4,"Forgiveness sets you free."]]},
+{"kind":"clip","id":"ota","src":0,"d":10,"aend":8.7,"title":"Ota, August","bg":"#1F5EFF","lines":[[0.2,"When you know Christ, there are things you used to do,"],[5.2,"and they do not follow you into new life."]]},
+{"kind":"clip","id":"easter","src":4.7,"d":5,"aend":4.9,"title":"Easter Retreat, April","bg":"#B4430F","lines":[[5.1,"The salvation that changes lives."]]},
+{"kind":"clip","id":"december","src":11.4,"d":10,"aend":9.8,"title":"December Retreat","bg":"#7A0F2B","lines":[[11.9,"He went through to the end, until resurrection."],[18.8,"And we too shall be like Him."]]},
+{"kind":"answer","d":7.5},
+{"kind":"sign","d":7.5}
+]
