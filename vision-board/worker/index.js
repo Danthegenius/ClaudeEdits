@@ -1,5 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-const DAYS = 180, ID = /^[A-Za-z0-9_-]{1,64}$/, TYPES = { "index.html": "text/html; charset=utf-8", "store.js": "text/javascript; charset=utf-8" };
+const DAYS = 180, ID = /^[A-Za-z0-9_-]{1,64}$/, TYPES = { "index.html": "text/html; charset=utf-8", "style.css": "text/css; charset=utf-8", "store.js": "text/javascript; charset=utf-8", "app.js": "text/javascript; charset=utf-8", "jamb.json": "application/json" };
+const COLLECTIONS = ["goals", "weeks", "days", "plan", "jamb", "settings"];
 const GUARD = { "X-Robots-Tag": "noindex, nofollow", "X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };
 const json = (body, status = 200, h = {}) => Response.json(body, { status, headers: { "Cache-Control": "no-store", ...GUARD, ...h } });
 const hash = (s) => createHash("sha256").update(s).digest();
@@ -29,11 +30,11 @@ async function login(req, env) {
 async function board(req, env, c, id) {
   if (!c) {
     const { results } = await env.DB.prepare("SELECT c, id, body FROM docs").all();
-    const out = { goals: {}, weeks: {} };
+    const out = Object.fromEntries(COLLECTIONS.map((k) => [k, {}]));
     for (const r of results) if (out[r.c]) out[r.c][r.id] = JSON.parse(r.body);
     return json(out);
   }
-  if (!["goals", "weeks"].includes(c) || !ID.test(id || "")) return json({ error: "not found" }, 404);
+  if (!COLLECTIONS.includes(c) || !ID.test(id || "")) return json({ error: "not found" }, 404);
   if (req.method === "DELETE") await env.DB.prepare("DELETE FROM docs WHERE c = ? AND id = ?").bind(c, id).run();
   else if (req.method === "PUT") {
     const text = await req.text();

@@ -1,6 +1,8 @@
-# Vision board
+# Life dashboard
 
-A private, passcode-protected website.
+A private, passcode-protected website: overview, daily list, study plan, JAMB practice, goals and weekly review.
+
+- `public/jamb.json` is a snapshot of the question bank on jamb2027-cbt.netlify.app. Answers are stored by position, so only add questions at the end of a subject.
 
 - `public/` is the page; `public/store.js` connects it to the API.
 - `worker/index.js` is a Cloudflare Worker (`intentionality-and-grace`) with a D1 database (`vision-board`, tables in `worker/schema.sql`) bound as `DB`. It needs the `nodejs_compat` flag.

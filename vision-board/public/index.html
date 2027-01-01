@@ -1,93 +1,42 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>My 2027 vision board</title>
+<title>My life dashboard</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath stroke='%23161616' stroke-width='2' d='M8 4v24M12 4v24M16 4v24M20 4v24M24 4v24'/%3E%3Cpath fill='%23161616' d='M7 8h18v8H7z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#161616,#f2f2f2);--soft:light-dark(#666,#a3a3a3);--line:light-dark(#dedede,#333)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:500;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.015em}
-h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;font-weight:400}h2{font-size:24px}
-h3{font-size:19px;line-height:1.3;letter-spacing:0;overflow-wrap:break-word}
-p{margin:0;max-width:56ch;overflow-wrap:break-word}
-.in{max-width:1080px;margin:auto;padding-inline:max(20px,5vw)}
-button,input,textarea,select{font:inherit;color:inherit}
-button{min-height:44px;padding:8px 0;border:0;background:none;cursor:pointer;color:var(--soft);text-underline-offset:5px}
-button:hover{color:var(--ink);text-decoration:underline}
-.main{background:var(--ink);color:var(--bg);padding:8px 22px;border-radius:99px}.main:hover{color:var(--bg)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,7vw,96px)}
-.say{align-self:end;padding-block:48px 56px;display:grid;gap:18px;justify-items:start}
-.say p,.by,.why,.note,#wkstate,footer{color:var(--soft)}
-#cloth{display:block;width:100%;height:clamp(300px,42vw,440px)}
-.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:44px}
-.keys a{color:inherit;text-decoration:none;font-size:14px;line-height:1.35;padding-top:12px;min-height:44px}
-.keys a:hover{text-decoration:underline;text-underline-offset:4px}.keys span{display:block;color:var(--soft)}
-.row{border-top:1px solid var(--line);padding-block:40px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:20px clamp(24px,5vw,64px)}
-.row header button{display:block;margin-top:4px}
-.week{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(24px,4vw,48px)}
-.week details,#wkstate{grid-column:1/-1}
-.week textarea{width:100%;margin-top:4px;min-height:84px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;resize:vertical}
-.week textarea:focus{outline:0;border-color:var(--ink)}
-label{display:block}
-#wkstate{font-size:14px;min-height:1.5em}
-summary{cursor:pointer;min-height:44px;padding-block:10px;color:var(--soft)}
-strong{font-weight:500}
-.past{display:grid;gap:14px;padding-top:6px}.past p{white-space:pre-wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:44px clamp(24px,4vw,48px)}
-article{display:flex;flex-direction:column;gap:8px}
-.pic{aspect-ratio:3/2;overflow:hidden;margin-bottom:8px}.pic img{display:block;width:100%;height:100%;object-fit:cover}
-.by{font-size:14px}
-.steps{list-style:none;margin:4px 0 0;padding:0}
-.steps label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;cursor:pointer}
-.steps input{appearance:none;flex:none;width:18px;height:18px;margin:3px 0 0;border:1px solid var(--soft);border-radius:50%;cursor:pointer}
-.steps input:checked{background:var(--ink);border-color:var(--ink)}
-.steps input:checked+span{color:var(--soft)}
-.foot{margin-top:auto;display:flex;gap:16px;align-items:center;justify-content:space-between}
-footer .in{border-top:1px solid var(--line);padding-block:20px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px;max-width:calc(1080px - 2*max(20px,5vw));margin:auto;padding-inline:0}
-footer{padding-inline:max(20px,5vw)}
-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:10px;padding:clamp(20px,4vw,36px);background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#0009}
-#f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-#f>*{grid-column:1/-1}#f .half{grid-column:auto}
-#f input:not([type=checkbox]),#f select,#f textarea,#lock input{width:100%;margin-top:6px;padding:10px 12px;min-height:46px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
-.ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;accent-color:var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:10px 22px}
-#del{margin-left:auto}
-#err{font-weight:500}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:6px 20px;border-radius:10px;display:flex;gap:18px;align-items:center;min-height:52px;z-index:5}
-#toast button{color:inherit;text-decoration:underline}
-[hidden]{display:none!important}
-#lock{display:none;gap:12px;width:min(100%,340px)}#lock button{justify-self:start}#lockmsg{min-height:1.5em}
-.locked #lock{display:grid}.locked :is(#weekrow,#areas,.keys,footer,#add){display:none}
-@media(max-width:700px){
-.hero .in,.row{grid-template-columns:minmax(0,1fr)}.hero .in{gap:0}.say{order:1;padding-block:8px 40px}
-#cloth{height:230px}.keys{margin-bottom:28px}.keys a{font-size:13px;padding-right:4px}
-.row header{display:flex;justify-content:space-between;align-items:center;gap:16px}.row header button{margin:0}
-.week{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><script src="store.js"></script></head><body class="locked">
-<section class="hero"><div class="in">
-<div class="say"><p>2027</p><h1>Intentionality and grace</h1>
-<p>Each finished step becomes a band in the weave. The open threads are simply still to come.</p>
-<button class="main" id="add">Add a goal</button>
-<form id="lock"><label for="pass">Passcode<input id="pass" type="password" autocomplete="current-password" required></label><button class="main">Open my board</button><p id="lockmsg" role="status"></p></form></div>
-<div><svg id="cloth" role="img" aria-label="Five strips of weaving, one for each area"></svg><nav class="keys" id="keys" aria-label="Areas"></nav></div>
-</div></section>
-<section id="weekrow"><div class="in"><div class="row"><header><h2 id="wkh">This week</h2></header><div class="week">
-<div><label for="intention">What I'm choosing on purpose</label><textarea id="intention" maxlength="1500"></textarea></div>
-<div><label for="grace">Where I'm giving myself grace</label><textarea id="grace" maxlength="1500"></textarea></div>
-<p id="wkstate" role="status"></p>
-<details id="pastbox" hidden><summary>Earlier weeks</summary><div class="past" id="past"></div></details>
-</div></div></div></section>
-<main id="areas" class="in"></main>
-<footer><div class="in"><p>Your goals, notes and photos open only with your passcode.</p><button id="out">Lock this device</button></div></footer>
+<link rel="stylesheet" href="style.css">
+</head><body class="locked checking">
+<section id="gate" class="in"><p>2027</p><h1>Intentionality and grace</h1>
+<form id="lock"><label for="pass">Passcode<input id="pass" type="password" autocomplete="current-password" required></label><button class="main">Open my dashboard</button><p id="lockmsg" role="status"></p></form></section>
+<nav aria-label="Sections"><div class="in" id="tabs"></div></nav>
+<main class="in">
+<section id="overview"><div class="top"><div><p id="date"></p><h1>Intentionality and grace</h1></div></div><div class="two" id="ov"></div></section>
+<section id="today" hidden><div class="top"><div><p id="tdate"></p><h1>Today</h1></div><button id="edith">Edit daily list</button></div>
+<ul class="steps" id="tlist"></ul><div style="height:36px"></div><div class="box"><h2>Last seven days</h2><p class="soft">Tap a circle to fix a day you forgot. One missed day never breaks a streak. Two in a row does.</p></div><div id="week7"></div></section>
+<section id="study" hidden><div class="top"><div><p id="sday"></p><h1>BCH 401 and MOB 401</h1></div></div>
+<div class="two"><div class="box"><h2>BCH 401</h2><p class="big" id="cb"></p><label for="d-bch">Exam date<input class="line" type="date" id="d-bch"></label></div>
+<div class="box"><h2>MOB 401</h2><p class="big" id="cm"></p><label for="d-mob">Exam date<input class="line" type="date" id="d-mob"></label></div></div>
+<div id="weeks"></div></section>
+<section id="jamb" hidden><div class="top"><div><p id="jday"></p><h1>JAMB practice</h1></div><p><a class="btn" href="https://jamb2027-cbt.netlify.app/" target="_blank" rel="noopener">Full timed mock</a> &nbsp; <a class="btn" href="https://jamb2027-cbt.netlify.app/#notes" target="_blank" rel="noopener">Study notes</a></p></div>
+<div id="quiz"></div>
+<div class="two" style="margin-top:44px"><div class="box"><h2>Studied instead?</h2><label for="jnote">What did you study for JAMB today?<input class="line" id="jnote" maxlength="200"></label><button id="jsave">Save study</button><p class="soft" id="jstate" role="status"></p></div>
+<div class="box"><h2>How it's going</h2><div id="jstats"></div><label for="jper">Questions a day<select class="line" id="jper"><option>8</option><option selected>12</option><option>20</option><option>40</option></select></label></div></div></section>
+<section id="goals" hidden><div class="top"><div><p>2027</p><h1>Goals</h1></div><button class="main" id="add">Add a goal</button></div><div id="gweave"></div><div id="areas"></div></section>
+<section id="review" hidden><div class="top"><div><p id="wkrange"></p><h1 id="wkh">This week</h1></div><div class="pick"><button id="wprev">Earlier week</button><button id="wnext">Later week</button></div></div>
+<div class="field"><div class="box all" style="padding-bottom:0"><h2>At the start</h2></div>
+<label for="intention">What I'm choosing on purpose<textarea id="intention" maxlength="1500"></textarea></label>
+<label for="grace">Where I'm giving myself grace<textarea id="grace" maxlength="1500"></textarea></label>
+<div class="box all" style="padding-bottom:0"><h2>At the end</h2></div>
+<label for="well">What went well<textarea id="well" maxlength="1500"></textarea></label>
+<label for="hard">What was hard, and why<textarea id="hard" maxlength="1500"></textarea></label>
+<fieldset><legend>My rules this week</legend><div class="pick"><label><input type="radio" name="rules" id="r-kept" value="kept">Kept them all</label><label><input type="radio" name="rules" id="r-broke" value="broke">Broke one</label></div><p class="soft" id="rulenote"></p></fieldset>
+<label for="focus">One focus for next week<textarea id="focus" maxlength="1500"></textarea></label></div>
+<p id="wkstate" role="status"></p></section>
+</main>
+<footer><div class="in"><p>Everything here opens only with your passcode.</p><button id="out">Lock this device</button></div></footer>
 <dialog id="dlg" aria-labelledby="dh"><form id="f" method="dialog">
 <h2 id="dh">Add a goal</h2>
 <label>Goal<input id="f-title" required maxlength="120"></label>
@@ -101,123 +50,6 @@ dialog::backdrop{background:#0009}
 <div class="acts"><button class="main" id="save">Save goal</button><button type="button" id="cancel">Cancel</button><button type="button" id="del">Delete</button></div>
 </form></dialog>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
-<script>
-{
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const AREAS=[{id:'academic',name:'Academic'},{id:'career',name:'Career'},{id:'health',name:'Health'},{id:'finance',name:'Finance'},{id:'growth',name:'Personal development',key:'Personal'}];
-const MONTHS=['No date yet','January','February','March','April','May','June','July','August','September','October','November','December'];
-
-let goals=[],weeks={},db=null,assets=null,loaded=false,note='Opening your board…',editing=null,trash=null,tt=0;
-const steps=g=>Array.isArray(g.steps)?g.steps:[],of=a=>goals.filter(g=>g.area===a).sort((x,y)=>(x.order||0)-(y.order||0));
-
-$('f-area').innerHTML=AREAS.map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
-$('f-by').innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
-$('areas').innerHTML=AREAS.map(a=>`<section class="row" id="${a.id}"><header><h2>${a.name}</h2><button data-add="${a.id}" aria-label="Add a goal to ${a.name}">Add goal</button></header><div class="grid" id="g-${a.id}"></div></section>`).join('');
-
-/* five strips of thread; each finished step is a solid band, packed from the top as cloth grows on a loom */
-function cloth(){
- const H=400;let s='';
- AREAS.forEach((a,i)=>{
-  const st=of(a.id).flatMap(steps),h=st.length?(H-40)/st.length:0,d=st.filter(x=>x.d).length;
-  s+=`<g transform="translate(${i*100})">`;
-  for(let w=0;w<=72;w+=8)s+=`<path d="M${w+.5} 0V${H-(w*5%23)}" stroke="var(--ink)" stroke-opacity=".45" vector-effect="non-scaling-stroke"/>`;
-  for(let n=0;n<d;n++)s+=`<rect y="${n*h}" width="73" height="${Math.max(h-3,2)}" fill="var(--ink)"/>`;
-  s+='</g>'});
- const c=$('cloth');c.setAttribute('viewBox',`0 0 500 ${H}`);c.setAttribute('preserveAspectRatio','none');c.innerHTML=s;
- $('keys').innerHTML=AREAS.map(a=>{const t=of(a.id).flatMap(steps);return`<a href="#${a.id}">${a.key||a.name}<span>${t.filter(x=>x.d).length} of ${t.length}</span></a>`}).join('')}
-const sig={};
-function tile(g){return`<article data-id="${esc(g.id)}">${g.photo?`<div class="pic"><img src="/api/photos/${esc(encodeURIComponent(g.photo))}" alt=""></div>`:''}
-<h3>${esc(g.title)}</h3>${g.why?`<p class="why">${esc(g.why)}</p>`:''}
-<ul class="steps">${steps(g).map((x,i)=>`<li><label><input type="checkbox" id="s-${esc(g.id)}-${i}" data-i="${i}" ${x.d?'checked':''}><span>${esc(x.t)}</span></label></li>`).join('')}</ul>
-<div class="foot"><span class="by">${g.by>0&&g.by<13?'By '+MONTHS[g.by]:'No date yet'}${g.suggested?' (suggested)':''}</span><button data-edit="${esc(g.id)}" aria-label="Edit ${esc(g.title)}">Edit</button></div></article>`}
-function render(){
- cloth();
- for(const a of AREAS){const l=of(a.id),box=$('g-'+a.id),h=l.length?l.map(tile).join(''):`<p class="note">${esc(loaded?'Nothing here yet.':note)}</p>`;
-  if(sig[a.id]===h)continue;sig[a.id]=h;const f=box.contains(document.activeElement)&&document.activeElement.id;box.innerHTML=h;if(f)$(f)?.focus({preventScroll:true})}}
-
-/* writes go one at a time; the latest value for a document wins */
-let chain=Promise.resolve();
-const write=fn=>{const p=chain.then(fn).catch(async e=>{if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,600+Math.random()*600));return fn()});chain=p.catch(()=>{});return p};
-const why=e=>e?.code==='quota_exceeded'?'Your board is full. Delete a few things and try again.':"That didn't save. Check your connection and try again.";
-function toast(m,undo){clearTimeout(tt);if(trash&&!undo)empty();$('tmsg').textContent=m;$('undo').hidden=!undo;$('toast').hidden=false;tt=setTimeout(()=>{$('toast').hidden=true;empty()},8000)}
-function empty(){if(trash?.photo&&assets)assets.delete(trash.photo).catch(()=>{});trash=null}
-const body=g=>{const{id,...b}=g;return JSON.parse(JSON.stringify(b))};
-
-$('areas').addEventListener('change',e=>{
- const c=e.target.closest('[data-i]');if(!c)return;const g=goals.find(x=>x.id===c.closest('article').dataset.id);if(!g)return;
- const was=g.steps;g.steps=steps(g).map((x,i)=>i==c.dataset.i?{t:x.t,d:c.checked}:x);render();
- const now=g.steps;write(()=>db.doc('goals/'+g.id).update({steps:now})).catch(er=>{g.steps=was;render();toast(why(er))})});
-document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-edit]');if(t)open(t.dataset.edit?goals.find(g=>g.id===t.dataset.edit):null,t.dataset.add)});
-$('add').onclick=()=>open(null,'academic');
-
-function open(g,area){
- if(!loaded){toast(note);return}
- editing=g?.id||null;$('dh').textContent=g?'Edit goal':'Add a goal';
- $('f-title').value=g?.title||'';$('f-why').value=g?.why||'';$('f-area').value=g?.area||area||'academic';$('f-by').value=g?.by||0;
- $('f-steps').value=g?steps(g).map(x=>x.t).join('\n'):'';$('f-photo').value='';$('f-rm').checked=false;
- $('phl').hidden=!assets;$('rmw').hidden=!(g?.photo&&assets);$('del').hidden=!g;$('err').hidden=true;$('dlg').showModal()}
-$('cancel').onclick=()=>$('dlg').close();
-async function shrink(file){
- const u=URL.createObjectURL(file);
- try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
-  c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-  return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error()),'image/jpeg',.8))}
- catch{throw{say:"This browser can't read that photo. Try a JPEG or PNG."}}finally{URL.revokeObjectURL(u)}}
-let busy=false;
-$('f').onsubmit=async e=>{
- e.preventDefault();if(busy)return;const title=$('f-title').value.trim();if(!title){$('f-title').focus();return}
- busy=true;$('save').textContent='Saving…';$('err').hidden=true;
- try{
-  const old=goals.find(g=>g.id===editing),had=[...(old?steps(old):[])],area=$('f-area').value;
-  const st=$('f-steps').value.split('\n').map(t=>t.trim()).filter(Boolean).slice(0,30).map(t=>{const i=had.findIndex(x=>x.t===t);return{t,d:i<0?false:!!had.splice(i,1)[0].d}});
-  let photo=old?.photo||'';const file=$('f-photo').files[0];
-  if($('f-rm').checked)photo='';
-  if(file&&assets){const b=await shrink(file);photo=(await assets.upload(b)).id}
-  const g={...(old?body(old):{}),title,why:$('f-why').value.trim(),area,by:+$('f-by').value,steps:st,photo,suggested:false,
-   order:old&&old.area===area?old.order||0:Math.max(0,...of(area).map(x=>x.order||0))+1};
-  const ref=editing?db.doc('goals/'+editing):db.collection('goals').doc();
-  await write(()=>ref.set(g));
-  if(old?.photo&&old.photo!==photo&&assets)assets.delete(old.photo).catch(()=>{});
-  $('dlg').close()
- }catch(er){$('err').textContent=er?.say||(er?.code==='unsupported_type'&&er.message)||why(er);$('err').hidden=false}
- busy=false;$('save').textContent='Save goal'};
-$('del').onclick=async()=>{const g=goals.find(x=>x.id===editing);if(!g)return;const c={...g};
- try{await write(()=>db.doc('goals/'+c.id).delete());$('dlg').close();empty();trash=c;toast('Goal deleted.',true)}catch(er){$('err').textContent=why(er);$('err').hidden=false}};
-$('undo').onclick=()=>{const g=trash;trash=null;$('toast').hidden=true;if(g)write(()=>db.doc('goals/'+g.id).set(body(g))).catch(er=>toast(why(er)))};
-
-/* weekly note, one document per week, named by its Monday */
-const pad=n=>String(n).padStart(2,'0'),monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-const nice=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
-let wk=monday(),dirty=false,wt=0;
-const setWk=()=>{$('wkh').textContent='Week of '+nice(wk)};setWk();
-function showWeeks(){
- const w=weeks[wk]||{};if(!dirty)for(const k of['intention','grace'])if(document.activeElement!==$(k)&&$(k).value!==(w[k]||''))$(k).value=w[k]||'';
- const old=Object.keys(weeks).filter(k=>k<wk&&(weeks[k].intention||weeks[k].grace)).sort().reverse();$('pastbox').hidden=!old.length;
- $('past').innerHTML=old.map(k=>`<div><strong>${esc(nice(k))}</strong>${weeks[k].intention?`<p>On purpose: ${esc(weeks[k].intention)}</p>`:''}${weeks[k].grace?`<p>Grace: ${esc(weeks[k].grace)}</p>`:''}</div>`).join('')}
-function saveWk(){clearTimeout(wt);if(!dirty||!weeksOk)return;dirty=false;const v={intention:$('intention').value,grace:$('grace').value},k=wk;
- write(()=>db.doc('weeks/'+k).set(v)).then(()=>{if(!dirty)$('wkstate').textContent='Saved'},er=>{dirty=true;$('wkstate').textContent=why(er)})}
-let weeksOk=false;
-for(const k of['intention','grace']){$(k).addEventListener('input',()=>{dirty=true;$('wkstate').textContent=weeksOk?'Saving…':'Not saved yet';clearTimeout(wt);wt=setTimeout(saveWk,900)});$(k).addEventListener('blur',saveWk)}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)return saveWk();if(!dirty&&monday()!==wk){wk=monday();setWk();$('intention').value=$('grace').value='';showWeeks()}});
-
-render();
-(async()=>{
- const late=()=>{if(!loaded){note="Your goals haven't loaded yet. Check your connection and reload.";render()}};
- const timer=setTimeout(late,10000);
- try{db=await claude.use('db')}catch{}
- if(!db){clearTimeout(timer);late();return}
- db.collection('goals').onSnapshot(s=>{
-  goals=s.docs.map(d=>({...d.data(),id:d.id}));
-  if(!s.metadata.fromCache){loaded=true;clearTimeout(timer)}render()},()=>{clearTimeout(timer);loaded=false;note="Your board can't be reached. Reload the page to try again.";render();toast(note)});
- db.collection('weeks').onSnapshot(s=>{weeks={};for(const d of s.docs)weeks[d.id]=d.data();if(!s.metadata.fromCache&&!weeksOk){weeksOk=true;if(dirty)saveWk()}showWeeks()},()=>{weeksOk=false;$('wkstate').textContent="Notes can't be saved right now."});
- try{assets=await claude.use('assets')}catch{}
-})();
-
-/* keep a half-typed goal when a new version reloads the page */
-const ids=['f-title','f-why','f-area','f-by','f-steps'];
-window.claude?.hot?.snapshot(()=>({open:$('dlg').open,editing,v:ids.map(i=>$(i).value),dirty,w:[$('intention').value,$('grace').value]}));
-const back=d=>{if(d?.dirty&&d.w){[$('intention').value,$('grace').value]=d.w;dirty=true;saveWk()}
- if(d?.open){let n=0;const t=setInterval(()=>{if(loaded){clearInterval(t);open(goals.find(g=>g.id===d.editing)||null);d.v.forEach((x,i)=>$(ids[i]).value=x)}else if(++n>60)clearInterval(t)},250)}};
-window.claude?.hot?.ready?window.claude.hot.ready(back):back(window.claude?.hot?.data);
-}
-</script></body></html>
+<dialog id="hdlg" aria-labelledby="hh"><form id="hf" method="dialog"><h2 id="hh">Daily list</h2><label for="h-list">One thing per line. Keep the wording the same to keep its history.<textarea id="h-list" rows="8" style="width:100%;margin-top:8px;padding:10px 12px;border:1px solid var(--soft);border-radius:6px;background:var(--bg)"></textarea></label><p id="herr" role="alert"></p><div class="acts"><button class="main" id="hsave">Save list</button><button type="button" id="hcancel">Cancel</button></div></form></dialog>
+<script src="store.js"></script><script src="app.js"></script>
+</body></html>
