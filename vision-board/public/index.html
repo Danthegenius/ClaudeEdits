@@ -196,7 +196,7 @@ async function shrink(file){
  const u=URL.createObjectURL(file);
  try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
   c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-  return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error()),'image/jpeg',.84))}
+  return await new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error()),'image/jpeg',.8))}
  catch{throw{say:"This browser can't read that photo. Try a JPEG or PNG."}}finally{URL.revokeObjectURL(u)}}
 let busy=false;
 $('f').onsubmit=async e=>{
