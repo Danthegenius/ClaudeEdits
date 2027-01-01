@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My 2027 vision board</title>
-<meta name="claude:search" content="A personal vision board for 2027 on the theme Intentionality and grace. Goals sit in four areas with a picture or photo, a reason and steps to tick; each ticked step weaves a band into a strip of cloth. Includes a weekly intention and grace note. Crimson, indigo, sand and sky blue, like hand-woven cloth. Also: goal tracker, yearly planner, dream board.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#98132f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2398132f' d='M0 0h32v32H0z'/%3E%3Cpath fill='%238fd3ee' d='M16 4l12 12-12 12L4 16z'/%3E%3Cpath fill='%2317173f' d='M16 11l5 5-5 5-5-5z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Yeseva+One&display=swap">
 <style>
@@ -54,9 +56,9 @@ article{display:flex;flex-direction:column;gap:12px}
 footer{background:var(--deep);padding-block:36px;font-size:15px}
 dialog{width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:0;border-radius:6px;padding:clamp(18px,4vw,32px);background:var(--silk);color:var(--ink)}
 dialog::backdrop{background:#2b040dcc}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-form>*{grid-column:1/-1}form .half{grid-column:auto}
-form input:not([type=checkbox]),form select,form textarea{width:100%;margin-top:6px;padding:10px 12px;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font-weight:400}
+#f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#f>*{grid-column:1/-1}#f .half{grid-column:auto}
+#f input:not([type=checkbox]),#f select,#f textarea{width:100%;margin-top:6px;padding:10px 12px;min-height:46px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font-weight:400}
 .ck{display:flex;gap:10px;align-items:center;min-height:44px}.ck input{width:22px;height:22px;accent-color:var(--red)}
 .acts{display:flex;flex-wrap:wrap;gap:10px}.acts .main{background:var(--red);border-color:var(--red);color:var(--silk)}
 #del{margin-left:auto}
@@ -69,11 +71,17 @@ form input:not([type=checkbox]),form select,form textarea{width:100%;margin-top:
 #cloth{height:340px}.keys{margin-bottom:14px}.keys a{font-size:14px}
 .week .in{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
+#lock{display:none;gap:10px;width:min(100%,380px)}
+#lock input{width:100%;margin-top:8px;padding:10px 14px;min-height:48px;border:0;border-radius:4px;background:var(--silk);color:var(--ink);font-weight:400}
+#lock button{justify-self:start}#lockmsg{min-height:1.5em}
+.locked #lock{display:grid}.locked :is(.week,#areas,.keys,footer,#add){display:none}
+footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+</style><script src="store.js"></script></head><body class="locked">
 <section class="hero"><div class="in">
 <div class="say"><p class="year">My 2027</p><h1>Intentionality and grace</h1>
 <p>Every step you finish weaves a band into the cloth. The open threads aren't failures, just the part still on the loom.</p>
-<button class="main" id="add">Add a goal</button></div>
+<button class="main" id="add">Add a goal</button>
+<form id="lock"><label for="pass">Passcode<input id="pass" type="password" autocomplete="current-password" required></label><button class="main">Open my board</button><p id="lockmsg" role="status"></p></form></div>
 <div><svg id="cloth" role="img" aria-label="Four strips of woven cloth, one for each area of life"></svg><nav class="keys" id="keys" aria-label="Areas"></nav></div>
 </div></section>
 <section class="week"><div class="in">
@@ -84,7 +92,7 @@ form input:not([type=checkbox]),form select,form textarea{width:100%;margin-top:
 <details id="pastbox" hidden><summary>Earlier weeks</summary><div class="past" id="past"></div></details>
 </div></section>
 <main id="areas"></main>
-<footer><div class="in"><p>Only you can read or change the goals and notes here. Photos are shrunk before they're saved.</p></div></footer>
+<footer><div class="in"><p>Your goals, notes and photos open only with your passcode.</p><button id="out">Lock this device</button></div></footer>
 <dialog id="dlg" aria-labelledby="dh"><form id="f" method="dialog">
 <h2 id="dh">Add a goal</h2>
 <label>Goal<input id="f-title" required maxlength="120"></label>
@@ -153,7 +161,7 @@ function cloth(){
  const c=$('cloth');c.setAttribute('viewBox',`0 0 408 ${H}`);c.setAttribute('preserveAspectRatio','none');c.innerHTML=s;
  $('keys').innerHTML=AREAS.map(a=>{const t=of(a.id).flatMap(steps);return`<a href="#${a.id}">${a.key||a.name}<span>${t.filter(x=>x.d).length} of ${t.length}</span></a>`}).join('')}
 const sig={};
-function tile(g){return`<article data-id="${esc(g.id)}"><div class="pic">${g.photo?`<img src="/_blob/${esc(encodeURIComponent(g.photo))}" alt="">`:pic(g.art)}</div>
+function tile(g){return`<article data-id="${esc(g.id)}"><div class="pic">${g.photo?`<img src="/api/photos/${esc(encodeURIComponent(g.photo))}" alt="">`:pic(g.art)}</div>
 <h3>${esc(g.title)}</h3>${g.why?`<p>${esc(g.why)}</p>`:''}
 <ul class="steps">${steps(g).map((x,i)=>`<li><label><input type="checkbox" id="s-${esc(g.id)}-${i}" data-i="${i}" ${x.d?'checked':''}><span>${esc(x.t)}</span></label></li>`).join('')}</ul>
 <div class="foot"><span class="by">${g.by>0&&g.by<13?'By '+MONTHS[g.by]:'No date yet'}${g.suggested?'. My suggestion, so make it yours':''}</span><button data-edit="${esc(g.id)}" aria-label="Edit ${esc(g.title)}">Edit</button></div></article>`}
@@ -229,7 +237,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return save
 
 render();
 (async()=>{
- const late=()=>{if(!loaded){note="Your goals haven't loaded yet. Check your connection and that you're signed in to Claude.";render()}};
+ const late=()=>{if(!loaded){note="Your goals haven't loaded yet. Check your connection and reload.";render()}};
  const timer=setTimeout(late,10000);
  try{db=await claude.use('db')}catch{}
  if(!db){clearTimeout(timer);late();return}
